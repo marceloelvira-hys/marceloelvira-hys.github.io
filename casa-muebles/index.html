@@ -38,11 +38,30 @@ figcaption{font-size:12px;color:#666}
 .plano{display:block;max-width:420px;width:100%;margin:6px auto;border:1px solid #ddd;border-radius:6px;background:#fff}
 .btn{display:inline-block;background:var(--h);color:#fff;text-decoration:none;padding:10px 16px;border-radius:8px;font-weight:600;margin:6px 0}
 .peq{font-size:13px;color:#666}
+.quien[hidden]{display:none}
+.quien{position:fixed;inset:0;z-index:20;background:rgba(40,10,18,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.quien .caja{background:#fff;border-radius:14px;padding:22px;max-width:360px;width:100%;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.quien h3{margin:0 0 4px;color:var(--t);font-size:20px}
+.quien button{display:block;width:100%;margin:8px 0;padding:13px;border-radius:10px;border:1px solid var(--s);background:var(--f);color:var(--t);font-size:17px;font-weight:600;cursor:pointer}
+.yo{font-size:13px;opacity:.95;margin-top:8px}.yo button{background:none;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:12px;padding:2px 9px;margin-left:6px;cursor:pointer;font-size:12px}
+.obsbtn{display:block;margin:10px auto 0;background:#fff;border:1px solid var(--h);color:var(--h);border-radius:20px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+.form{background:#fff;border:1px solid #e6d3d7;border-radius:10px;padding:12px;margin:8px 0}
+.form select,.form textarea{width:100%;font:16px system-ui,sans-serif;padding:8px;border:1px solid #ccb;border-radius:8px}
+.form textarea{min-height:96px;margin-top:8px;resize:vertical}
+.fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.envia{background:var(--h);color:#fff;border:0;border-radius:8px;padding:11px 18px;font-size:16px;font-weight:600;cursor:pointer}
+.estado{font-size:13px;color:#666}
+.ob{background:#fff;border-left:4px solid var(--s);border-radius:8px;padding:9px 11px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ob.hecha{opacity:.55}.ob.hecha .tx{text-decoration:line-through}
+.ob .cab{font-size:12.5px;color:#777;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ob .cab b{color:var(--t)}.ob .tx{white-space:pre-wrap;margin-top:3px}
+.ob .acc{margin-left:auto;display:flex;gap:6px}.ob .acc button,.ob .acc label{font-size:12px;background:none;border:1px solid #ccb;border-radius:10px;padding:2px 8px;cursor:pointer}
+.chip{font-size:11.5px;background:var(--f);color:var(--t);border-radius:10px;padding:1px 7px}
 footer{text-align:center;font-size:13px;color:#777;padding:20px}
 </style></head><body>
 <header><h1>Muebles a terminar · SUM y escalera</h1>
-<p>Pje. Amberes 720 · Proyecto PlanArq (01/11/2024) · Estado al 03/12/2026</p></header>
-<nav><a href="#resumen">Resumen</a><a href="#sum">Mueble TV SUM</a><a href="#escalera">Mueble escalera</a><a href="#definir">A definir</a><a href="#pdf">PDF</a></nav>
+<p>Pje. Amberes 720 · Proyecto PlanArq (01/11/2024) · Estado al 03/12/2026</p><div class="yo" id="yo"></div></header>
+<nav><a href="#resumen">Resumen</a><a href="#sum">Mueble TV SUM</a><a href="#escalera">Mueble escalera</a><a href="#definir">A definir</a><a href="#observaciones">Observaciones</a><a href="#pdf">PDF</a></nav>
 <main>
 <section id="resumen"><h2>Resumen</h2>
 <p>Dos muebles proyectados por PlanArq que el carpintero anterior dejó a medio hacer. En cada uno podés deslizar la barra para comparar cómo está hoy con cómo tiene que quedar (montaje sobre la foto real, con las medidas del plano).</p>
@@ -56,6 +75,7 @@ footer{text-align:center;font-size:13px;color:#777;padding:20px}
   <div class="bar"></div><div class="knob">⇆</div><span class="lbl la">Hoy</span><span class="lbl lb">Cómo queda</span></div>
  <input type="range" min="0" max="100" value="50" aria-label="Comparar">
  <p class="nota">Frentes de melamina blanca, tapa y estante flotante color madera (tono a confirmar), varillado de madera a la izquierda. La TV va centrada y tapa la caja de tomas de arriba; el tamaño se decide más adelante.</p></div>
+<button class="obsbtn" data-sec="Mueble TV SUM">💬 Dejar una observación sobre este mueble</button>
 <h3>Medidas y terminaciones (plano PlanArq)</h3>
 <table><thead><tr><th>Parte</th><th>Medida</th><th>Detalle</th></tr></thead><tbody><tr><td>Largo total</td><td>2,88 m</td><td>Contra la pared; del lado derecho termina contra la columna</td></tr><tr><td>Alto</td><td>0,80 m</td><td>Cuerpo de 0,70 m sobre zócalo de 0,10 m</td></tr><tr><td>Módulo izquierdo</td><td>0,81 m</td><td>3 cajones</td></tr><tr><td>Módulos centrales</td><td>3 × 0,54 m</td><td>3 puertas batientes</td></tr><tr><td>Módulo derecho</td><td>0,39 m</td><td>3 cajones</td></tr><tr><td>Profundidad</td><td>0,59 / 0,45 / 0,19 m</td><td>Frente recto; el fondo sigue la pared (pilastra y columna)</td></tr><tr><td>Tapa</td><td>Largo total</td><td>Color madera (tono a confirmar)</td></tr><tr><td>Frentes</td><td>—</td><td>Melamina blanca, como los cuerpos armados</td></tr><tr><td>Estante flotante</td><td>1,30 m</td><td>Sobre la pilastra; altura final según la TV</td></tr><tr><td>Varillado</td><td>Del piso al techo</td><td>Pared izquierda, ancho aprox. 1,00 m</td></tr><tr><td>TV</td><td>A definir</td><td>Centrada sobre el mueble, tapando la caja de tomas de arriba</td></tr><tr><td>Electricidad</td><td>—</td><td>No hace falta instalación nueva: tomas arriba (detrás de la TV) y abajo (dentro del mueble)</td></tr></tbody></table>
 <h3>Plano original</h3><img class="plano" loading="lazy" src="img/plano-mueble-tv.jpg" alt="Plano Mueble TV SUM">
@@ -69,6 +89,7 @@ footer{text-align:center;font-size:13px;color:#777;padding:20px}
   <div class="bar"></div><div class="knob">⇆</div><span class="lbl la">Hoy</span><span class="lbl lb">Cómo queda</span></div>
  <input type="range" min="0" max="100" value="50" aria-label="Comparar">
  <p class="nota">Estantería de 0,96 × 2,14 m en melamina blanca, como el marco que ya está colocado.</p></div>
+<button class="obsbtn" data-sec="Mueble escalera">💬 Dejar una observación sobre este mueble</button>
 <h3>Medidas (plano PlanArq)</h3>
 <p>Estantería abierta de 0,96 m × 2,14 m que ocupa todo el hueco del nicho, con módulos alternados de 0,30 y 0,60 m.</p>
 <table><thead><tr><th>Columna</th><th>Ancho</th><th>Altos de los huecos, de arriba hacia abajo</th></tr></thead><tbody><tr><td>Izquierda</td><td>0,30 m (0,60 m arriba y abajo)</td><td>0,22 · 0,30 · 0,60 · 0,60 · 0,30 m</td></tr><tr><td>Derecha</td><td>0,60 m (0,30 m arriba y abajo)</td><td>0,22 · 0,60 · 0,30 · 0,60 · 0,30 m</td></tr><tr><td>Total</td><td>0,96 m</td><td>2,14 m</td></tr></tbody></table>
@@ -84,11 +105,20 @@ footer{text-align:center;font-size:13px;color:#777;padding:20px}
 <table><thead><tr><th>Tema</th><th>A definir</th></tr></thead><tbody><tr><td>Lo ya hecho</td><td>Revisar el marco del nicho y medir el hueco libre antes de cortar</td></tr><tr><td>Profundidad</td><td>La da el fondo del nicho</td></tr><tr><td>Material y color</td><td>Todo blanco, o estantes color madera como la tapa del SUM</td></tr><tr><td>Fijación</td><td>Bien amurada a la pared: pieza alta junto a la escalera</td></tr></tbody></table>
 </section>
 
+<section id="observaciones"><h2>Observaciones</h2>
+<p>Lo que escriban acá le llega a Marce y lo ven los tres. Lo que vas escribiendo queda guardado en tu equipo hasta que lo mandás.</p>
+<div class="form"><select id="oSec"><option>General</option><option>Mueble TV SUM</option><option>Mueble escalera</option></select>
+<textarea id="oTx" placeholder="Escribí tu observación…"></textarea>
+<div class="fila"><button class="envia" id="oEnv">Mandar</button><span class="estado" id="oEst"></span></div></div>
+<div id="oLista"><p class="estado">Cargando observaciones…</p></div>
+</section>
+
 <section id="pdf"><h2>PDF completo</h2>
 <p>El mismo contenido, para imprimir o mandar.</p>
 <a class="btn" href="muebles-sum-y-escalera.pdf">Descargar PDF</a>
 </section>
 </main>
+<div class="quien" id="quien" hidden><div class="caja"><h3>¿Quién entra?</h3><p class="estado">Así sabemos de quién es cada observación.</p><button data-q="Marce">Marce</button><button data-q="Euge">Euge</button><button data-q="Israel">Israel</button></div></div>
 <footer>Marcelo Elvira · 15-4564-6462</footer>
 <script>
 document.querySelectorAll('.sl').forEach(sl=>{
@@ -101,4 +131,34 @@ document.querySelectorAll('.sl').forEach(sl=>{
  cmp.addEventListener('pointerdown',e=>{d=true;pos(e);});addEventListener('pointermove',e=>{if(d)pos(e);});addEventListener('pointerup',()=>d=false);
  cmp.addEventListener('touchmove',pos,{passive:true});set(50);
 });
+
+{
+const API='https://script.google.com/macros/s/AKfycbwE6yL9wnKGoS0Tu_UjpjQ_0TnuQl1TwKkkAcKOxgU-iFw_Tot7kg3N8J-rt4CBcYrxPw/exec';
+const ls={g(k){try{return localStorage.getItem('cm_'+k)}catch(e){return null}},s(k,v){try{localStorage.setItem('cm_'+k,v)}catch(e){}}};
+const $=q=>document.querySelector(q);
+let YO=ls.g('yo');
+const Q=$('#quien');
+function pintaYo(){$('#yo').innerHTML=YO?'Entraste como <b>'+YO+'</b><button id="cambiaYo">cambiar</button>':'';const b=$('#cambiaYo');if(b)b.onclick=()=>{Q.hidden=false};}
+Q.querySelectorAll('button').forEach(b=>b.onclick=()=>{YO=b.dataset.q;ls.s('yo',YO);Q.hidden=true;pintaYo();pinta(OBS);});
+if(!YO)Q.hidden=false;pintaYo();
+const tx=$('#oTx'),sec=$('#oSec'),est=$('#oEst');
+tx.value=ls.g('borrador')||'';if(ls.g('borrSec'))sec.value=ls.g('borrSec');
+tx.oninput=()=>{ls.s('borrador',tx.value);est.textContent='Borrador guardado en este equipo';};
+sec.onchange=()=>ls.s('borrSec',sec.value);
+document.querySelectorAll('.obsbtn').forEach(b=>b.onclick=()=>{sec.value=b.dataset.sec;ls.s('borrSec',sec.value);$('#observaciones').scrollIntoView({behavior:'smooth'});setTimeout(()=>tx.focus(),400);});
+let OBS=[];try{OBS=JSON.parse(ls.g('copia')||'[]')}catch(e){}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pinta(L){const el=$('#oLista');if(!L.length){el.innerHTML='<p class="estado">Todavía no hay observaciones.</p>';return}
+ el.innerHTML=L.slice().reverse().map(o=>'<div class="ob'+(o.h?' hecha':'')+'"><div class="cab"><b>'+esc(o.q)+'</b><span>'+esc(o.f)+'</span><span class="chip">'+esc(o.s)+'</span><span class="acc">'+(YO==='Marce'?'<label><input type="checkbox" data-h="'+o.id+'"'+(o.h?' checked':'')+'> resuelta</label>':'')+(o.q===YO?'<button data-b="'+o.id+'">borrar</button>':'')+'</span></div><div class="tx">'+esc(o.t)+'</div></div>').join('');
+ el.querySelectorAll('[data-h]').forEach(c=>c.onchange=()=>post({accion:'hecha',id:c.dataset.h,h:c.checked,q:YO}));
+ el.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='¿seguro?';return}post({accion:'borrar',id:b.dataset.b,q:YO});});}
+async function post(o){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});const j=await r.json();if(j.obs){OBS=j.obs;ls.s('copia',JSON.stringify(OBS));pinta(OBS)}return j}
+async function cargar(){try{const r=await fetch(API);const j=await r.json();if(j.obs){OBS=j.obs;ls.s('copia',JSON.stringify(OBS))}}catch(e){}pinta(OBS);}
+async function mandarCola(){let c=[];try{c=JSON.parse(ls.g('cola')||'[]')}catch(e){}while(c.length){try{const j=await post(c[0]);if(!j.ok&&j.error!=='vacía')break;c.shift();ls.s('cola',JSON.stringify(c))}catch(e){break}}return c.length}
+$('#oEnv').onclick=async()=>{if(!YO){Q.hidden=false;return}const t=tx.value.trim();if(!t){est.textContent='Escribí algo primero';return}
+ const c=JSON.parse(ls.g('cola')||'[]');c.push({accion:'nueva',q:YO,s:sec.value,t});ls.s('cola',JSON.stringify(c));
+ tx.value='';ls.s('borrador','');est.textContent='Mandando…';const falta=await mandarCola();
+ est.textContent=falta?'Sin conexión: queda guardada y se manda sola cuando vuelva':'✓ Enviada';};
+mandarCola().then(cargar);setInterval(cargar,60000);addEventListener('online',()=>mandarCola().then(cargar));
+}
 </script></body></html>
