@@ -12,7 +12,7 @@
    PICTURE: portada ilustrada + el plano real con pines tocables; cada animal es una figurita
    COLOUR and TYPE: crema de papel, marrón tierra, rojo ladrillo y mostaza como en el plano; un color por sector; Luckiest Guy + Nunito
    LAYOUT: portada, plano, agenda del día, sectores con figuritas; la ficha se abre como hoja completa */
-html{scroll-behavior:smooth}[id^=s-]{scroll-margin-top:72px}
+html{scroll-behavior:smooth}[id^=s-]{scroll-margin-top:calc(var(--qnh,56px) + 8px)}#s-ani .sec{scroll-margin-top:130px}
 :root{color-scheme:light dark;--bg:light-dark(#f3ead7,#1b1612);--card:light-dark(#fffaf0,#2a221c);--ink:light-dark(#3a2c22,#f4eadb);--mut:light-dark(#7a6656,#bba894);--line:light-dark(#e2d3b8,#43382e);--br:#4f3f33;--red:#b4432e;--mus:#f2c230;--mk:#6E1E2E}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -68,12 +68,14 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
 </svg>
 <style>
 /* navegación rápida */
-.qn{background:var(--br);padding:8px max(4vw,14px);overflow-x:auto;scrollbar-width:none}
-.qn .wrap{display:flex;gap:8px;white-space:nowrap}
-.qn a{color:#fff;text-decoration:none;font:900 14px Nunito;border:2px solid #ffffff40;border-radius:99px;padding:7px 14px;display:inline-flex;gap:6px;align-items:center;min-height:40px}
+.qn{position:sticky;top:0;z-index:6;background:var(--br);padding:8px max(4vw,14px);overflow-x:auto;scrollbar-width:none;box-shadow:0 4px 12px #0003}
+.qn::-webkit-scrollbar{display:none}
+.qn .wrap{display:flex;gap:8px;white-space:nowrap;width:max-content;min-width:100%}
+@media(min-width:1100px){.qn .wrap{justify-content:center}}
+.qn a{flex:none;color:#fff;text-decoration:none;font:900 14px Nunito;border:2px solid #ffffff40;border-radius:99px;padding:7px 14px;display:inline-flex;gap:6px;align-items:center;min-height:40px}
 .qn a svg{width:18px;height:18px;color:var(--mus)}
-.qn a.hot{background:var(--mus);color:var(--br);border-color:var(--mus)}
-.qn a.hot svg{color:var(--br)}
+.qn a.on{background:var(--mus);color:var(--br);border-color:var(--mus)}
+.qn a.on svg{color:var(--br)}
 
 /* logro desbloqueado */
 .ach{position:fixed;inset:14px auto auto 50%;margin:0;border:0;padding:0;background:none;overflow:visible;height:auto;z-index:99;width:min(440px,94vw);transform:translate(-50%,-160%);transition:transform .55s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
@@ -259,8 +261,8 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
 <a href="#s-rec"><svg class="i"><use href="#i-clock"/></svg>Recorridos</a>
 <a href="#s-act"><svg class="i"><use href="#i-star"/></svg>Actividades</a>
 <a href="#s-ani"><svg class="i"><use href="#i-eye"/></svg>Animales</a>
-<a href="#s-alb" class="hot"><svg class="i"><use href="#i-shield"/></svg>Álbum y logros</a>
-<a href="#s-quiz" class="hot"><svg class="i"><use href="#i-bulb"/></svg>Quiz</a>
+<a href="#s-alb"><svg class="i"><use href="#i-shield"/></svg>Álbum y logros</a>
+<a href="#s-quiz"><svg class="i"><use href="#i-bulb"/></svg>Quiz</a>
 <a href="#s-tmk"><svg class="i"><use href="#i-heart"/></svg>Datos de Temaikèn</a>
 </div></nav>
 
@@ -317,7 +319,7 @@ details.gd summary{cursor:pointer;font:22px "Luckiest Guy";color:var(--br);list-
 </div></section>
 
 <style>
-.ctrl{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:3px solid var(--br);padding:10px max(4vw,14px)}
+.ctrl{position:sticky;top:var(--qnh,56px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:3px solid var(--br);padding:10px max(4vw,14px)}
 .ctrl .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chip{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px 6px 8px;min-height:44px;cursor:pointer;font-weight:900;font-size:15px;display:inline-flex;align-items:center;gap:6px}
 .chip .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--c)}
@@ -328,7 +330,8 @@ details.gd summary{cursor:pointer;font:22px "Luckiest Guy";color:var(--br);list-
 #q:focus-visible,.chip:focus-visible,.fig:focus-visible{outline:3px solid var(--mk);outline-offset:2px}
 @media(max-width:700px){.ctrl .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chip{flex:none}#q{order:-1;flex:0 0 150px!important}}
 </style>
-<nav class="ctrl" aria-label="Filtros" id="s-ani"><div class="wrap" id="chips"><input id="q" type="search" placeholder="Buscar animal…" aria-label="Buscar animal"></div></nav>
+<div id="s-ani">
+<nav class="ctrl" aria-label="Filtros"><div class="wrap" id="chips"><input id="q" type="search" placeholder="Buscar animal…" aria-label="Buscar animal"></div></nav>
 
 <style>
 .sec{margin:40px 0 16px;border-radius:22px;overflow:hidden;position:relative;color:#fff;background:var(--c);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:120px;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 55%,#000)}
@@ -357,6 +360,7 @@ footer{color:var(--mut);font-size:13px}
 </style>
 <main class="band" style="padding-top:8px"><div class="wrap" id="list"></div>
 <p class="empty" id="none" hidden>No encontramos ese animal. Probá con otro nombre.</p></main>
+</div>
 <div class="strip" id="s-alb"><div class="wrap"><h2>Álbumes y logros de cada familia</h2></div></div>
 <section class="band" style="padding-top:18px"><div class="wrap">
   <div class="albt" id="albt"></div>
@@ -889,6 +893,15 @@ function endQ(){
 function closeQ(){try{speechSynthesis.cancel()}catch(e){}$("qdlg").close()}
 function confetti(){const C=["#f2c230","#e0607e","#7ccf6b","#1A9AA0","#fff","#C2417A"];for(let i=0;i<60;i++){const d=document.createElement("i");d.className="conf";d.style.left=Math.random()*100+"vw";d.style.background=C[i%C.length];d.style.animationDuration=(1.6+Math.random()*1.8)+"s";d.style.animationDelay=Math.random()*.5+"s";d.style.borderRadius=i%3?"2px":"50%";document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}}
 $("qdlg").addEventListener("cancel",()=>{try{speechSynthesis.cancel()}catch(e){}});
+
+/* barra de secciones: marca la sección actual y la mantiene visible */
+{const qn=document.querySelector(".qn"),links=[...qn.querySelectorAll("a")];
+ const setH=()=>document.documentElement.style.setProperty("--qnh",qn.offsetHeight+"px");setH();addEventListener("resize",setH);
+ const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+ let cur=null;const mark=()=>{const y=qn.offsetHeight+40;let k=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)k=i});
+  if(k!==cur){cur=k;links.forEach((a,i)=>a.classList.toggle("on",i==k));if(k>=0){const a=links[k];qn.scrollTo({left:a.offsetLeft-qn.clientWidth/2+a.offsetWidth/2,behavior:"smooth"})}}};
+ addEventListener("scroll",mark,{passive:true});mark();
+ links.forEach(a=>a.onclick=e=>{e.preventDefault();const s=document.querySelector(a.getAttribute("href"));const go=()=>scrollTo({top:s.getBoundingClientRect().top+scrollY-qn.offsetHeight-6,behavior:"smooth"});go();setTimeout(go,700)});}
 
 render();
 if(!fam)askFam();
