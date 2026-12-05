@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Temaikèn · Guía de animales · 12-26</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Rye&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: folleto de bioparque para leer en familia, parados frente al recinto
    IDEA: el plano oficial de Temaikèn (bandas marrones, letras de aventura, sello rojo) convertido en álbum de figuritas
    PICTURE: portada ilustrada + el plano real con pines tocables; cada animal es una figurita
    COLOUR and TYPE: crema de papel, marrón tierra, rojo ladrillo y mostaza como en el plano; un color por sector; Luckiest Guy + Nunito
    LAYOUT: portada, plano, agenda del día, sectores con figuritas; la ficha se abre como hoja completa */
+html{scroll-behavior:smooth}[id^=s-]{scroll-margin-top:72px}
 :root{color-scheme:light dark;--bg:light-dark(#f3ead7,#1b1612);--card:light-dark(#fffaf0,#2a221c);--ink:light-dark(#3a2c22,#f4eadb);--mut:light-dark(#7a6656,#bba894);--line:light-dark(#e2d3b8,#43382e);--br:#4f3f33;--red:#b4432e;--mus:#f2c230;--mk:#6E1E2E}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -65,6 +66,165 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
  <symbol id="s-ch" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6v11H3z"/><path d="M9 21v-6h6v6M9 15l6 6M15 15l-6 6"/></symbol>
  <symbol id="s-as" viewBox="0 0 24 24"><path d="M12 3 4 8h16zM6 8v3h12V8M3 13l9-2 9 2M7 13v8M17 13v8M5 21h14"/></symbol>
 </svg>
+<style>
+/* navegación rápida */
+.qn{background:var(--br);padding:8px max(4vw,14px);overflow-x:auto;scrollbar-width:none}
+.qn .wrap{display:flex;gap:8px;white-space:nowrap}
+.qn a{color:#fff;text-decoration:none;font:900 14px Nunito;border:2px solid #ffffff40;border-radius:99px;padding:7px 14px;display:inline-flex;gap:6px;align-items:center;min-height:40px}
+.qn a svg{width:18px;height:18px;color:var(--mus)}
+.qn a.hot{background:var(--mus);color:var(--br);border-color:var(--mus)}
+.qn a.hot svg{color:var(--br)}
+
+/* logro desbloqueado */
+.ach{position:fixed;inset:14px auto auto 50%;margin:0;border:0;padding:0;background:none;overflow:visible;height:auto;z-index:99;width:min(440px,94vw);transform:translate(-50%,-160%);transition:transform .55s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.ach.in{transform:translate(-50%,0)}
+.ach .bx{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px 12px 12px;background:radial-gradient(120% 140% at 0 0,#3a2d22,#15110d 70%);color:#efe2c6;border-radius:6px;box-shadow:0 18px 40px #000a,inset 0 0 0 1px #000,inset 0 0 0 3px #b8914f,inset 0 0 0 4px #000,inset 0 0 0 6px #6b5230;overflow:hidden}
+.ach .bx::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#0000 35%,#fff3 50%,#0000 65%);transform:translateX(-120%)}
+.ach.in .bx::after{animation:shine 1.2s .45s ease-out}
+@keyframes shine{to{transform:translateX(120%)}}
+.ach .md{position:relative;width:76px;height:76px;border-radius:50%;padding:4px;background:conic-gradient(#e9c97f,#8a6a35,#f3dc9a,#8a6a35,#e9c97f);box-shadow:0 0 0 2px #000,0 0 18px #e9c97f66}
+.ach .md img,.ach .md .ico{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#2b2118;filter:sepia(.25) saturate(1.15)}
+.ach .md .ico svg{width:38px;height:38px;color:#e9c97f}
+.ach .k{font:12px "Rye",Georgia,serif;letter-spacing:.2em;color:#d9b770;text-transform:uppercase}
+.ach .t{font:24px/1.05 "Rye",Georgia,serif;color:#fff;margin:2px 0 3px;text-shadow:0 2px 0 #000}
+.ach .s{font:700 13px Nunito;color:#cbb898}
+.ach .rule{height:1px;background:linear-gradient(90deg,#b8914f,#0000);margin:4px 0}
+
+/* álbumes */
+.albt{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.albt button{flex:1 1 220px;display:flex;gap:10px;align-items:center;border:3px solid var(--line);background:var(--card);border-radius:20px;padding:10px 14px;cursor:pointer;text-align:left}
+.albt button[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.albt .avs{display:flex}
+.albt .avs img{width:38px;height:38px;border-radius:50%;border:2px solid var(--card);margin-left:-10px;object-fit:cover}
+.albt .avs img:first-child{margin-left:0}
+.albt b{font:20px "Luckiest Guy";color:var(--br);display:block;letter-spacing:.02em}
+:root[data-theme=dark] .albt b{color:var(--mus)}
+.albt small{font-weight:800;color:var(--mut)}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:6px 0 22px}
+.mdl{display:grid;justify-items:center;text-align:center;gap:6px;padding:10px 6px 12px;border-radius:16px;background:#1c1712;color:#efe2c6;box-shadow:inset 0 0 0 2px #6b5230}
+.mdl .c{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#e9c97f,#8a6a35,#f3dc9a,#8a6a35,#e9c97f);box-shadow:0 0 0 2px #000}
+.mdl .c span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--mc,#3a2d22);color:#fff}
+.mdl .c svg{width:26px;height:26px}
+.mdl b{font:12px/1.15 "Rye",Georgia,serif;letter-spacing:.02em}
+.mdl small{font:700 11px/1.2 Nunito;color:#b9a684}
+.mdl.off{background:var(--card);color:var(--mut);box-shadow:inset 0 0 0 2px var(--line)}
+.mdl.off .c{background:var(--line);box-shadow:none}
+.mdl.off .c span{background:var(--bg);color:var(--mut)}
+.mdl.off b{color:var(--mut)}
+.mdl.off small{color:var(--mut)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.slot{position:relative;aspect-ratio:3/4;border-radius:14px;border:0;padding:0;overflow:hidden;cursor:pointer;background:var(--card);box-shadow:inset 0 0 0 2px var(--line)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot.no img{object-fit:contain;padding:14px 10px 26px;filter:brightness(0);opacity:.16}
+.slot.no .q{position:absolute;inset:0;display:grid;place-items:center;font:40px "Luckiest Guy";color:var(--line)}
+.slot.ok{box-shadow:0 0 0 3px var(--c),0 5px 0 color-mix(in srgb,var(--c) 55%,#000)}
+.slot .lb{position:absolute;inset:auto 0 0 0;padding:16px 6px 5px;font:900 11px/1.15 Nunito;color:#fff;background:linear-gradient(#0000,#000c);text-align:center}
+.slot.no .lb{background:none;color:var(--mut)}
+.slot .hh{position:absolute;top:5px;right:5px;background:#1c1712;color:#e9c97f;border-radius:99px;font:900 10px Nunito;padding:1px 6px}
+
+/* recorridos */
+.rts{display:grid;gap:16px}
+.rtab{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.rtab button{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:900;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.rtab button[aria-pressed=true]{background:var(--rc);border-color:var(--rc);color:#fff}
+.rt{background:var(--card);border-radius:24px;border:3px solid color-mix(in srgb,var(--rc) 45%,var(--line));overflow:hidden}
+.rt .hd{background:var(--rc);color:#fff;padding:16px 18px}
+.rt .hd h3{font-size:clamp(26px,4.5vw,36px)}
+.rt .hd p{margin:.3em 0 0;font-weight:800}
+.rt .bd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;padding:18px}
+@media(max-width:760px){.rt .bd{grid-template-columns:1fr}}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:31px;top:8px;bottom:8px;width:4px;border-radius:2px;background:repeating-linear-gradient(180deg,var(--line) 0 8px,#0000 8px 14px)}
+.tl li{position:relative;display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;align-items:start;padding:6px 0}
+.tl .hr{position:relative;z-index:1;display:grid;place-items:center;width:66px;height:30px;border-radius:99px;background:var(--c);color:#fff;font:15px "Luckiest Guy";letter-spacing:.03em}
+.tl b{display:block;line-height:1.25}
+.tl span{font-size:14px;color:var(--mut);font-weight:700}
+.tl .im{display:flex;gap:4px;margin-top:4px}
+.tl .im img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--c)}
+.pc{display:grid;gap:10px;align-content:start}
+.pc .bx{border-radius:18px;padding:12px 14px}
+.pc .bx h4{margin:0 0 6px;font:20px "Luckiest Guy";display:flex;gap:8px;align-items:center}
+.pc .bx ul{margin:0;padding-left:18px}
+.pc .bx li{margin:3px 0;font-weight:700}
+.pc .pro{background:color-mix(in srgb,#3E8E41 13%,var(--card))}.pc .pro h4{color:#3E8E41}
+.pc .con{background:color-mix(in srgb,#C0392B 11%,var(--card))}.pc .con h4{color:#C0392B}
+.pc .who2{display:flex;gap:8px;align-items:center;font-weight:900;font-size:14px}
+.pc .who2 img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.meter{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-weight:800;font-size:14px;align-items:center}
+.meter i{display:flex;gap:3px}.meter i b{width:16px;height:10px;border-radius:3px;background:var(--line)}.meter i b.on{background:var(--rc)}
+
+/* datos de Temaikèn */
+.dt{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.dt .cd{position:relative;border-radius:22px;padding:16px 16px 18px;color:#fff;background:var(--dc);box-shadow:0 6px 0 color-mix(in srgb,var(--dc) 55%,#000);overflow:hidden}
+.dt .cd::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:#ffffff1c}
+.dt .cd svg{position:absolute;right:14px;top:14px;width:30px;height:30px;opacity:.9}
+.dt .cd b{display:block;font:clamp(30px,5vw,40px)/1 "Luckiest Guy";letter-spacing:.02em;text-shadow:0 3px 0 #0003;margin:2px 44px 8px 0}
+.dt .cd span{font-weight:800;line-height:1.4}
+.dt .cd.w2{grid-column:span 2}
+@media(max-width:560px){.dt .cd.w2{grid-column:auto}}
+
+/* quiz */
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.kid{position:relative;border:0;border-radius:26px;padding:16px;cursor:pointer;color:#fff;background:var(--kc);text-align:left;box-shadow:0 8px 0 color-mix(in srgb,var(--kc) 55%,#000);transition:transform .2s;overflow:hidden}
+.kid:hover{transform:translateY(-4px) rotate(-1deg)}
+.kid img{width:96px;height:96px;border-radius:50%;border:5px solid #fff;object-fit:cover;box-shadow:0 6px 14px #0004;background:#fff}
+.kid h3{font-size:34px;margin-top:8px;text-shadow:0 3px 0 #0003}
+.kid small{display:block;font-weight:800;opacity:.95}
+.kid .st{display:flex;gap:2px;margin-top:8px;min-height:22px}
+.kid .st svg{width:20px;height:20px;fill:#ffd447;stroke:#8a5a00;stroke-width:1.2}
+.kid .go{position:absolute;right:14px;top:14px;background:#fff;color:var(--kc);border-radius:99px;padding:6px 12px;font:900 14px Nunito}
+.kid::after{content:"";position:absolute;right:-40px;bottom:-40px;width:140px;height:140px;border-radius:50%;background:#ffffff22}
+#qdlg{border:0;padding:0;width:min(760px,100vw);max-height:100dvh;border-radius:28px;background:var(--kc);color:#fff;overflow:hidden}
+#qdlg::backdrop{background:#000c}
+@media(max-width:600px){#qdlg{border-radius:0;width:100vw;max-width:100vw;height:100dvh}}
+.qz{position:relative;min-height:min(92dvh,720px);display:flex;flex-direction:column;padding:16px 16px 22px;background:radial-gradient(circle at 20% 0,#ffffff30,#0000 40%),radial-gradient(circle at 100% 100%,#00000030,#0000 50%)}
+.qz .top{display:flex;align-items:center;gap:10px}
+.qz .top img{width:52px;height:52px;border-radius:50%;border:3px solid #fff;object-fit:cover}
+.qz .top b{font:26px "Luckiest Guy";flex:1}
+.qz .top button{width:46px;height:46px;border-radius:50%;border:0;background:#0003;color:#fff;font-size:22px;cursor:pointer}
+.qz .dots{display:flex;gap:6px;margin:12px 0 4px;flex-wrap:wrap}
+.qz .dots i{width:22px;height:8px;border-radius:4px;background:#ffffff4d}
+.qz .dots i.ok{background:#ffd447}.qz .dots i.no{background:#00000040}.qz .dots i.cur{background:#fff}
+.qz h2{font-size:clamp(28px,6vw,44px);margin:14px 0 6px;text-shadow:0 3px 0 #0003}
+.qz .say{align-self:flex-start;border:0;border-radius:99px;background:#fff;color:var(--kc);font:900 15px Nunito;padding:8px 14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;min-height:44px}
+.qz .say svg{width:20px;height:20px}
+.ops{display:grid;gap:12px;margin-top:16px;flex:1;align-content:start}
+.ops.n2{grid-template-columns:1fr 1fr}.ops.n3{grid-template-columns:1fr 1fr 1fr}
+.ops.n4{grid-template-columns:1fr 1fr}
+.ops:has(.tx){grid-template-columns:1fr}
+.ops.n3:has(.pic){grid-template-columns:repeat(3,1fr)}
+.op{position:relative;border:0;border-radius:24px;background:#fff;color:#3a2c22;cursor:pointer;padding:0;overflow:hidden;box-shadow:0 7px 0 #0003;transition:transform .15s;min-height:64px}
+.op:active{transform:scale(.97)}
+.op.pic{aspect-ratio:1}
+.op.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.op.pic .nm{position:absolute;inset:auto 0 0 0;padding:14px 8px 8px;background:linear-gradient(#0000,#000b);color:#fff;font:900 16px Nunito;text-align:center}
+.op.tx{display:flex;align-items:center;gap:12px;padding:14px 16px;text-align:left;font:900 18px/1.25 Nunito}
+.op.tx .ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--kc);color:#fff}
+.op.tx .ic svg{width:24px;height:24px}
+.op.tx .lt{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--kc);color:#fff;font:18px "Luckiest Guy"}
+.op.good{outline:6px solid #7CFC8A;animation:pop .45s}
+.op.bad{animation:shake .4s;opacity:.45}
+.op[disabled]{cursor:default}
+@keyframes pop{50%{transform:scale(1.06)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.fb{margin-top:14px;border-radius:20px;background:#fff;color:#3a2c22;padding:12px 14px;display:none;gap:12px;align-items:center}
+.fb.on{display:flex}
+.fb b{font:24px "Luckiest Guy";color:var(--kc)}
+.fb p{margin:2px 0 0;font-weight:700}
+.fb button{margin-left:auto;flex:none;border:0;border-radius:99px;background:var(--kc);color:#fff;font:900 17px Nunito;padding:12px 18px;cursor:pointer;min-height:48px}
+.end{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;gap:12px}
+.end img{width:150px;height:150px;border-radius:50%;border:7px solid #fff;object-fit:cover;box-shadow:0 10px 30px #0005}
+.end .big{font:clamp(44px,9vw,70px)/1 "Luckiest Guy";text-shadow:0 4px 0 #0003}
+.end .st{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.end .st svg{width:40px;height:40px;fill:#ffd447;stroke:#8a5a00;stroke-width:1;animation:pop .5s backwards}
+.end .st svg.off{fill:#ffffff40;stroke:none}
+.end .bt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.end .bt button{border:0;border-radius:99px;font:900 17px Nunito;padding:12px 20px;min-height:50px;cursor:pointer}
+.conf{position:fixed;top:-20px;width:10px;height:16px;z-index:100;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.star-fly{position:absolute;width:70px;height:70px;fill:#ffd447;stroke:#8a5a00;left:50%;top:40%;transform:translate(-50%,-50%);animation:sf .8s forwards;pointer-events:none}
+@keyframes sf{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}40%{transform:translate(-50%,-50%) scale(1.4);opacity:1}100%{transform:translate(-50%,-260%) scale(.6);opacity:0}}
+</style>
 
 <style>
 .hero0{position:relative;color:#fff;background:#2a1d12}
@@ -94,6 +254,15 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
   </div>
   <div class="prog"><div>Álbum de figuritas de <b id="myf" style="font-size:20px">…</b></div><b id="cnt">0</b> <span id="tot"></span><div class="bar"><i id="pbar"></i></div><div class="stk" id="stk"></div><div class="fam" id="fam"></div><button class="who" id="who">Cambiar familia</button><div class="sync" id="sync"></div></div>
 </div></header>
+<nav class="qn" aria-label="Secciones"><div class="wrap">
+<a href="#s-plano"><svg class="i"><use href="#i-pin"/></svg>Plano</a>
+<a href="#s-rec"><svg class="i"><use href="#i-clock"/></svg>Recorridos</a>
+<a href="#s-act"><svg class="i"><use href="#i-star"/></svg>Actividades</a>
+<a href="#s-ani"><svg class="i"><use href="#i-eye"/></svg>Animales</a>
+<a href="#s-alb" class="hot"><svg class="i"><use href="#i-shield"/></svg>Álbum y logros</a>
+<a href="#s-quiz" class="hot"><svg class="i"><use href="#i-bulb"/></svg>Quiz</a>
+<a href="#s-tmk"><svg class="i"><use href="#i-heart"/></svg>Datos de Temaikèn</a>
+</div></nav>
 
 <style>
 .plano{position:relative;border-radius:24px;overflow:auto;background:#2a2017;box-shadow:0 14px 40px #0003;max-height:80vh;-webkit-overflow-scrolling:touch}
@@ -109,10 +278,17 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
 .zb svg{width:22px;height:22px}
 .pnote{color:var(--mut);font-size:13px;margin:8px 2px 0}
 </style>
-<div class="strip"><div class="wrap"><h2>El plano del Bioparque</h2></div></div>
+<div class="strip" id="s-plano"><div class="wrap"><h2>El plano del Bioparque</h2></div></div>
 <section class="band" style="padding-top:18px"><div class="wrap">
   <div class="plano" id="plano"><div class="pz" id="pz"><img src="img/plano.webp" alt="Plano oficial del Bioparque Temaikèn"><div id="pins"></div></div></div>
   <div class="ztools"><span class="pnote" style="margin:auto 0;flex:1">Tocá un pin para ver los animales de ese sector. Acercá con las lupas y deslizá el plano.</span><button class="zb" id="zo" aria-label="Alejar"><svg class="i"><use href="#i-zout"/></svg></button><button class="zb" id="zi" aria-label="Acercar"><svg class="i"><use href="#i-zin"/></svg></button></div>
+</div></section>
+
+<div class="strip" id="s-rec"><div class="wrap"><h2>Recorridos propuestos · llegando a las 10</h2></div></div>
+<section class="band" style="padding-top:18px"><div class="wrap">
+  <p class="tip">Cuatro maneras de armar el día. Todas respetan los horarios de las charlas del fin de semana y que El Lugar de las Aves abre recién a las 12.</p>
+  <div class="rtab" id="rtab"></div>
+  <div class="rts" id="rts"></div>
 </div></section>
 
 <style>
@@ -133,7 +309,7 @@ details.gd{margin-top:18px}
 details.gd summary{cursor:pointer;font:22px "Luckiest Guy";color:var(--br);list-style:none;display:flex;gap:8px;align-items:center}
 :root[data-theme=dark] details.gd summary{color:var(--mus)}
 </style>
-<div class="strip"><div class="wrap"><h2>Actividades · sábados, domingos y feriados</h2></div></div>
+<div class="strip" id="s-act"><div class="wrap"><h2>Actividades · sábados, domingos y feriados</h2></div></div>
 <section class="band" style="padding-top:18px"><div class="wrap">
   <p class="tip">El Lugar de las Aves abre de 12 a 17:30. Arrancá por África (hipopótamos a las 11:00) y dejá las aves para después del almuerzo.</p>
   <div class="ag" id="agenda"></div>
@@ -152,7 +328,7 @@ details.gd summary{cursor:pointer;font:22px "Luckiest Guy";color:var(--br);list-
 #q:focus-visible,.chip:focus-visible,.fig:focus-visible{outline:3px solid var(--mk);outline-offset:2px}
 @media(max-width:700px){.ctrl .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chip{flex:none}#q{order:-1;flex:0 0 150px!important}}
 </style>
-<nav class="ctrl" aria-label="Filtros"><div class="wrap" id="chips"><input id="q" type="search" placeholder="Buscar animal…" aria-label="Buscar animal"></div></nav>
+<nav class="ctrl" aria-label="Filtros" id="s-ani"><div class="wrap" id="chips"><input id="q" type="search" placeholder="Buscar animal…" aria-label="Buscar animal"></div></nav>
 
 <style>
 .sec{margin:40px 0 16px;border-radius:22px;overflow:hidden;position:relative;color:#fff;background:var(--c);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:120px;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 55%,#000)}
@@ -181,6 +357,25 @@ footer{color:var(--mut);font-size:13px}
 </style>
 <main class="band" style="padding-top:8px"><div class="wrap" id="list"></div>
 <p class="empty" id="none" hidden>No encontramos ese animal. Probá con otro nombre.</p></main>
+<div class="strip" id="s-alb"><div class="wrap"><h2>Álbumes y logros de cada familia</h2></div></div>
+<section class="band" style="padding-top:18px"><div class="wrap">
+  <div class="albt" id="albt"></div>
+  <div class="h" style="--c:var(--red);margin-top:4px"><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span>Logros</div>
+  <div class="medals" id="medals"></div>
+  <div class="h" style="--c:var(--red)"><span class="ic"><svg class="i"><use href="#i-camera"/></svg></span>Figuritas <span id="albn" style="font:900 16px Nunito;color:var(--mut)"></span></div>
+  <div class="slots" id="slots"></div>
+</div></section>
+<div class="strip" id="s-quiz"><div class="wrap"><h2>Quiz para el viaje de vuelta</h2></div></div>
+<section class="band" style="padding-top:18px"><div class="wrap">
+  <p class="tip">Cada uno tiene su propio juego, armado para su edad. A Luca y a Lara el celular les lee la pregunta en voz alta y contestan tocando el dibujo. Jaz y Male suman estrellas y queda guardado el mejor puntaje en su familia.</p>
+  <div class="kids" id="kids"></div>
+</div></section>
+<dialog id="qdlg" aria-label="Quiz"><div class="qz" id="qz"></div></dialog>
+<div class="strip" id="s-tmk"><div class="wrap"><h2>Datos curiosos de Temaikèn</h2></div></div>
+<section class="band" style="padding-top:18px"><div class="wrap">
+  <div class="dt" id="dt"></div>
+  <p class="pnote">Fuentes: Fundación Temaikèn (reportes anuales), La Nación, Página/12, Diario de Cuyo, Mercado, Ecoticias y Lmneuquen.</p>
+</div></section>
 
 <style>
 dialog{border:0;padding:0;width:min(780px,100vw);max-height:100dvh;border-radius:28px;background:var(--card);color:var(--ink)}
@@ -442,6 +637,259 @@ function open(i){
 }
 $("dlg").addEventListener("click",e=>{if(e.target.id=="dlg")$("dlg").close()});
 document.addEventListener("keydown",e=>{if(!$("dlg").open)return;if(e.key=="ArrowRight")$("nx").click();if(e.key=="ArrowLeft")$("pv").click()});
+/* ===== logros ===== */
+const MEMB={elvira:["marce","euge","male","jaz","luca"],barbaglia:["juancho","ani","lara"]};
+const SECN={af:["Rey de África","Todos los de África","s-af"],ag:["Buzo del acuario","Toda La vida en el agua","s-ag"],me:["Guardián de la selva","Toda la Mesopotamia","s-me"],pa:["Baqueano patagónico","Toda la Patagonia","s-pa"],av:["Amigo de las aves","Todo El Lugar de las Aves","s-av"],ch:["Granjeros de ley","Toda La Chacra","s-ch"],as:["Viajeros de Asia","Todos los de Asia","s-as"]};
+const BIG5=["hipo","tigre","yaguarete","condor","tiburon"];
+function achList(m){
+ const ids=Object.keys(m).filter(id=>byId[id]!=null),n=ids.length,has=id=>m[id]!=null;
+ const early=ids.filter(id=>{const d=new Date(m[id]);return d.getHours()<11}).length;
+ const L=[
+  {k:"n1",t:"Primer avistaje",s:"Marcaron el primer animal",ic:"i-eye",c:"#8D6E4A",ok:n>=1},
+  {k:"n10",t:"Exploradores",s:"10 animales vistos",ic:"i-camera",c:"#1A9AA0",ok:n>=10},
+  {k:"n25",t:"Rastreadores",s:"25 animales vistos",ic:"i-zin",c:"#7B6FA8",ok:n>=25},
+  {k:"n52",t:"Leyendas de Temaikèn",s:`Los ${A.length} animales`,ic:"i-star",c:"#6E1E2E",ok:n>=A.length},
+  {k:"big5",t:"Los cinco grandes",s:"Hipo, tigre, yaguareté, cóndor y tiburón",ic:"i-bolt",c:"#C0392B",ok:BIG5.every(has)},
+  {k:"early",t:"Madrugadores",s:"5 animales antes de las 11",ic:"i-sun",c:"#D9822B",ok:early>=5}];
+ for(const [s,[t,sub,ic2]] of Object.entries(SECN)){const all=A.filter(a=>a.s==s);L.push({k:"sec-"+s,t,s:sub,ic:ic2,c:S[s].c,ok:all.every(a=>has(a.id))})}
+ return L;
+}
+const toastQ=[];let toastBusy=false;
+function toast(o){toastQ.push(o);if(!toastBusy)nextToast()}
+function nextToast(){const o=toastQ.shift();if(!o){toastBusy=false;return}toastBusy=true;
+ let el=$("ach");if(!el){el=document.createElement("div");el.id="ach";el.className="ach";el.setAttribute("role","status");el.setAttribute("popover","manual");document.body.appendChild(el)}
+ try{if(el.matches(":popover-open"))el.hidePopover();el.showPopover()}catch(e){}
+ el.innerHTML=`<div class="bx"><div class="md">${o.img?`<img src="${o.img}" alt="">`:`<span class="ico">${ic(o.ic||"i-star")}</span>`}</div><div><div class="k">${esc(o.k||"Logro desbloqueado")}</div><div class="t">${esc(o.t)}</div><div class="rule"></div><div class="s">${esc(o.s||"")}</div></div></div>`;
+ chime(o.big);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("in")));
+ setTimeout(()=>{el.classList.remove("in");setTimeout(()=>{if(!toastQ.length){try{el.hidePopover()}catch(e){}}nextToast()},600)},o.big?4200:3200)}
+let AC;function chime(big){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;(big?[523,659,784,1047]:[659,988]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t0+i*.09);g.gain.linearRampToValueAtTime(.12,t0+i*.09+.02);g.gain.exponentialRampToValueAtTime(.001,t0+i*.09+.7);o.connect(g).connect(AC.destination);o.start(t0+i*.09);o.stop(t0+i*.09+.8)})}catch(e){}}
+const _toggle=toggleSeen;
+toggleSeen=function(id){
+ if(!fam){askFam();return}
+ const was=!!seen[id],before=achList(seen).filter(x=>x.ok).map(x=>x.k);
+ _toggle(id);
+ if(was)return;
+ const a=A[byId[id]],n=A.filter(x=>seen[x.id]).length;
+ toast({k:"Nuevo avistaje",t:a.n,s:`Figurita ${n} de ${A.length} · ${FAM[fam].n}`,img:`img/${a.id}.webp`});
+ achList(seen).filter(x=>x.ok&&!before.includes(x.k)).forEach(x=>toast({t:x.t,s:x.s,ic:x.ic,big:true}));
+ renderAlb();
+};
+
+/* ===== álbum ===== */
+let albF=fam||"elvira";
+function renderAlb(){
+ if(!$("albt"))return;
+ $("albt").innerHTML=Object.entries(FAM).map(([k,f])=>{const c=Object.keys(ALL[k]||{}).filter(id=>byId[id]!=null).length;return `<button data-f="${k}" aria-pressed="${k==albF}"><span class="avs">${MEMB[k].map(p=>`<img src="img/av-${p}.webp" alt="">`).join("")}</span><span><b>${f.n}</b><small>${c} de ${A.length} figuritas · ${achList(ALL[k]||{}).filter(x=>x.ok).length} logros</small></span></button>`}).join("");
+ $("albt").querySelectorAll("button").forEach(b=>b.onclick=()=>{albF=b.dataset.f;renderAlb()});
+ const m=ALL[albF]||{};
+ $("medals").innerHTML=achList(m).map(x=>`<div class="mdl ${x.ok?"":"off"}" style="--mc:${x.c}"><span class="c"><span>${ic(x.ic)}</span></span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></div>`).join("");
+ const n=A.filter(a=>m[a.id]).length;$("albn").textContent=`· ${n} de ${A.length}`;
+ const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+ $("slots").innerHTML=A.map((a,i)=>m[a.id]?`<button class="slot ok" data-i="${i}" style="--c:${S[a.s].c}"><img src="img/${a.id}.webp" alt="" loading="lazy"><span class="hh">${hm(m[a.id])}</span><span class="lb">${esc(a.n)}</span></button>`:`<button class="slot no" data-i="${i}" aria-label="Figurita ${i+1} sin ver"><img src="sil/${a.id}.png" alt="" loading="lazy"><span class="q">${i+1}</span><span class="lb">${S[a.s].n}</span></button>`).join("");
+ $("slots").querySelectorAll(".slot").forEach(b=>b.onclick=()=>open(+b.dataset.i));
+}
+const _render=render;render=function(){_render();renderAlb();renderKids()};
+
+/* ===== recorridos ===== */
+const RT=[
+ {id:"a",n:"Siguiendo las charlas",c:"#B4432E",ic:"i-sound",p:"Para llegar a la mayor cantidad de charlas de los guardianes.",ideal:["male","jaz"],walk:4,rest:2,
+  st:[["10:00","ag","La vida en el agua","Acuario y túnel de tiburones",["tiburon","payaso"]],["10:30","ag","Rayas bajo la lupa","Charla",["raya"]],["11:00","af","Hipopótamos, un gigante de África","Charla, y después suricatas, cebras y lémures",["hipo","suricata"]],["12:00","as","Asia","Tigre y zorros voladores",["tigre","zorrovolador"]],["12:45","ch","Almuerzo","Parador del Lago o La Chumbeada",[]],["13:45","av","El Lugar de las Aves","Ya abierto desde las 12",["guacamayo","tucan"]],["15:00","me","Carpinchos, buenos vecinos","Charla en Mesopotamia",["carpincho","yaguarete"]],["16:00","ch","Ordeñe en La Chacra","Charla",["vaca"]],["16:30","pa","Familias de la Patagonia","Charla y cierre",["guanaco","condor"]]],
+  pro:["Llegan a 6 charlas, incluidas hipopótamos y ordeñe.","Ven las aves con todo abierto.","Es el que más figuritas suma para el álbum."],
+  con:["Almuerzo en el horario de más gente.","Mucho ida y vuelta: es el que más se camina.","Día largo para Luca y Lara, sin hueco claro para la siesta."]},
+ {id:"b",n:"Al ritmo de los más chiquitos",c:"#1A9AA0",ic:"i-heart",p:"Pensado para Luca y Lara: animales conocidos primero, comer temprano y siesta en el cochecito.",ideal:["luca","lara"],walk:2,rest:5,
+  st:[["10:00","ch","La Chacra","Vacas, cabras, ovejas y gallinas",["vaca","cabra","gallina"]],["10:45","me","Plaza Osununú","Juegos antes de que pegue el sol",[]],["11:30","ch","Almuerzo temprano","Antes de que se llenen los paradores",[]],["12:15","av","El Lugar de las Aves","Paseo tranquilo: buen momento para la siesta",["guacamayo","flamenco"]],["14:00","af","África","Hipopótamos, cebras y suricatas",["hipo","cebra","suricata"]],["15:00","me","Carpinchos, buenos vecinos","Charla",["carpincho"]],["16:00","ch","Ordeñe","Charla y salida",["vaca"]]],
+  pro:["Comen sin cola y a la hora de los chicos.","La siesta cae en el paseo más tranquilo del día.","Empiezan por animales que Luca y Lara ya reconocen."],
+  con:["Se pierden la charla de los hipopótamos de las 11.","África queda para la hora de más calor.","Pasan dos veces por La Chacra."]},
+ {id:"c",n:"Al revés que todos",c:"#7B6FA8",ic:"i-bolt",p:"La idea es arrancar por el otro lado y almorzar cuando ya bajó la cola.",ideal:["male","jaz"],walk:3,rest:3,
+  st:[["10:00","pa","Patagonia","Cóndor, puma, guanacos y choiques",["condor","puma","guanaco"]],["11:00","me","Yaguareté, embajador de la selva","Charla; a la misma hora está la de tapires",["yaguarete","tapir"]],["12:00","av","Picos curiosos","Charla en El Lugar de las Aves, recién abierto",["tucan","guacamayo"]],["13:30","ch","Almuerzo tarde","Lleven algo para picar antes",[]],["14:30","af","África y Asia","Hipopótamos, cebras, tigre",["hipo","tigre"]],["16:00","ag","Misión rescate, lobo marino","Charla y acuario a resguardo del sol",["lobomarino","tiburon"]]],
+  pro:["Ven a los animales autóctonos con la mañana fresca.","Almuerzo con menos espera.","Terminan en el acuario, a la sombra, en la hora de más calor."],
+  con:["El almuerzo tarde puede poner de mal humor a los más chicos.","Sin charla de hipopótamos ni ordeñe.","Hay que estar atentos al reloj para la charla de las 12."]},
+ {id:"d",n:"Medio día express",c:"#D9822B",ic:"i-sun",p:"Si hace mucho calor o se cansan: lo imperdible en cuatro horas.",ideal:["luca","lara","jaz","male"],walk:2,rest:4,
+  st:[["10:00","ag","La vida en el agua","Tiburones y rayas",["tiburon","raya"]],["11:00","af","Hipopótamos","Charla y sabana africana",["hipo","cebra"]],["12:00","av","El Lugar de las Aves","Vuelta corta apenas abre",["flamenco","tucan"]],["12:45","ch","Almuerzo","Y salida tipo 14",[]]],
+  pro:["Lo más lindo del parque sin agotar a nadie.","Vuelven con los chicos durmiendo en el auto.","Ideal si el pronóstico da mucho calor."],
+  con:["Quedan afuera Patagonia, Mesopotamia y La Chacra.","Pocas figuritas para el álbum.","Sin ordeñe ni charlas de la tarde."]}
+];
+let rtSel="a";
+function renderRT(){
+ $("rtab").innerHTML=RT.map(r=>`<button data-r="${r.id}" aria-pressed="${r.id==rtSel}" style="--rc:${r.c}">${ic(r.ic)}${esc(r.n)}</button>`).join("");
+ $("rtab").querySelectorAll("button").forEach(b=>b.onclick=()=>{rtSel=b.dataset.r;renderRT()});
+ const r=RT.find(x=>x.id==rtSel),dots=(v)=>[1,2,3,4,5].map(j=>`<b class="${j<=v?"on":""}"></b>`).join("");
+ const KN={male:"Male",jaz:"Jaz",luca:"Luca",lara:"Lara"};
+ $("rts").innerHTML=`<article class="rt" style="--rc:${r.c}"><div class="hd"><h3>${esc(r.n)}</h3><p>${esc(r.p)}</p></div><div class="bd">
+ <ol class="tl">${r.st.map(([h,s,t,d,ids])=>`<li style="--c:${S[s].c}"><span class="hr">${h}</span><div><b>${esc(t)}</b><span>${esc(d)}</span>${ids.length?`<div class="im">${ids.map(id=>`<img src="img/${id}.webp" alt="">`).join("")}</div>`:""}</div></li>`).join("")}</ol>
+ <div class="pc"><div class="who2">Ideal para ${r.ideal.map(k=>`<img src="img/av-${k}.webp" alt="${KN[k]}" title="${KN[k]}">`).join("")}</div>
+ <div class="meter"><span>Caminata</span><i>${dots(r.walk)}</i><span>Descanso</span><i>${dots(r.rest)}</i></div>
+ <div class="bx pro"><h4>${ic("i-check")}Ventajas</h4><ul>${r.pro.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+ <div class="bx con"><h4>${ic("i-shield")}Desventajas</h4><ul>${r.con.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></div></article>`;
+}
+renderRT();
+
+/* ===== datos de Temaikèn ===== */
+const DT=[
+ ["Tierra de vida","El nombre viene de la lengua tehuelche: «tem» quiere decir tierra y «aikèn», vida.","i-leaf","#3E8E41",1],
+ ["2002","Es el año en que abrió el bioparque, en Escobar, a unos 50 km de la Ciudad.","i-clock","#8D6E4A"],
+ ["34 ha","Es lo que mide la parte que se recorre: algo así como 34 manzanas.","i-ruler","#D9822B"],
+ ["+200","especies de aves viven en El Lugar de las Aves, el aviario más grande de Sudamérica, con 3 hectáreas.","s-av","#C2417A"],
+ ["2.500","aves, de cinco continentes, se mudaron a ese aviario cuando abrió, el 9 de julio de 2009.","i-egg","#C2417A"],
+ ["1 millón","de litros de agua de mar tiene el gran tanque del acuario: los tiburones pasan a centímetros del vidrio.","s-ag","#1A9AA0",1],
+ ["Sin jaulas","Desde que abrió, los animales viven en ambientes que imitan su hogar, en vez de jaulas.","i-heart","#7B6FA8"],
+ ["+3.000","animales rescatados volvieron a la naturaleza desde el Centro de Recuperación de Temaikèn, de 61 especies distintas.","i-shield","#B4432E",1],
+ ["80 %","de los animales que llegan al centro de rescate son aves.","s-av","#B4432E"],
+ ["+100","cóndores recibieron atención veterinaria en Temaikèn: muchos llegan heridos o envenenados.","s-pa","#7B6FA8"],
+ ["+450","animales fueron atendidos en el centro de rescate en un solo año, en 2024.","i-heart","#B4432E"],
+ ["168 ha","mide la Reserva Natural Osununú, en Misiones, que cuida la Fundación desde 2005. Es la selva que inspiró a Horacio Quiroga.","s-me","#3E8E41",1],
+ ["+300 m²","tiene el mangrullo de Plaza Osununú, la plaza de juegos del parque inspirada en esa reserva.","i-star","#3E8E41"],
+ ["+400.000","personas ya hicieron Planeta Vida, el viaje inmersivo «a bordo» de una nave.","i-globe","#1A9AA0"],
+ ["Chaura","es una huemul que nació el 17 de diciembre de 2025 en la estación de cría de la Fundación en Chubut: la primera nacida de padres también nacidos ahí.","i-egg","#8D6E4A",1],
+ ["Guacamayos","rojos de Temaikèn viajaron al Iberá para ayudar a que vuelva un ave que había desaparecido de Argentina.","s-av","#C0392B"],
+ ["Premio 2025","La Fundación ganó el premio de conservación de WAZA, la asociación mundial de zoológicos y acuarios.","i-star","#6E1E2E"]
+];
+$("dt").innerHTML=DT.map(([b,t,i,c,w])=>`<div class="cd ${w?"w2":""}" style="--dc:${c}">${ic(i)}<b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("");
+
+/* ===== quiz ===== */
+const KIDS=[
+ {id:"luca",n:"Luca",age:"2 años y medio",fam:"elvira",c:"#D9822B",lv:0,nq:6,no:2},
+ {id:"lara",n:"Lara",age:"3 años",fam:"barbaglia",c:"#1A9AA0",lv:1,nq:8,no:3},
+ {id:"jaz",n:"Jaz",age:"6 años",fam:"elvira",c:"#C2417A",lv:2,nq:8,no:3},
+ {id:"male",n:"Male",age:"9 años",fam:"elvira",c:"#B4432E",lv:3,nq:10,no:4}];
+const NM={hipo:"el hipopótamo",cebra:"la cebra",flamenco:"el flamenco",tigre:"el tigre",vaca:"la vaca",oveja:"la oveja",gallina:"la gallina",tucan:"el tucán",tiburon:"el tiburón",payaso:"el pez payaso",tortugalaguna:"la tortuga",cabra:"la cabra",carpincho:"el carpincho",lobomarino:"el lobo marino",guacamayo:"el loro",avestruz:"el avestruz",ranas:"la rana",suricata:"la suricata",pelicano:"el pelícano",yaguarete:"el yaguareté"};
+const SND={vaca:"muuuu",oveja:"beeee",gallina:"coc, coc, coc",cabra:"meeee",tigre:"grrroarr",ranas:"croac, croac"};
+const P0=["hipo","cebra","flamenco","tigre","vaca","oveja","gallina","tucan","tiburon","payaso","tortugalaguna","carpincho","lobomarino","guacamayo"];
+const P1=P0.concat(["avestruz","cabra","ranas","suricata","pelicano","yaguarete"]);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(pool,n,ex=[])=>shuf(pool.filter(x=>!ex.includes(x))).slice(0,n);
+const nmOf=id=>NM[id]?NM[id].replace(/^(el|la) /,""):A[byId[id]].n;
+const FEM=["cebra","oveja","gallina","cabra","vaca","suricata","mara","vizcacha","corzuela","cacatua","tortugalaguna","tortugaterrestre","pintada","gura"];
+const nmArt=id=>NM[id]||((FEM.includes(id)?"la ":"el ")+A[byId[id]].n.replace(/\s*\(.*\)/,"").toLowerCase());
+const uniq=(arr,n)=>shuf([...new Set(arr)]).slice(0,n);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function mk(q,ans,wrong,extra={}){const o=shuf([{...ans,ok:1},...wrong]);return {q,o,...extra}}
+const pic=id=>({id});
+function qWhere(id,no,pool){return mk(`¿Dónde está ${NM[id]}?`,pic(id),pick(pool,no-1,[id]).map(pic))}
+function qSound(id,no,pool){return mk(`¿Quién hace «${SND[id]}»?`,pic(id),pick(pool.filter(x=>!SND[x]),no-1,[id]).map(pic))}
+const CQ=[
+ ["¿Cuál tiene rayas?","cebra",["hipo","vaca","flamenco","carpincho","tucan","gallina","oveja"]],
+ ["¿Cuál es rosa?","flamenco",["hipo","cebra","carpincho","tortugalaguna","tigre","oveja"]],
+ ["¿Cuál es el más grande?","hipo",["suricata","payaso","ranas","gallina","tucan"]],
+ ["¿Cuál es el más chiquito?","ranas",["hipo","vaca","cebra","avestruz","tigre"]],
+ ["¿Quién tiene una casita en la espalda?","tortugalaguna",["vaca","flamenco","tigre","carpincho","oveja"]],
+ ["¿Quién nos da la leche?","vaca",["tigre","flamenco","tucan","tiburon","carpincho"]],
+ ["¿Quién vive en el agua?","tiburon",["vaca","oveja","cabra","tigre","gallina"]],
+ ["¿Quién tiene un pico enorme de colores?","tucan",["hipo","vaca","carpincho","cebra","tigre"]],
+ ["¿Quién tiene lana?","oveja",["tigre","tiburon","flamenco","tucan","hipo"]],
+ ["¿Quién vuela?","guacamayo",["hipo","vaca","tortugalaguna","carpincho","cebra"]],
+ ["¿Quién pone los huevos del desayuno?","gallina",["vaca","oveja","cabra","carpincho","tigre"]],
+ ["¿Quién tiene el cuello más largo?","avestruz",["carpincho","tortugalaguna","suricata","tigre","vaca"]]];
+const T=(t,i)=>({t,ic:i});
+const JQ=[
+ ["¿Qué come el pelícano?",T("Peces","i-fish"),[T("Pasto","i-leaf"),T("Frutas","i-fruit")],"pelicano","Pesca con la bolsa del pico, ¡le entran más de 10 litros de agua!"],
+ ["¿Cuál de estos animales vive en Argentina?",pic("yaguarete"),[pic("tigre"),pic("cebra")],null,"El yaguareté vive en el norte argentino. El tigre es de Asia y la cebra de África."],
+ ["¿Cuál es un ave que NO puede volar?",pic("avestruz"),[pic("tucan"),pic("guacamayo")],null,"El avestruz no vuela, pero corre rapidísimo."],
+ ["¿Dónde vive el lobo marino?",T("En el mar","s-ag"),[T("En la selva","s-me"),T("En el desierto","i-sun")],"lobomarino","Vive en las costas de Argentina y otros países."],
+ ["¿Por qué el flamenco es rosa?",T("Por lo que come","i-fruit"),[T("Porque se pinta","i-star"),T("Porque toma sol","i-sun")],"flamenco","Los pichones nacen grises: el rosa viene de los camarones y algas que comen."],
+ ["¿Cómo duerme el flamenco?",T("Parado en una pata","i-ruler"),[T("Panza arriba","i-heart"),T("Colgado de un árbol","s-me")],"flamenco","¡Y no se cae!"],
+ ["¿Quién duerme colgado cabeza abajo?",pic("zorrovolador"),[pic("suricata"),pic("carpincho")],null,"El zorro volador es un murciélago gigante que come frutas."],
+ ["¿Quién hace guardia parado en dos patas?",pic("suricata"),[pic("cebra"),pic("vaca")],null,"Una suricata vigila mientras las demás comen."],
+ ["¿Cuál es el roedor (pariente del ratón) más grande del mundo?",pic("carpincho"),[pic("tapir"),pic("hipo")],null,"¡El carpincho! Y nada muy bien."],
+ ["¿Cuál tiene la cola con anillos blancos y negros?",pic("lemurcola"),[pic("tigre"),pic("cebra")],null,"El lémur usa la cola como bandera para que su grupo lo siga."],
+ ["¿Qué nos da la oveja?",T("Lana","i-heart"),[T("Plumas","s-av"),T("Chocolate","i-food")],"oveja","Con la lana se hacen buzos y bufandas."],
+ ["¿Quién grita tan fuerte que se lo escucha desde lejos?",pic("caraya"),[pic("tortugaterrestre"),pic("pudu")],null,"El mono carayá se escucha a varios kilómetros."],
+ ["¿Cuál es el felino más grande de América?",pic("yaguarete"),[pic("puma"),pic("suricata")],null,"El yaguareté. Y nada muy bien."],
+ ["En la familia del choique, ¿quién cuida los huevos?",T("El papá","i-egg"),[T("La mamá","i-heart"),T("La abuela","i-star")],"choique","El papá choique empolla y cría a los pichones solito."],
+ ["¿De qué color nacen los pichones de flamenco?",T("Grises","i-egg"),[T("Rosas","i-heart"),T("Verdes","i-leaf")],"flamenco","Se ponen rosas de grandes, por lo que comen."],
+ ["¿Cuál de estos vive en la Patagonia?",pic("guanaco"),[pic("tucan"),pic("hipo")],null,"El guanaco vive en la Patagonia y en la cordillera."],
+ ["¿Cuál es el más pesado?",pic("hipo"),[pic("cebra"),pic("avestruz")],null,"Un hipopótamo puede pesar más de 3.000 kg."],
+ ["¿Quién tiene una bolsa en el pico para pescar?",pic("pelicano"),[pic("tucan"),pic("flamenco")],null,"El pelícano usa la bolsa del pico para pescar."]
+];
+const MQ=[
+ ["¿Qué significa «Temaikèn» en lengua tehuelche?","Tierra de vida",["Casa de animales","Gran selva","Agua que canta"],"«Tem» es tierra y «aikèn», vida."],
+ ["¿Cuál es el pariente vivo más cercano del hipopótamo?","La ballena",["El elefante","El chancho","El rinoceronte"],"Aunque no lo parezca, ¡son primos lejanos!"],
+ ["¿Qué tiene de especial El Lugar de las Aves?","Es el aviario más grande de Sudamérica",["Está debajo del agua","Sólo tiene loros","Es el más antiguo del mundo"],"Tiene 3 hectáreas y más de 200 especies."],
+ ["¿Cuánta agua de mar tiene el gran tanque de los tiburones?","Un millón de litros",["Mil litros","Diez mil litros","Cien litros"],"Es como unas 7.000 bañeras llenas."],
+ ["El yaguareté es «Monumento Natural Nacional». ¿Qué significa?","Que lo protege la ley en todo el país",["Que tiene una estatua","Que es el animal más viejo","Que vive en un museo"],"En Argentina quedan muy pocos."],
+ ["¿Cada cuánto pone un huevo el cóndor?","Uno cada dos años",["Diez por año","Tres por mes","Nunca pone"],"Por eso cada pichón es tan importante."],
+ ["La «rodilla» del flamenco que se dobla al revés en realidad es su…","Tobillo",["Codo","Cadera","Dedo"],"Su rodilla de verdad queda escondida entre las plumas."],
+ ["¿Dónde vive el lémur de cola anillada?","Sólo en la isla de Madagascar",["En la selva de Misiones","En Australia","En el Polo Sur"],"Madagascar es una isla grande frente a África."],
+ ["¿Cuál de estos animales está en peligro crítico?","Lémur rufo blanco y negro",["Carpincho","Guanaco","Avestruz"],"Es el nivel más grave antes de desaparecer."],
+ ["¿Cuánto puede pesar un hipopótamo?","Más de 3.000 kg",["300 kg","50 kg","20.000 kg"],"Es como dos autos juntos."],
+ ["¿Cuántos dedos tiene el choique en cada pata?","Tres",["Dos","Cuatro","Cinco"],"El avestruz tiene dos: así se los distingue."],
+ ["¿A qué velocidad puede correr el choique?","Unos 60 km/h",["10 km/h","120 km/h","200 km/h"],"Usa las alas como timón para zigzaguear."],
+ ["¿Para qué sirve el Centro de Recuperación de Temaikèn?","Para curar animales rescatados y devolverlos a la naturaleza",["Para vender mascotas","Para filmar películas","Para criar dinosaurios"],"Ya devolvió más de 3.000 animales."],
+ ["¿Por qué no hay que tener una tortuga terrestre de mascota?","Es un animal silvestre protegido",["Porque muerde fuerte","Porque es venenosa","Porque vuela"],"Muchas fueron sacadas de la naturaleza."],
+ ["¿Sabe nadar el hipopótamo?","No: camina o rebota por el fondo",["Sí, rapidísimo","Sólo de espaldas","Sólo de noche"],"Y puede dormir abajo del agua: sube a respirar sin despertarse."],
+ ["¿Cuál de estos animales vive sólo en Argentina?","La mara",["El puma","El guanaco","El carpincho"],"También la llaman liebre patagónica."],
+ ["¿Qué usan las suricatas como «anteojos de sol»?","Las manchas oscuras alrededor de los ojos",["Las orejas","La cola","Las uñas"],"Les ayudan a ver con el sol fuerte del desierto."],
+ ["¿Cuánto mide el zorro volador con las alas abiertas?","Hasta 1,50 m",["15 cm","50 cm","5 m"],"Es uno de los murciélagos más grandes del mundo."],
+ ["¿Cuántos años puede vivir el cóndor andino?","Más de 50 años",["5 años","15 años","Un año"],"Puede vivir más que muchas personas."],
+ ["El aullido del mono carayá se escucha…","A varios kilómetros",["Sólo de cerca","Sólo debajo del agua","Nunca: es mudo"],"Es uno de los animales más ruidosos."]
+];
+function buildQ(k){
+ const L=[];
+ if(k.lv==0){const ws=pick(P0,k.nq),sn=pick(["vaca","oveja","gallina","cabra","tigre"],2);ws.forEach((id,i)=>L.push(i==2?qSound(sn[0],2,P0):i==5?qSound(sn[1],2,P0):qWhere(id,2,P0)))}
+ else if(k.lv==1){const c=pick(CQ.map((_,i)=>i),5).map(i=>{const [q,a,w]=CQ[i];return mk(q,pic(a),pick(w,2).map(pic))});const ws=pick(P1,2).map(id=>qWhere(id,3,P1));const s=qSound(pick(Object.keys(SND),1)[0],3,P1);L.push(...shuf([...c,...ws,s]))}
+ else if(k.lv==2){pick(JQ,k.nq).forEach(([q,a,w,img,ex])=>L.push(mk(q,a,w,{img,ex})))}
+ else{const m=pick(MQ,k.nq-2).map(([q,a,w,ex])=>mk(q,{t:a},w.map(t=>({t})),{ex}));
+  const OK=A.filter(a=>!["raya","ranas","tiburon","payaso"].includes(a.id)&&a.u!="DOM").map(a=>a.id);
+  const o=pick(OK,1)[0],oa=A[byId[o]];
+  m.push(mk(`¿De dónde es ${nmArt(o)}?`,{t:oa.o},uniq(A.filter(a=>a.o!=oa.o&&a.s!=oa.s).map(a=>a.o),3).map(t=>({t})),{img:o}));
+  const d=pick(OK.filter(x=>x!=o),1)[0],da=A[byId[d]],food=x=>x.d.split(":").pop().trim();
+  m.push(mk(`¿Qué come ${nmArt(d)}?`,{t:food(da)},uniq(A.filter(a=>a.d.split(":")[0]!=da.d.split(":")[0]).map(food),3).map(t=>({t})),{img:d}));
+  L.push(...shuf(m))}
+ return L.slice(0,k.nq);
+}
+const STAR=`<svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>`;
+function best(k){let b=-1;for(const id of Object.keys(ALL[k.fam]||{})){const m=id.match(/^qz-(\w+)-(\d+)$/);if(m&&m[1]==k.id)b=Math.max(b,+m[2])}return b}
+function saveBest(k,sc){const b=best(k);if(sc<=b)return false;const t=Date.now(),m=ALL[k.fam]||(ALL[k.fam]={});
+ if(b>=0){delete m[`qz-${k.id}-${b}`];Q.push({fam:k.fam,id:`qz-${k.id}-${b}`,v:false,t})}
+ m[`qz-${k.id}-${sc}`]=t;Q.push({fam:k.fam,id:`qz-${k.id}-${sc}`,v:true,t});ls.set("tmk-all",ALL);ls.set("tmk-queue",Q);flush();return true}
+function renderKids(){if(!$("kids"))return;
+ $("kids").innerHTML=KIDS.map(k=>{const b=best(k);return `<button class="kid" data-k="${k.id}" style="--kc:${k.c}"><span class="go">¡Jugar!</span><img src="img/av-${k.id}.webp" alt=""><h3>${k.n}</h3><small>${k.age} · ${FAM[k.fam].n}</small><small>${k.nq} preguntas${k.lv<2?" con dibujos y voz":k.lv==2?" con dibujos":" de experto"}</small><div class="st">${b>=0?`${Array.from({length:k.nq},(_,j)=>j<b?STAR:"").join("")}<small style="margin-left:6px">Récord: ${b} de ${k.nq}</small>`:`<small>Todavía no jugó</small>`}</div></button>`}).join("");
+ $("kids").querySelectorAll(".kid").forEach(b=>b.onclick=()=>startQ(KIDS.find(k=>k.id==b.dataset.k)))}
+let G=null;
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="es-AR";u.rate=.92;u.pitch=1.15;const v=speechSynthesis.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function startQ(k){G={k,qs:buildQ(k),i:0,sc:0,res:[],tries:0};const d=$("qdlg");d.style.setProperty("--kc",k.c);if(!d.open)d.showModal();showQ()}
+const PRAISE=["¡Muy bien!","¡Genial!","¡Bravo!","¡Sos un crack!","¡Excelente!","¡Bien ahí!","¡Increíble!"];
+function head(){const k=G.k;return `<div class="top"><img src="img/av-${k.id}.webp" alt=""><b>Quiz de ${k.n}</b><button id="qx" aria-label="Cerrar">✕</button></div><div class="dots">${G.qs.map((_,j)=>`<i class="${j<G.i?(G.res[j]?"ok":"no"):j==G.i?"cur":""}"></i>`).join("")}</div>`}
+function showQ(){
+ const k=G.k,q=G.qs[G.i];G.tries=0;
+ const tiny=k.lv<2,n=q.o.length;
+ $("qz").innerHTML=head()+(q.img?`<img src="img/${q.img}.webp" alt="" style="width:110px;height:110px;border-radius:24px;object-fit:cover;border:4px solid #fff;margin-top:12px;box-shadow:0 6px 0 #0003">`:"")+`<h2>${esc(q.q)}</h2><button class="say" id="say">${ic("i-sound")}Escuchar</button>
+ <div class="ops n${n}">${q.o.map((o,j)=>o.id?`<button class="op pic" data-j="${j}"><img src="img/${o.id}.webp" alt="${esc(cap(nmOf(o.id)))}">${tiny?"":`<span class="nm">${esc(cap(nmOf(o.id)))}</span>`}</button>`:`<button class="op tx" data-j="${j}">${o.ic?`<span class="ic">${ic(o.ic)}</span>`:`<span class="lt">${"ABCD"[j]}</span>`}<span>${esc(o.t)}</span></button>`).join("")}</div>
+ <div class="fb" id="fb"></div>`;
+ $("qx").onclick=closeQ;$("say").onclick=()=>speak(sayTxt(q));
+ if(k.lv<3)setTimeout(()=>speak(sayTxt(q)),350);
+ $("qz").querySelectorAll(".op").forEach(b=>b.onclick=()=>answer(+b.dataset.j,b));
+}
+const sayTxt=q=>q.q+(q.o.some(o=>o.t)&&G.k.lv>=2?" "+q.o.map(o=>o.t||cap(nmOf(o.id))).join(", o "):"");
+function answer(j,btn){
+ const k=G.k,q=G.qs[G.i],o=q.o[j],ok=!!o.ok;
+ if(ok){btn.classList.add("good");const first=G.tries==0;G.res[G.i]=first;if(first)G.sc++;
+  const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.classList.add("star-fly");s.innerHTML='<path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/>';$("qz").appendChild(s);setTimeout(()=>s.remove(),900);
+  const pr=PRAISE[Math.floor(Math.random()*PRAISE.length)];speak(pr+(k.lv<2&&o.id?" ¡Es "+NM[o.id]+"!":""));chime();
+  $("qz").querySelectorAll(".op").forEach(b=>b.disabled=true);
+  if(k.lv<2){setTimeout(next,1700)}else{const fb=$("fb");fb.innerHTML=`<div><b>${pr}</b>${q.ex?`<p>${esc(q.ex)}</p>`:""}</div><button id="nx2">${G.i+1<G.qs.length?"Siguiente":"Ver estrellas"}</button>`;fb.classList.add("on");$("nx2").onclick=next}
+ }else{
+  G.tries++;btn.classList.add("bad");btn.disabled=true;
+  if(k.lv<2){speak("¡Casi! Probá otra vez");return}
+  G.res[G.i]=false;$("qz").querySelectorAll(".op").forEach(b=>{b.disabled=true;if(q.o[+b.dataset.j].ok)b.classList.add("good")});
+  const right=q.o.find(x=>x.ok),rt=right.t||cap(nmOf(right.id));
+  speak("¡Casi! Era "+rt);
+  const fb=$("fb");fb.innerHTML=`<div><b>¡Casi!</b><p>Era: <strong>${esc(rt)}</strong>. ${q.ex?esc(q.ex):""}</p></div><button id="nx2">${G.i+1<G.qs.length?"Siguiente":"Ver estrellas"}</button>`;fb.classList.add("on");$("nx2").onclick=next}
+}
+function next(){G.i++;if(G.i<G.qs.length)showQ();else endQ()}
+function endQ(){
+ const k=G.k,n=G.qs.length,sc=G.sc,rec=saveBest(k,sc);
+ const msg=sc==n?"¡Perfecto!":sc>=n*.7?"¡Muy bien!":sc>=n*.4?"¡Bien jugado!":"¡A seguir practicando!";
+ $("qz").innerHTML=head()+`<div class="end"><img src="img/av-${k.id}.webp" alt=""><div class="big">${msg}</div><div class="st">${Array.from({length:n},(_,j)=>`<svg viewBox="0 0 24 24" class="${j<sc?"":"off"}" style="animation-delay:${j*.12}s"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>`).join("")}</div><p style="font-weight:900;font-size:20px;margin:0">${k.n} ganó ${sc} ${sc==1?"estrella":"estrellas"} de ${n}${rec?" · ¡nuevo récord!":""}</p><div class="bt"><button id="again" style="background:#fff;color:var(--kc)">Jugar otra vez</button><button id="qx2" style="background:#0003;color:#fff">Volver</button></div></div>`;
+ $("qx").onclick=closeQ;$("qx2").onclick=closeQ;$("again").onclick=()=>startQ(k);
+ speak(`${msg} ${k.n}, ganaste ${sc} estrellas`);confetti();
+ if(rec)toast({t:`Récord de ${k.n}`,s:`${sc} de ${n} estrellas en el quiz`,img:`img/av-${k.id}.webp`,big:sc==n});
+ renderKids();
+}
+function closeQ(){try{speechSynthesis.cancel()}catch(e){}$("qdlg").close()}
+function confetti(){const C=["#f2c230","#e0607e","#7ccf6b","#1A9AA0","#fff","#C2417A"];for(let i=0;i<60;i++){const d=document.createElement("i");d.className="conf";d.style.left=Math.random()*100+"vw";d.style.background=C[i%C.length];d.style.animationDuration=(1.6+Math.random()*1.8)+"s";d.style.animationDelay=Math.random()*.5+"s";d.style.borderRadius=i%3?"2px":"50%";document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}}
+$("qdlg").addEventListener("cancel",()=>{try{speechSynthesis.cancel()}catch(e){}});
+
 render();
 if(!fam)askFam();
 flush().then(pull);
