@@ -359,7 +359,7 @@ details.gd summary{cursor:pointer;font:22px "Luckiest Guy";color:var(--br);list-
 .fig.ok .seen{display:block}
 .fig .num{position:absolute;top:10px;left:10px;background:#fff;color:var(--c);border-radius:99px;font:900 12px Nunito;padding:3px 9px;display:flex;gap:4px;align-items:center}
 .empty{padding:40px;text-align:center;color:var(--mut)}
-footer{color:var(--mut);font-size:13px}
+footer{color:var(--mut);font-size:13px;padding-bottom:96px!important}
 </style>
 <main class="band" style="padding-top:8px"><div class="wrap" id="list"></div>
 <p class="empty" id="none" hidden>No encontramos ese animal. Probá con otro nombre.</p></main>
@@ -465,6 +465,36 @@ dialog::backdrop{background:#000a}
 .btn.fvb{background:var(--card);color:#e0456b;box-shadow:inset 0 0 0 3px #e0456b}.btn.fvb.on{background:#e0456b;color:#fff}.btn.fvb.on svg{fill:#fff}
 .btn.ph{background:var(--red);color:#fff}
 </style>
+<style>
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fab button{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;box-shadow:0 8px 22px #0005,0 0 0 3px #fff;transition:transform .25s,opacity .25s}
+.fab button svg{width:26px;height:26px}
+.fab .up{background:var(--card);color:var(--br);opacity:0;transform:translateY(14px) scale(.8);pointer-events:none}
+.fab .up.on{opacity:1;transform:none;pointer-events:auto}
+.fab .mn{background:var(--br);color:var(--mus);width:62px;height:62px}
+.fab button:active{transform:scale(.92)}
+#sheet{border:0;padding:0;margin:auto auto 0;width:min(640px,100vw);max-width:100vw;max-height:88dvh;border-radius:26px 26px 0 0;background:var(--card);color:var(--ink);overflow:auto}
+@media(min-width:700px){#sheet{margin:auto;border-radius:26px}}
+#sheet::backdrop{background:#000a;backdrop-filter:blur(3px)}
+#sheet .hd{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:16px 18px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+#sheet .hd::before{content:"";position:absolute;left:50%;top:6px;width:42px;height:5px;border-radius:3px;background:var(--line);transform:translateX(-50%)}
+#sheet .hd h2{flex:1;font-size:26px;color:var(--br)}
+:root[data-theme=dark] #sheet .hd h2{color:var(--mus)}
+#sheet .hd button{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+#sheet .bd{padding:14px 16px 22px}
+#sheet h3{font:13px Nunito;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:6px 2px 10px}
+.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(min-width:520px){.mg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mg a{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--bg);border-radius:16px;padding:10px;border:2px solid transparent;min-height:62px}
+.mg a:hover,.mg a:focus-visible{border-color:var(--c);outline:none}
+.mg a .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff}
+.mg a .ic svg{width:22px;height:22px}
+.mg a b{display:block;font-weight:900;line-height:1.15}
+.mg a small{display:block;font-size:12px;color:var(--mut);font-weight:700;line-height:1.2}
+.mg.sm a{min-height:52px;padding:8px}.mg.sm a .ic{width:36px;height:36px}
+</style>
+<div class="fab"><button class="up" id="fUp" aria-label="Volver arriba"><svg class="i"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button class="mn" id="fMn" aria-label="Ir a una sección"><svg class="i"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+<dialog id="sheet" aria-labelledby="shT"><div class="hd"><h2 id="shT">Ir a…</h2><button id="shX" aria-label="Cerrar">✕</button></div><div class="bd" id="shB"></div></dialog>
 <dialog id="dlg" aria-labelledby="dn"><div id="dc"></div></dialog>
 <dialog id="fdlg" aria-labelledby="fdt"><div class="in"><h2 id="fdt">¿Quiénes son?</h2><p style="margin:.4em 0 0">Elegí tu familia: lo que marquen se guarda y lo ven todos los que entren con la misma familia.</p>
 <button class="f" data-f="elvira"><b>Elvira Fernández</b>Marce, Euge, Male, Jaz y Luca</button>
@@ -947,6 +977,19 @@ $("qdlg").addEventListener("cancel",()=>{try{speechSynthesis.cancel()}catch(e){}
   if(k!==cur){cur=k;links.forEach((a,i)=>a.classList.toggle("on",i==k));if(k>=0){const a=links[k];qn.scrollTo({left:a.offsetLeft-qn.clientWidth/2+a.offsetWidth/2,behavior:"smooth"})}}};
  addEventListener("scroll",mark,{passive:true});mark();
  links.forEach(a=>a.onclick=e=>{e.preventDefault();const s=document.querySelector(a.getAttribute("href"));const go=()=>scrollTo({top:s.getBoundingClientRect().top+scrollY-qn.offsetHeight-6,behavior:"smooth"});go();setTimeout(go,700)});}
+
+/* menú flotante y volver arriba */
+{const M=[["top","Inicio","Portada y álbum","i-star","#4f3f33"],["s-plano","Plano","Pines de cada sector","i-pin","#B4432E"],["s-rec","Recorridos","Cuatro ideas y el de ustedes","i-clock","#e0456b"],["s-act","Actividades","Charlas y dónde comer","i-food","#D9822B"],["s-ani","Animales","Las 52 figuritas","i-eye","#3E8E41"],["s-alb","Álbum y logros","La colección de la familia","i-shield","#6E1E2E"],["s-quiz","Quiz","Para el viaje de vuelta","i-bulb","#7B6FA8"],["s-tmk","Datos de Temaikèn","Curiosidades del parque","i-heart","#1A9AA0"]];
+ const sh=$("sheet");
+ const go=id=>{sh.close();if(id=="top"){scrollTo({top:0,behavior:"smooth"});return}const el=document.getElementById(id),off=document.querySelector(".qn").offsetHeight+6;const f=()=>scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:"smooth"});f();setTimeout(f,700)};
+ const goSec=s=>{sh.close();setSec(s);const el=document.querySelector(`.sec[data-sk="${s}"]`)||$("list");scrollTo({top:$("s-ani").getBoundingClientRect().top+scrollY-document.querySelector(".qn").offsetHeight,behavior:"smooth"})};
+ $("shB").innerHTML=`<h3>Secciones</h3><div class="mg">${M.map(([id,n,d,i,c])=>`<a href="#${id}" data-go="${id}" style="--c:${c}"><span class="ic">${ic(i)}</span><span><b>${n}</b><small>${d}</small></span></a>`).join("")}</div>
+ <h3>Animales por sector</h3><div class="mg sm">${Object.entries(S).map(([k,z])=>`<a href="#s-ani" data-sec="${k}" style="--c:${z.c}"><span class="ic">${ic("s-"+k)}</span><span><b>${z.n}</b><small>${A.filter(a=>a.s==k).length} animales</small></span></a>`).join("")}<a href="#s-ani" data-sec="fav" style="--c:#e0456b"><span class="ic">${ic("i-heart")}</span><span><b>Quiero verlos</b><small>Favoritos</small></span></a></div>`;
+ $("shB").querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();a.dataset.sec?goSec(a.dataset.sec):go(a.dataset.go)});
+ $("fMn").onclick=()=>sh.showModal();$("shX").onclick=()=>sh.close();
+ sh.addEventListener("click",e=>{if(e.target==sh)sh.close()});
+ $("fUp").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+ const tg=()=>$("fUp").classList.toggle("on",scrollY>600);addEventListener("scroll",tg,{passive:true});tg();}
 
 render();
 if(!fam)askFam();
