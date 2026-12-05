@@ -629,6 +629,10 @@ dialog#tut{height:auto;width:min(420px,92vw);max-width:92vw;border-radius:28px}
 </div></footer>
 
 <script>
+const PAGEVER="1796441923";
+
+/* auto-actualización: si hay una versión nueva publicada, recarga sola */
+(async()=>{try{const r=await fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"});const x=await r.text();const m=x.match(/const PAGEVER="(\d+)"/);if(m&&m[1]!==PAGEVER&&!sessionStorage.getItem("tmk-up-"+m[1])){sessionStorage.setItem("tmk-up-"+m[1],1);location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}})();
 {
 const S={
  af:{n:"África",c:"#F5821F",r:1,pin:[78.5,37]},
