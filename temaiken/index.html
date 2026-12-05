@@ -16,6 +16,7 @@ html{scroll-behavior:smooth}[id^=s-]{scroll-margin-top:calc(var(--qnh,56px) + 8p
 :root{color-scheme:light dark;--bg:light-dark(#f6f8ec,#0f1d15);--card:light-dark(#ffffff,#18291f);--ink:light-dark(#173324,#eef7f0);--mut:light-dark(#5f7566,#a9c2b2);--line:light-dark(#dfe8d3,#2b4434);--br:#145A32;--red:#EF4B5F;--mus:#FFC93C;--mk:#6E1E2E;--hd:light-dark(#145A32,#FFC93C)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.dsp{font-family:"Luckiest Guy","Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.02em}
 button{font:inherit;color:inherit}
@@ -75,6 +76,7 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
 <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3.5h10V9a5 5 0 0 1-10 0z" fill="currentColor" fill-opacity=".22"/><path d="M7 5.5H4a3.2 3.2 0 0 0 3.3 4.2M17 5.5h3a3.2 3.2 0 0 1-3.3 4.2M12 14v3.5M8 21h8M9.2 17.5h5.6"/></symbol>
 <symbol id="i-quiz" viewBox="0 0 24 24"><path d="M4 4.5h16v11.5h-9l-4.5 4v-4H4z" fill="currentColor" fill-opacity=".22"/><path d="M9.8 8.6a2.3 2.3 0 1 1 3.3 2c-.8.4-1.1.9-1.1 1.7"/><circle cx="12" cy="14.2" r=".9" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 2.5l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2z" fill="currentColor" fill-opacity=".22"/><path d="M19 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor"/></symbol>
+<symbol id="i-ice" viewBox="0 0 24 24"><path d="M7 10a5 5 0 0 1 10 0z" fill="currentColor" fill-opacity=".22"/><path d="M7 10a5 5 0 0 1 10 0M6.5 10h11L12 21z"/><path d="M9 13l5 4M15 13l-4 4"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="currentColor" fill-opacity=".22"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></symbol>
 </svg>
 <style>
 /* navegación rápida */
@@ -268,7 +270,6 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
 </div></header>
 <nav class="qn" aria-label="Secciones"><div class="wrap">
 <a href="#s-plano"><svg class="i"><use href="#i-map"/></svg>Plano</a>
-<a href="#s-rec"><svg class="i"><use href="#i-route"/></svg>Recorridos</a>
 <a href="#s-act"><svg class="i"><use href="#i-mega"/></svg>Actividades</a>
 <a href="#s-ani"><svg class="i"><use href="#i-paw"/></svg>Animales</a>
 <a href="#s-alb"><svg class="i"><use href="#i-trophy"/></svg>Álbum y logros</a>
@@ -296,12 +297,7 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
   <div class="ztools"><span class="pnote" style="margin:auto 0;flex:1">Tocá un pin para ver los animales de ese sector. Acercá con las lupas y deslizá el plano.</span><button class="zb" id="zo" aria-label="Alejar"><svg class="i"><use href="#i-zout"/></svg></button><button class="zb" id="zi" aria-label="Acercar"><svg class="i"><use href="#i-zin"/></svg></button></div>
 </div></section>
 
-<div class="strip" id="s-rec" style="--sc:#e0456b"><div class="wrap"><h2><span class="si"><svg class="i"><use href="#i-route"/></svg></span>Recorridos propuestos · llegando a las 10</h2></div></div>
-<section class="band" style="padding-top:18px"><div class="wrap">
-  <p class="tip">Cuatro maneras de armar el día. Todas respetan los horarios de las charlas del fin de semana y que El Lugar de las Aves abre recién a las 12.</p>
-  <div class="rtab" id="rtab"></div>
-  <div class="rts" id="rts"></div>
-</div></section>
+
 
 <style>
 .ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
@@ -323,9 +319,10 @@ details.gd summary{cursor:pointer;font:22px "Luckiest Guy";color:var(--hd);list-
 </style>
 <div class="strip" id="s-act" style="--sc:#F5821F"><div class="wrap"><h2><span class="si"><svg class="i"><use href="#i-mega"/></svg></span>Actividades · sábados, domingos y feriados</h2></div></div>
 <section class="band" style="padding-top:18px"><div class="wrap">
-  <p class="tip">El Lugar de las Aves abre de 12 a 17:30. Arrancá por África (hipopótamos a las 11:00) y dejá las aves para después del almuerzo.</p>
-  <div class="ag" id="agenda"></div>
-  <details class="gd"><summary><svg class="i"><use href="#i-food"/></svg> Dónde comer (números del plano)</summary><div class="gas" id="gas"></div></details>
+  <div id="nx"></div>
+  <div class="tml" id="agenda"></div>
+  <div class="ag2h"><svg class="i"><use href="#i-food"/></svg>Dónde comer · el número es el del plano</div>
+  <div class="food" id="gas"></div>
 </div></section>
 
 <style>
@@ -341,6 +338,7 @@ details.gd summary{cursor:pointer;font:22px "Luckiest Guy";color:var(--hd);list-
 @media(max-width:700px){.ctrl .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chip{flex:none}#q{order:-1;flex:0 0 150px!important}}
 </style>
 <div id="s-ani">
+<div class="strip" id="s-anih" style="--sc:#2FAE55"><div class="wrap"><h2><span class="si"><svg class="i"><use href="#i-paw"/></svg></span>Los 52 animales</h2></div></div>
 <nav class="ctrl" aria-label="Filtros"><div class="wrap" id="chips"><input id="q" type="search" placeholder="Buscar animal…" aria-label="Buscar animal"></div></nav>
 
 <style>
@@ -353,7 +351,8 @@ details.gd summary{cursor:pointer;font:22px "Luckiest Guy";color:var(--hd);list-
 .sec .badge b{position:absolute;right:-4px;top:-4px;width:24px;height:24px;border-radius:50%;background:var(--br);color:var(--mus);font:14px/24px "Luckiest Guy";text-align:center}
 .sec .col{display:flex;height:120px}
 .sec .col img{width:120px;height:120px;object-fit:cover;margin-left:-26px;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
-@media(max-width:600px){.sec{grid-template-columns:1fr}.sec .col{display:none}}
+@media(max-width:600px){.sec .col{display:none}}
+@media(min-width:601px){.sec .tgs{right:auto;left:50%}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
 .fig{position:relative;border:0;padding:0;background:var(--c);border-radius:22px;cursor:pointer;text-align:left;overflow:hidden;aspect-ratio:4/5;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 55%,#000),0 14px 24px #0002;transition:transform .2s}
 .fig:hover{transform:translateY(-4px) rotate(-.8deg)}
@@ -371,7 +370,7 @@ details.gd summary{cursor:pointer;font:22px "Luckiest Guy";color:var(--hd);list-
 .empty{padding:40px;text-align:center;color:var(--mut)}
 footer{color:var(--mut);font-size:13px;padding-bottom:96px!important}
 </style>
-<main class="band" style="padding-top:8px"><div class="wrap" id="list"></div>
+<main class="band" style="padding-top:8px"><div class="wrap" id="favr"></div><div class="wrap" id="list"></div>
 <p class="empty" id="none" hidden>No encontramos ese animal. Probá con otro nombre.</p></main>
 </div>
 <div class="strip" id="s-alb" style="--sc:#E0A000"><div class="wrap"><h2><span class="si"><svg class="i"><use href="#i-trophy"/></svg></span>Nuestro álbum y nuestros logros</h2></div></div>
@@ -505,6 +504,63 @@ dialog::backdrop{background:#000a}
 </style>
 <div class="fab"><button class="up" id="fUp" aria-label="Volver arriba"><svg class="i"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button class="mn" id="fMn" aria-label="Ir a una sección"><svg class="i"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
 <dialog id="sheet" aria-labelledby="shT"><div class="hd"><h2 id="shT">Ir a…</h2><button id="shX" aria-label="Cerrar">✕</button></div><div class="bd" id="shB"></div></dialog>
+<style>
+/* secciones plegables */
+.strip{cursor:pointer;user-select:none}
+.strip h2{flex:1}
+.strip .wrap{display:flex;align-items:center;gap:10px}
+.strip .tg{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff2e;color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .25s}
+.strip .tg svg{width:22px;height:22px}
+.strip.shut .tg{transform:rotate(-90deg)}
+.strip.shut{box-shadow:inset 0 -3px 0 #0002}
+.strip.shut h2::after{content:"tocá para abrir";font:800 12px Nunito;opacity:.8;margin-left:auto;padding-left:8px;white-space:nowrap}
+.sec{cursor:pointer}
+.sec .tgs{position:absolute;right:104px;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;background:#fff3;display:grid;place-items:center;transition:transform .25s}
+.sec .tgs svg{width:20px;height:20px}
+.sec.shut .tgs{transform:rotate(-90deg)}
+.sec.shut{margin-bottom:6px}
+/* referencia al plano */
+.vmap{flex:none;display:grid;justify-items:center;gap:4px;border:0;background:none;color:#fff;cursor:pointer;font:900 11px Nunito;padding:0}
+.vmap .mm{position:relative;width:74px;height:74px;border-radius:16px;border:3px solid #fff;background:#2a2017 var(--bgimg) no-repeat;background-size:520% auto;box-shadow:0 4px 10px #0004;overflow:hidden}
+.vmap .mm i{position:absolute;left:50%;top:50%;width:16px;height:16px;border-radius:50% 50% 50% 3px;transform:translate(-50%,-80%) rotate(-45deg);background:var(--c);border:2px solid #fff;box-shadow:0 0 0 6px #fff6;animation:pz 1.6s infinite}
+@keyframes pz{50%{box-shadow:0 0 0 11px #fff0}}
+.vmap.nopin .mm{display:grid;place-items:center;background:#ffffff2a}
+.vmap.nopin .mm svg{width:34px;height:34px}
+.pinz.pulse .p{animation:pp 1s 4}
+@keyframes pp{50%{transform:rotate(-45deg) scale(1.35)}}
+.btn.mp{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 3px var(--line)}
+/* actividades */
+.nx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;border-radius:24px;padding:14px;color:#fff;background:linear-gradient(115deg,var(--c),color-mix(in srgb,var(--c) 60%,#145A32));box-shadow:0 7px 0 color-mix(in srgb,var(--c) 55%,#000);margin-bottom:18px;cursor:pointer;border:0;width:100%;text-align:left}
+.nx img{width:84px;height:84px;border-radius:20px;object-fit:cover;border:3px solid #fff}
+.nx .k{font:900 12px Nunito;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.nx b{display:block;font:26px/1.05 "Luckiest Guy";margin:2px 0 4px}
+.nx span{font-weight:800}
+.nx .cd{display:inline-block;background:#fff;color:var(--c);border-radius:99px;padding:2px 10px;font:900 13px Nunito;margin-left:6px}
+.tml{display:grid;gap:12px}
+.hrow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start}
+.hrow .h{position:sticky;top:120px;display:grid;justify-items:center;margin:0;font:24px/1 "Luckiest Guy";color:var(--hd);padding-top:12px}
+.hrow .h small{font:900 11px Nunito;color:var(--mut);margin-top:3px}
+.hrow.past{opacity:.45}
+.hrow.now .h{color:#EF4B5F}
+.evs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.evs::-webkit-scrollbar{display:none}
+.evc{flex:0 0 min(78%,250px);scroll-snap-align:start;border:0;border-radius:20px;background:var(--card);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 40%,var(--line)),0 5px 0 color-mix(in srgb,var(--c) 45%,transparent);text-align:left;padding:0;cursor:pointer;overflow:hidden;display:grid;grid-template-columns:76px minmax(0,1fr)}
+.evc .ph{background:var(--c) center/cover;min-height:92px;display:grid;place-items:center;color:#fff}
+.evc .ph svg{width:34px;height:34px}
+.evc .tx{padding:10px 12px}
+.evc b{display:block;line-height:1.2;font-weight:900}
+.evc .sc{display:inline-flex;gap:4px;align-items:center;margin-top:6px;font:900 11px Nunito;color:#fff;background:var(--c);border-radius:99px;padding:2px 8px 2px 4px}
+.evc .sc svg{width:14px;height:14px}
+.evc .mp2{display:block;margin-top:6px;font:800 12px Nunito;color:var(--mut);text-decoration:underline}
+.food{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}
+.food div{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border-radius:18px;padding:10px;box-shadow:0 0 0 2px var(--line)}
+.food .n{position:relative;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--fc);color:#fff}
+.food .n svg{width:24px;height:24px}
+.food .n b{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;background:#145A32;color:#fff;font:900 11px/22px Nunito;text-align:center;border:2px solid var(--card)}
+.food strong{display:block;line-height:1.15}
+.food small{color:var(--mut);font-weight:700;line-height:1.25;display:block}
+.ag2h{display:flex;align-items:center;gap:10px;font:24px "Luckiest Guy";color:var(--hd);margin:26px 0 4px}
+</style>
 <dialog id="dlg" aria-labelledby="dn"><div id="dc"></div></dialog>
 <dialog id="fdlg" aria-labelledby="fdt"><div class="in"><h2 id="fdt">¿Quiénes son?</h2><p style="margin:.4em 0 0">Elegí tu familia: lo que marquen se guarda y lo ven todos los que entren con la misma familia.</p>
 <button class="f" data-f="elvira"><b>Elvira Fernández</b>Marce, Euge, Male, Jaz y Luca</button>
@@ -555,7 +611,7 @@ document.querySelectorAll("#fdlg .f").forEach(b=>b.onclick=()=>{fam=b.dataset.f;
 document.getElementById("who").onclick=askFam;
 setInterval(()=>{if(!Q.length)pull()},60000);
 addEventListener("online",flush);
-let sec="all",list=[];
+let sec="all",list=[];const secShut=new Set(ls.get("tmk-secshut",[]));
 const diet=d=>/^Carro/.test(d)?"i-bone":/^Pisc/.test(d)?"i-fish":/^Insect/.test(d)?"i-bug":/^Frug/.test(d)?"i-fruit":/^Herb/.test(d)?"i-leaf":/^Filtr/.test(d)?"i-drop":/^Carn/.test(d)?"i-meat":"i-plate";
 
 /* plano */
@@ -570,12 +626,20 @@ requestAnimationFrame(()=>{const p=$("plano");p.scrollLeft=(p.scrollWidth-p.clie
 /* agenda */
 const now=new Date(),wk=now.getDay(),mins=now.getHours()*60+now.getMinutes(),weekend=wk==0||wk==6;
 const tm=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
-let nextDone=false;
-$("agenda").innerHTML=EV.map(([t,n,ids])=>{let cls="",tag="";if(weekend){if(tm(t)+30<mins)cls="past";else if(!nextDone&&tm(t)>=mins-15){cls="now";tag="<em>Próxima</em>";nextDone=true}}
- return `<button class="ev ${cls}" data-id="${ids[0]||""}"><span class="hr">${t}</span><span><span class="tl">${esc(n)}${tag}</span>${ids.length?`<span class="im">${ids.map(id=>`<img src="img/${id}.webp" alt="">`).join("")}</span>`:""}</span></button>`}).join("");
-$("agenda").querySelectorAll(".ev").forEach(b=>b.onclick=()=>{if(b.dataset.id)open(byId[b.dataset.id])});
-$("gas").innerHTML=GAS.map(g=>`<div><b>${g[0]}</b><span><strong>${esc(g[1])}</strong><br>${esc(g[2])}</span></div>`).join("");
-
+const evSec=ids=>ids.length?A[byId[ids[0]]].s:null;
+const FOODI=n=>/[Hh]elado/.test(n)?"i-ice":/[Pp]arrilla|vacío|chori/.test(n)?"i-meat":/[Hh]amburg|[Pp]ancho|[Mm]ilanesa|[Pp]astas/.test(n)?"i-food":/saludab/.test(n)?"i-leaf":"i-cup";
+{
+ const groups={};EV.forEach(e=>(groups[e[0]]=groups[e[0]]||[]).push(e));
+ const times=Object.keys(groups).sort((a,b)=>tm(a)-tm(b));
+ let nextT=null;if(weekend)nextT=times.find(h=>tm(h)>=mins-10)||null;
+ const card=([h,n,ids])=>{const s=evSec(ids),c=s?S[s].c:"#145A32";return `<button class="evc" style="--c:${c}" data-id="${ids[0]||""}"><span class="ph" style="${ids[0]?`background-image:url(img/${ids[0]}.webp)`:""}">${ids[0]?"":ic("i-mega")}</span><span class="tx"><b>${esc(n)}</b>${s?`<span class="sc">${ic("s-"+s)}${S[s].r}. ${S[s].n}</span>`:`<span class="sc">${ic("i-star")}En todo el parque</span>`}${s?`<span class="mp2" data-pin="${s}">Ver en el plano</span>`:""}</span></button>`};
+ $("agenda").innerHTML=times.map(h=>{const past=weekend&&tm(h)+30<mins,now=h==nextT;return `<div class="hrow ${past?"past":""} ${now?"now":""}"><div class="h">${h}${now?"<small>PRÓXIMA</small>":""}</div><div class="evs">${groups[h].map(card).join("")}</div></div>`}).join("");
+ const nx=nextT?groups[nextT][0]:EV[0],ns=evSec(nx[2]),nc=ns?S[ns].c:"#EF4B5F",dif=tm(nx[0])-mins;
+ $("nx").innerHTML=`<button class="nx" style="--c:${nc}" data-id="${nx[2][0]||""}">${nx[2][0]?`<img src="img/${nx[2][0]}.webp" alt="">`:""}<span><span class="k">${nextT?"Próxima charla":"Primera charla del sábado"}</span><b>${nx[0]} · ${esc(nx[1])}</b><span>${ns?`${S[ns].r}. ${S[ns].n}`:""}${nextT&&dif>0?`<span class="cd">en ${dif} min</span>`:""}</span><br><span style="font-weight:700;opacity:.9">El Lugar de las Aves abre de 12 a 17:30. Hay ${EV.length} charlas durante el día.</span></span></button>`;
+ document.querySelectorAll(".evc,.nx").forEach(b=>b.onclick=e=>{const p=e.target.closest(".mp2");if(p){e.stopPropagation();showOnPlan(p.dataset.pin);return}if(b.dataset.id)open(byId[b.dataset.id])});
+ const FC2=["#F5821F","#E5468A","#2FAE55","#0FA3A3","#EF4B5F","#7A5CFA","#E0A000"];
+ $("gas").innerHTML=GAS.map((g,k)=>`<div><span class="n" style="--fc:${FC2[k%FC2.length]}">${ic(FOODI(g[1]+" "+g[2]))}<b>${g[0]}</b></span><span><strong>${esc(g[1])}</strong><small>${esc(g[2])}</small></span></div>`).join("");
+}
 /* chips */
 $("chips").insertAdjacentHTML("afterbegin",`<button class="chip" data-s="all" aria-pressed="true" style="--c:#173324;padding-left:14px">Todos</button><button class="chip" data-s="fav" aria-pressed="false" style="--c:#e0456b"><span class="dot">${ic("i-heart")}</span>Quiero verlos <b id="fvn"></b></button>`+Object.entries(S).map(([k,z])=>`<button class="chip" data-s="${k}" aria-pressed="false" style="--c:${z.c}"><span class="dot">${ic("s-"+k)}</span>${z.n}</button>`).join(""));
 $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>setSec(b.dataset.s));
@@ -589,10 +653,13 @@ function render(){
  for(const [k,z] of Object.entries(S)){
   const ids=list.filter(i=>A[i].s==k);if(!ids.length)continue;
   const note=k=="as"?" · buscalos en el plano con el ícono de tigres y murciélagos":k=="me"?" · yacarés, tapires, carpinchos y yaguaretés":k=="av"?" · abre de 12 a 17:30":"";
-  h+=`<div class="sec" style="--c:${z.c}"><div class="tx"><div class="badge">${ic("s-"+k)}<b>${z.r}</b></div><div><h2>${z.n}</h2><span>${ids.length} animales${note}</span></div></div><div class="col" aria-hidden="true">${A.filter(a=>a.s==k).slice(0,4).map(a=>`<img src="img/${a.id}.webp" alt="" loading="lazy">`).join("")}</div></div><div class="grid">`+
+  const shutS=secShut.has(k)&&!q&&sec=="all";
+  const vm=z.pin?`<span class="vmap" role="button" tabindex="0" data-pin="${k}"><span class="mm" style="--bgimg:url(img/plano.webp);background-position:${z.pin[0]}% ${z.pin[1]}%"><i></i></span>Ver en el plano</span>`:`<span class="vmap nopin" role="button" tabindex="0" data-pin="${k}"><span class="mm">${ic("i-map")}</span>Ver plano</span>`;
+  h+=`<div class="sec ${shutS?"shut":""}" data-sk="${k}" style="--c:${z.c}"><div class="tx"><div class="badge">${ic("s-"+k)}<b>${z.r}</b></div><div><h2>${z.n}</h2><span>${ids.length} animales${note}</span></div></div><div style="display:flex;align-items:center;gap:10px;padding-right:14px">${vm}<div class="col" aria-hidden="true">${A.filter(a=>a.s==k).slice(0,3).map(a=>`<img src="img/${a.id}.webp" alt="" loading="lazy">`).join("")}</div></div><span class="tgs" aria-hidden="true"><svg class="i"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="grid" ${shutS?"hidden":""}>`+
   ids.map(i=>{const a=A[i];return `<button class="fig ${seen[a.id]?"ok":""}" data-i="${i}" style="--c:${z.c}"><img src="img/${a.id}.webp" alt="" loading="lazy"><span class="num">${ic("i-bulb")}${a.f.length} datos</span><span class="fv ${isFav(a.id)?"on":""}" role="button" tabindex="0" data-fv="${a.id}" aria-label="${isFav(a.id)?"Quitar de":"Agregar a"} quiero verlo">${ic("i-heart")}</span><span class="seen">✓ ¡Lo vimos!</span><div class="cap"><h3>${esc(a.n)}</h3><small>${esc(a.c)}</small></div></button>`}).join("")+`</div>`;
  }
  $("list").innerHTML=h;$("none").hidden=!!list.length;
+ $("list").querySelectorAll(".sec").forEach(b=>b.onclick=e=>{const v=e.target.closest(".vmap");if(v){e.stopPropagation();showOnPlan(v.dataset.pin);return}const k=b.dataset.sk;if(secShut.has(k))secShut.delete(k);else secShut.add(k);ls.set("tmk-secshut",[...secShut]);b.classList.toggle("shut");b.nextElementSibling.hidden=secShut.has(k)});
  $("list").querySelectorAll(".fig").forEach(b=>b.onclick=e=>{const f=e.target.closest(".fv");if(f){e.stopPropagation();toggleFav(f.dataset.fv);return}open(+b.dataset.i)});
  const n=A.filter(a=>seen[a.id]).length;$("cnt").textContent=n;$("tot").textContent=`de ${A.length} animales vistos`;$("pbar").style.width=(n/A.length*100)+"%";
  $("myf").textContent=fam?FAM[fam].n:"…";
@@ -676,6 +743,7 @@ function open(i){
   <div class="fx"><div class="big"><span class="q">${ic(FI(a.f[0]))}</span><small>¿Sabías que…?</small><span>${esc(a.f[0])}</span></div>${a.f.slice(1).map((f,j)=>`<div class="cd" style="--fc:${FC[(j+1)%FC.length]}"><span class="ic2">${ic(FI(f))}</span><span class="n">${j+2}</span>${esc(f)}</div>`).join("")}</div>
   <div class="acts">
    <button class="btn seenb ${seen[a.id]?"done":""}" id="sb">${ic("i-check")}${seen[a.id]?"Ya lo vimos (tocar para desmarcar)":"¡Lo vimos!"}</button>
+   <button class="btn mp" id="vp2">${ic("i-map")}Ver en el plano</button>
    <button class="btn fvb ${isFav(a.id)?"on":""}" id="fb2">${ic("i-heart")}${isFav(a.id)?"En «Quiero verlos»":"Quiero verlo"}</button>
    <a class="btn ph" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(a.c.replace(" sp.","").replace(" y otras","")+" "+a.n)}" target="_blank" rel="noopener">${ic("i-camera")}Ver fotos reales</a>
   </div>
@@ -683,6 +751,7 @@ function open(i){
  $("cl").onclick=()=>$("dlg").close();
  $("sb").onclick=()=>{toggleSeen(a.id);open(i)};
  $("fb2").onclick=()=>{toggleFav(a.id);open(i)};
+ $("vp2").onclick=()=>{$("dlg").close();showOnPlan(a.s)};
  const step=d=>{const L=list.length?list:A.map((_,k)=>k);const p=L.indexOf(i);open(L[((p<0?0:p)+d+L.length)%L.length])};
  $("pv").onclick=()=>step(-1);$("nx").onclick=()=>step(1);
  if(!$("dlg").open)$("dlg").showModal();
@@ -742,7 +811,7 @@ function renderAlb(){
  $("slots").innerHTML=A.map((a,i)=>m[a.id]?`<button class="slot ok" data-i="${i}" style="--c:${S[a.s].c}"><img src="img/${a.id}.webp" alt="" loading="lazy"><span class="hh">${hm(m[a.id])}</span><span class="lb">${esc(a.n)}</span></button>`:`<button class="slot no" data-i="${i}" aria-label="Figurita ${i+1} sin ver"><img src="sil/${a.id}.png" alt="" loading="lazy"><span class="q">${i+1}</span><span class="lb">${S[a.s].n}</span></button>`).join("");
  $("slots").querySelectorAll(".slot").forEach(b=>b.onclick=()=>open(+b.dataset.i));
 }
-const _render=render;render=function(){_render();renderAlb();renderKids();const n=favList().length;if($("fvn"))$("fvn").textContent=n?n:"";if(typeof renderRT=="function"&&rtSel=="mine")renderRT()};
+const _render=render;render=function(){_render();renderAlb();renderKids();const n=favList().length;if($("fvn"))$("fvn").textContent=n?n:"";if(typeof renderRT=="function")renderRT()};
 
 /* ===== recorridos ===== */
 const RT=[
@@ -799,19 +868,14 @@ function mineRoute(){
 const _rtFind=()=>rtSel=="mine"?mineRoute():RT.find(x=>x.id==rtSel);
 let rtSel="a";
 function renderRT(){
- const mr=mineRoute();if(rtSel=="mine"&&!mr)rtSel="a";
- $("rtab").innerHTML=(mr?`<button data-r="mine" aria-pressed="${rtSel=="mine"}" style="--rc:#e0456b">${ic("i-heart")}${esc(mr.n)}</button>`:`<button data-r="nofav" aria-pressed="false" style="--rc:#e0456b">${ic("i-heart")}Armar nuestro recorrido</button>`)+RT.map(r=>`<button data-r="${r.id}" aria-pressed="${r.id==rtSel}" style="--rc:${r.c}">${ic(r.ic)}${esc(r.n)}</button>`).join("");
- $("rtab").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.r=="nofav"){$("rts").innerHTML=`<p class="tip" style="border-color:#e0456b">Tocá el corazón de los animales que quieran ver (en las figuritas o en cada ficha). Con esos favoritos se arma acá su recorrido, en orden y con horarios.</p>`;return}rtSel=b.dataset.r;renderRT()});
- const r=_rtFind(),dots=(v)=>[1,2,3,4,5].map(j=>`<b class="${j<=v?"on":""}"></b>`).join("");
- const KN={male:"Male",jaz:"Jaz",luca:"Luca",lara:"Lara"};
- $("rts").innerHTML=`<article class="rt" style="--rc:${r.c}"><div class="hd"><h3>${esc(r.n)}</h3><p>${esc(r.p)}</p></div><div class="bd">
- <ol class="tl">${r.st.map(([h,s,t,d,ids])=>`<li style="--c:${S[s].c}"><span class="hr">${h}</span><div><b>${esc(t)}</b><span>${esc(d)}</span>${ids.length?`<div class="im">${ids.map(id=>`<img src="img/${id}.webp" alt="">`).join("")}</div>`:""}</div></li>`).join("")}</ol>
- <div class="pc"><div class="who2">Ideal para ${r.ideal.map(k=>`<img src="img/av-${k}.webp" alt="${KN[k]}" title="${KN[k]}">`).join("")}</div>
- <div class="meter"><span>Caminata</span><i>${dots(r.walk)}</i><span>Descanso</span><i>${dots(r.rest)}</i></div>
- <div class="bx pro"><h4>${ic("i-check")}Ventajas</h4><ul>${r.pro.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
- <div class="bx con"><h4>${ic("i-shield")}Desventajas</h4><ul>${r.con.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div></div></article>`;
+ const box=$("favr");if(!box)return;
+ if(sec!="fav"){box.innerHTML="";return}
+ const r=mineRoute();
+ if(!r){box.innerHTML=`<p class="tip" style="border-color:#e0456b;margin-top:18px">Tocá el corazón de los animales que quieran ver (en las figuritas o en cada ficha). Con esos favoritos se arma acá su recorrido, en orden y con horarios.</p>`;return}
+ box.innerHTML=`<article class="rt" style="--rc:${r.c};margin-top:18px"><div class="hd"><h3>${esc(r.n)}</h3><p>${esc(r.p)}</p></div><div class="bd" style="grid-template-columns:1fr">
+ <ol class="tl">${r.st.map(([h,s,tt,d,ids])=>`<li style="--c:${S[s].c}"><span class="hr">${h}</span><div><b>${esc(tt)}</b><span>${esc(d)}</span>${ids.length?`<div class="im">${ids.map(id=>`<img src="img/${id}.webp" alt="">`).join("")}</div>`:""}</div></li>`).join("")}</ol>
+ <p class="pnote" style="margin:0">El orden de los sectores es aproximado: confírmenlo con el plano.</p></div></article>`;
 }
-renderRT();
 
 /* ===== datos de Temaikèn ===== */
 const DT=[
@@ -988,11 +1052,29 @@ $("qdlg").addEventListener("cancel",()=>{try{speechSynthesis.cancel()}catch(e){}
  addEventListener("scroll",mark,{passive:true});mark();
  links.forEach(a=>a.onclick=e=>{e.preventDefault();const s=document.querySelector(a.getAttribute("href"));const go=()=>scrollTo({top:s.getBoundingClientRect().top+scrollY-qn.offsetHeight-6,behavior:"smooth"});go();setTimeout(go,700)});}
 
+/* plegar secciones */
+const shutStrips=new Set(ls.get("tmk-shut",[]));
+function stripParts(st){const out=[];let n=st.nextElementSibling;while(n&&!n.classList.contains("strip")&&n.tagName!="FOOTER"&&n.tagName!="DIALOG"&&n.id!="s-ani"&&!n.classList.contains("fab")){if(n.tagName!="STYLE")out.push(n);n=n.nextElementSibling}return out}
+function setStrip(st,shut){st.classList.toggle("shut",shut);stripParts(st).forEach(n=>n.hidden=shut);st.querySelector(".tg").setAttribute("aria-expanded",!shut);if(shut)shutStrips.add(st.id);else shutStrips.delete(st.id);ls.set("tmk-shut",[...shutStrips])}
+document.querySelectorAll(".strip").forEach(st=>{st.querySelector(".wrap").insertAdjacentHTML("beforeend",`<button class="tg" aria-label="Abrir o cerrar sección"><svg class="i"><path d="M6 9l6 6 6-6"/></svg></button>`);st.onclick=()=>setStrip(st,!st.classList.contains("shut"));if(shutStrips.has(st.id))setStrip(st,true)});
+const openStripFor=id=>{const el=document.getElementById(id);if(!el)return;const st=el.classList.contains("strip")?el:el.querySelector(".strip");if(st&&st.classList.contains("shut"))setStrip(st,false)};
+document.querySelectorAll('.qn a').forEach(a=>a.addEventListener("click",()=>openStripFor(a.getAttribute("href").slice(1)),true));
+/* ubicar en el plano */
+function showOnPlan(k){
+ openStripFor("s-plano");
+ const el=$("s-plano"),off=document.querySelector(".qn").offsetHeight+6;
+ scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:"smooth"});
+ const z=S[k],p=$("plano");
+ document.querySelectorAll(".pinz").forEach(g=>g.classList.toggle("on",g.dataset.s==k));
+ if(z&&z.pin){if(zoom<2.2)setZoom(2.2);setTimeout(()=>{p.scrollTo({left:p.scrollWidth*z.pin[0]/100-p.clientWidth/2,top:p.scrollHeight*z.pin[1]/100-p.clientHeight/2,behavior:"smooth"});const g=document.querySelector(`.pinz[data-s="${k}"]`);if(g){g.classList.remove("pulse");void g.offsetWidth;g.classList.add("pulse")}},450)}
+ else toast({k:"En el plano",t:z?z.n:"Sector",s:"Este sector no está marcado con nombre en el plano: buscalo por los íconos de sus animales.",ic:"i-map"});
+}
+
 /* menú flotante y volver arriba */
-{const M=[["top","Inicio","Portada y álbum","i-home","#145A32"],["s-plano","Plano","Pines de cada sector","i-map","#EF4B5F"],["s-rec","Recorridos","Cuatro ideas y el de ustedes","i-route","#e0456b"],["s-act","Actividades","Charlas y dónde comer","i-mega","#F5821F"],["s-ani","Animales","Las 52 figuritas","i-paw","#2FAE55"],["s-alb","Álbum y logros","La colección de la familia","i-trophy","#E0A000"],["s-quiz","Quiz","Para el viaje de vuelta","i-quiz","#7A5CFA"],["s-tmk","Datos de Temaikèn","Curiosidades del parque","i-spark","#0FA3A3"]];
+{const M=[["top","Inicio","Portada y álbum","i-home","#145A32"],["s-plano","Plano","Pines de cada sector","i-map","#EF4B5F"],["s-act","Actividades","Charlas y dónde comer","i-mega","#F5821F"],["s-ani","Animales","Las 52 figuritas","i-paw","#2FAE55"],["s-alb","Álbum y logros","La colección de la familia","i-trophy","#E0A000"],["s-quiz","Quiz","Para el viaje de vuelta","i-quiz","#7A5CFA"],["s-tmk","Datos de Temaikèn","Curiosidades del parque","i-spark","#0FA3A3"]];
  const sh=$("sheet");
- const go=id=>{sh.close();if(id=="top"){scrollTo({top:0,behavior:"smooth"});return}const el=document.getElementById(id),off=document.querySelector(".qn").offsetHeight+6;const f=()=>scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:"smooth"});f();setTimeout(f,700)};
- const goSec=s=>{sh.close();setSec(s);const el=document.querySelector(`.sec[data-sk="${s}"]`)||$("list");scrollTo({top:$("s-ani").getBoundingClientRect().top+scrollY-document.querySelector(".qn").offsetHeight,behavior:"smooth"})};
+ const go=id=>{sh.close();openStripFor(id);if(id=="top"){scrollTo({top:0,behavior:"smooth"});return}const el=document.getElementById(id),off=document.querySelector(".qn").offsetHeight+6;const f=()=>scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:"smooth"});f();setTimeout(f,700)};
+ const goSec=s=>{sh.close();openStripFor("s-ani");setSec(s);const el=document.querySelector(`.sec[data-sk="${s}"]`)||$("list");scrollTo({top:$("s-ani").getBoundingClientRect().top+scrollY-document.querySelector(".qn").offsetHeight,behavior:"smooth"})};
  $("shB").innerHTML=`<h3>Secciones</h3><div class="mg">${M.map(([id,n,d,i,c])=>`<a href="#${id}" data-go="${id}" style="--c:${c}"><span class="ic">${ic(i)}</span><span><b>${n}</b><small>${d}</small></span></a>`).join("")}</div>
  <h3>Animales por sector</h3><div class="mg sm">${Object.entries(S).map(([k,z])=>`<a href="#s-ani" data-sec="${k}" style="--c:${z.c}"><span class="ic">${ic("s-"+k)}</span><span><b>${z.n}</b><small>${A.filter(a=>a.s==k).length} animales</small></span></a>`).join("")}<a href="#s-ani" data-sec="fav" style="--c:#e0456b"><span class="ic">${ic("i-heart")}</span><span><b>Quiero verlos</b><small>Favoritos</small></span></a></div>`;
  $("shB").querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();a.dataset.sec?goSec(a.dataset.sec):go(a.dataset.go)});
