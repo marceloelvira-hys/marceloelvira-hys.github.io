@@ -13,7 +13,7 @@
    COLOUR and TYPE: crema de papel, marrón tierra, rojo ladrillo y mostaza como en el plano; un color por sector; Luckiest Guy + Nunito
    LAYOUT: portada, plano, agenda del día, sectores con figuritas; la ficha se abre como hoja completa */
 html{scroll-behavior:smooth}[id^=s-]{scroll-margin-top:calc(var(--qnh,56px) + 8px)}#s-ani .sec{scroll-margin-top:130px}
-:root{color-scheme:light dark;--bg:light-dark(#fff6ec,#1a1226);--card:light-dark(#ffffff,#271b36);--ink:light-dark(#2d1e3a,#f6eefc);--mut:light-dark(#7a6a86,#b9a8c9);--line:light-dark(#f0dfd2,#3d2c50);--br:#4B2382;--red:#EF4B5F;--mus:#FFC93C;--mk:#6E1E2E;--hd:light-dark(#4B2382,#FFC93C)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f8ec,#0f1d15);--card:light-dark(#ffffff,#18291f);--ink:light-dark(#173324,#eef7f0);--mut:light-dark(#5f7566,#a9c2b2);--line:light-dark(#dfe8d3,#2b4434);--br:#145A32;--red:#EF4B5F;--mus:#FFC93C;--mk:#6E1E2E;--hd:light-dark(#145A32,#FFC93C)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -21,7 +21,7 @@ h1,h2,h3,.dsp{font-family:"Luckiest Guy","Arial Black",sans-serif;font-weight:40
 button{font:inherit;color:inherit}
 .band{padding:clamp(22px,4vw,48px) max(4vw,14px)}
 .wrap{max-width:1240px;margin:0 auto}
-.strip{background:linear-gradient(100deg,var(--sc,var(--br)),color-mix(in srgb,var(--sc,var(--br)) 70%,#4B2382));color:#fff;padding:12px max(4vw,14px);margin-top:6px}
+.strip{background:linear-gradient(100deg,var(--sc,var(--br)),color-mix(in srgb,var(--sc,var(--br)) 70%,#145A32));color:#fff;padding:12px max(4vw,14px);margin-top:6px}
 .strip h2{color:#fff;font-size:clamp(22px,3.4vw,30px);display:flex;align-items:center;gap:12px;text-shadow:0 2px 0 #0002}
 .strip .si{flex:none;width:42px;height:42px;border-radius:14px;background:#fff;color:var(--sc,var(--br));display:grid;place-items:center;box-shadow:0 3px 0 #0002}
 .strip .si svg{width:26px;height:26px}
@@ -84,13 +84,13 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
 @media(min-width:1100px){.qn .wrap{justify-content:center}}
 .qn a{flex:none;color:#fff;text-decoration:none;font:900 14px Nunito;border:2px solid #ffffff40;border-radius:99px;padding:7px 14px;display:inline-flex;gap:6px;align-items:center;min-height:40px}
 .qn a svg{width:18px;height:18px;color:var(--mus)}
-.qn a.on{background:var(--mus);color:#4B2382;border-color:var(--mus)}
-.qn a.on svg{color:#4B2382}
+.qn a.on{background:var(--mus);color:#145A32;border-color:var(--mus)}
+.qn a.on svg{color:#145A32}
 
 /* logro desbloqueado */
 .ach{position:fixed;inset:14px auto auto 50%;margin:0;border:0;padding:0;background:none;overflow:visible;height:auto;z-index:99;width:min(440px,94vw);transform:translate(-50%,-160%);transition:transform .55s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
 .ach.in{transform:translate(-50%,0)}
-.ach .bx{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px 12px 12px;background:radial-gradient(120% 140% at 0 0,#3d1f5e,#1d0f2e 70%);color:#efe2c6;border-radius:6px;box-shadow:0 18px 40px #000a,inset 0 0 0 1px #000,inset 0 0 0 3px #b8914f,inset 0 0 0 4px #000,inset 0 0 0 6px #6b5230;overflow:hidden}
+.ach .bx{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px 12px 12px;background:radial-gradient(120% 140% at 0 0,#23402c,#0c1a12 70%);color:#efe2c6;border-radius:6px;box-shadow:0 18px 40px #000a,inset 0 0 0 1px #000,inset 0 0 0 3px #b8914f,inset 0 0 0 4px #000,inset 0 0 0 6px #6b5230;overflow:hidden}
 .ach .bx::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#0000 35%,#fff3 50%,#0000 65%);transform:translateX(-120%)}
 .ach.in .bx::after{animation:shine 1.2s .45s ease-out}
 @keyframes shine{to{transform:translateX(120%)}}
@@ -113,9 +113,9 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
 :root[data-theme=dark] .albt b{color:var(--mus)}
 .albt small{font-weight:800;color:var(--mut)}
 .medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:6px 0 22px}
-.mdl{display:grid;justify-items:center;text-align:center;gap:6px;padding:10px 6px 12px;border-radius:16px;background:#2b1440;color:#efe2c6;box-shadow:inset 0 0 0 2px #6b5230}
+.mdl{display:grid;justify-items:center;text-align:center;gap:6px;padding:10px 6px 12px;border-radius:16px;background:#123d27;color:#efe2c6;box-shadow:inset 0 0 0 2px #6b5230}
 .mdl .c{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#e9c97f,#8a6a35,#f3dc9a,#8a6a35,#e9c97f);box-shadow:0 0 0 2px #000}
-.mdl .c span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--mc,#3d1f5e);color:#fff}
+.mdl .c span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--mc,#23402c);color:#fff}
 .mdl .c svg{width:26px;height:26px}
 .mdl b{font:12px/1.15 "Rye",Georgia,serif;letter-spacing:.02em}
 .mdl small{font:700 11px/1.2 Nunito;color:#b9a684}
@@ -132,7 +132,7 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
 .slot.ok{box-shadow:0 0 0 3px var(--c),0 5px 0 color-mix(in srgb,var(--c) 55%,#000)}
 .slot .lb{position:absolute;inset:auto 0 0 0;padding:16px 6px 5px;font:900 11px/1.15 Nunito;color:#fff;background:linear-gradient(#0000,#000c);text-align:center}
 .slot.no .lb{background:none;color:var(--mut)}
-.slot .hh{position:absolute;top:5px;right:5px;background:#2b1440;color:#e9c97f;border-radius:99px;font:900 10px Nunito;padding:1px 6px}
+.slot .hh{position:absolute;top:5px;right:5px;background:#123d27;color:#e9c97f;border-radius:99px;font:900 10px Nunito;padding:1px 6px}
 
 /* recorridos */
 .rts{display:grid;gap:16px}
@@ -205,7 +205,7 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
 .ops.n4{grid-template-columns:1fr 1fr}
 .ops:has(.tx){grid-template-columns:1fr}
 .ops.n3:has(.pic){grid-template-columns:repeat(3,1fr)}
-.op{position:relative;border:0;border-radius:24px;background:#fff;color:#2d1e3a;cursor:pointer;padding:0;overflow:hidden;box-shadow:0 7px 0 #0003;transition:transform .15s;min-height:64px}
+.op{position:relative;border:0;border-radius:24px;background:#fff;color:#173324;cursor:pointer;padding:0;overflow:hidden;box-shadow:0 7px 0 #0003;transition:transform .15s;min-height:64px}
 .op:active{transform:scale(.97)}
 .op.pic{aspect-ratio:1}
 .op.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -219,7 +219,7 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
 .op[disabled]{cursor:default}
 @keyframes pop{50%{transform:scale(1.06)}}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-.fb{margin-top:14px;border-radius:20px;background:#fff;color:#2d1e3a;padding:12px 14px;display:none;gap:12px;align-items:center}
+.fb{margin-top:14px;border-radius:20px;background:#fff;color:#173324;padding:12px 14px;display:none;gap:12px;align-items:center}
 .fb.on{display:flex}
 .fb b{font:24px "Luckiest Guy";color:var(--kc)}
 .fb p{margin:2px 0 0;font-weight:700}
@@ -239,10 +239,10 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
 </style>
 
 <style>
-.hero0{position:relative;color:#fff;background:#2b1440}
+.hero0{position:relative;color:#fff;background:#123d27}
 .hero0 .hi{display:block;width:100%;aspect-ratio:1376/768;max-height:78vh;object-fit:cover;object-position:center 60%}
 .hero0 .in{position:relative;z-index:1;padding:clamp(18px,4vw,44px) max(4vw,16px);max-width:1240px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
-.hero0 .in::before{content:"";position:absolute;left:0;right:0;top:-60px;height:60px;background:linear-gradient(180deg,#2b144000,#2b1440)}
+.hero0 .in::before{content:"";position:absolute;left:0;right:0;top:-60px;height:60px;background:linear-gradient(180deg,#123d2700,#123d27)}
 .hero0 h1{font-size:clamp(52px,10vw,104px);text-shadow:0 5px 0 #0006;margin-top:-.2em}
 .hero0 h1 .a{display:block;font-size:.36em;color:#fff}
 .hero0 h1 .b{color:var(--mus)}
@@ -334,7 +334,7 @@ details.gd summary{cursor:pointer;font:22px "Luckiest Guy";color:var(--hd);list-
 .chip{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px 6px 8px;min-height:44px;cursor:pointer;font-weight:900;font-size:15px;display:inline-flex;align-items:center;gap:6px}
 .chip .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--c)}
 .chip .dot svg{width:17px;height:17px}
-.chip[aria-pressed=true]{background:var(--c,#2d1e3a);border-color:var(--c,#2d1e3a);color:#fff}
+.chip[aria-pressed=true]{background:var(--c,#173324);border-color:var(--c,#173324);color:#fff}
 .chip[aria-pressed=true] .dot{background:#fff;color:var(--c)}
 #q{flex:1 1 200px;min-height:44px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;font:16px Nunito}
 #q:focus-visible,.chip:focus-visible,.fig:focus-visible{outline:3px solid var(--mk);outline-offset:2px}
@@ -414,7 +414,7 @@ dialog::backdrop{background:#000a}
 .h .ic svg{width:24px;height:24px}
 .orig{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:center}
 .wm{border-radius:18px;overflow:hidden;background:light-dark(#d4f0ee,#1d2c3a);border:2px solid var(--line)}
-.wm svg{display:block;width:100%;height:auto}.ld{fill:light-dark(#f3e7dc,#3d3050)}.scene{--p1:light-dark(#4d3863,#d9c7ea);--p2:light-dark(#a38bb8,#a993bf)}
+.wm svg{display:block;width:100%;height:auto}.ld{fill:light-dark(#e5eedb,#2f4a38)}.scene{--p1:light-dark(#3a5a44,#c6dccb);--p2:light-dark(#8fae98,#93b29c)}
 .wm .lg{display:flex;gap:12px;flex-wrap:wrap;padding:6px 10px;font-size:12px;font-weight:800;background:var(--card)}
 .wm .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
 .facts2{display:grid;gap:10px}
@@ -424,7 +424,7 @@ dialog::backdrop{background:#000a}
 .mini b{display:block;font-size:12px;color:var(--mut)}
 .mini span{font-weight:900}
 @media(max-width:600px){.orig{grid-template-columns:1fr}}
-.scene{border-radius:18px;background:linear-gradient(180deg,light-dark(#eaf7f2,#221a33),light-dark(#fff3e6,#2a1f38));border:2px solid var(--line);overflow:hidden}
+.scene{border-radius:18px;background:linear-gradient(180deg,light-dark(#eaf7f2,#16281d),light-dark(#f1f7e8,#1f3326));border:2px solid var(--line);overflow:hidden}
 .scene svg{display:block;width:100%;height:auto}
 .wt{margin-top:12px;border-radius:16px;padding:12px 14px;background:color-mix(in srgb,var(--c) 12%,var(--card));font-weight:800}
 .wt .row{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px;align-items:flex-end}
@@ -577,7 +577,7 @@ $("agenda").querySelectorAll(".ev").forEach(b=>b.onclick=()=>{if(b.dataset.id)op
 $("gas").innerHTML=GAS.map(g=>`<div><b>${g[0]}</b><span><strong>${esc(g[1])}</strong><br>${esc(g[2])}</span></div>`).join("");
 
 /* chips */
-$("chips").insertAdjacentHTML("afterbegin",`<button class="chip" data-s="all" aria-pressed="true" style="--c:#2d1e3a;padding-left:14px">Todos</button><button class="chip" data-s="fav" aria-pressed="false" style="--c:#e0456b"><span class="dot">${ic("i-heart")}</span>Quiero verlos <b id="fvn"></b></button>`+Object.entries(S).map(([k,z])=>`<button class="chip" data-s="${k}" aria-pressed="false" style="--c:${z.c}"><span class="dot">${ic("s-"+k)}</span>${z.n}</button>`).join(""));
+$("chips").insertAdjacentHTML("afterbegin",`<button class="chip" data-s="all" aria-pressed="true" style="--c:#173324;padding-left:14px">Todos</button><button class="chip" data-s="fav" aria-pressed="false" style="--c:#e0456b"><span class="dot">${ic("i-heart")}</span>Quiero verlos <b id="fvn"></b></button>`+Object.entries(S).map(([k,z])=>`<button class="chip" data-s="${k}" aria-pressed="false" style="--c:${z.c}"><span class="dot">${ic("s-"+k)}</span>${z.n}</button>`).join(""));
 $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>setSec(b.dataset.s));
 $("q").oninput=render;
 function setSec(s){sec=s;document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s==s));document.querySelectorAll(".pinz").forEach(g=>g.classList.toggle("on",g.dataset.s==s));render()}
@@ -614,7 +614,7 @@ function worldMap(a,col){
  const r=(x1-x0)/45;
  const dots=pts.map(p=>`<circle cx="${p[0]}" cy="${-p[1]}" r="${r*1.8}" fill="${col}" opacity=".35"/><circle cx="${p[0]}" cy="${-p[1]}" r="${r}" fill="${col}" stroke="#fff" stroke-width="${r*.35}"/>`).join("");
  const hx=home[0],hy=-home[1],showHome=hx>x0&&hx<x1&&hy>y0&&hy<y1;
- const star=showHome?`<path transform="translate(${hx} ${hy}) scale(${r/9})" d="M0 -10 2.9 -3.1 10 -3.1 4.3 1.6 6.6 9 0 4.6 -6.6 9 -4.3 1.6 -10 -3.1 -2.9 -3.1Z" fill="#f2c230" stroke="#2d1e3a" stroke-width="1.5"/>`:"";
+ const star=showHome?`<path transform="translate(${hx} ${hy}) scale(${r/9})" d="M0 -10 2.9 -3.1 10 -3.1 4.3 1.6 6.6 9 0 4.6 -6.6 9 -4.3 1.6 -10 -3.1 -2.9 -3.1Z" fill="#f2c230" stroke="#173324" stroke-width="1.5"/>`:"";
  const lbl=!xs.length?`<text x="0" y="5" text-anchor="middle" font-size="16" font-family="Nunito" font-weight="900" fill="${col}">Océanos de todo el mundo</text>`:"";
  return `<div class="wm"><svg viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" role="img" aria-label="Mapa de dónde vive">${land}${dots}${star}${lbl}</svg><div class="lg"><span><i style="background:${col}"></i>Dónde vive</span>${pts.length?`<span><i style="background:${col};border-radius:50%"></i>Lugar destacado</span>`:""}${showHome?`<span><i style="background:#f2c230;border-radius:50%"></i>Temaikèn</span>`:""}</div></div>`;
 }
@@ -989,7 +989,7 @@ $("qdlg").addEventListener("cancel",()=>{try{speechSynthesis.cancel()}catch(e){}
  links.forEach(a=>a.onclick=e=>{e.preventDefault();const s=document.querySelector(a.getAttribute("href"));const go=()=>scrollTo({top:s.getBoundingClientRect().top+scrollY-qn.offsetHeight-6,behavior:"smooth"});go();setTimeout(go,700)});}
 
 /* menú flotante y volver arriba */
-{const M=[["top","Inicio","Portada y álbum","i-home","#4B2382"],["s-plano","Plano","Pines de cada sector","i-map","#EF4B5F"],["s-rec","Recorridos","Cuatro ideas y el de ustedes","i-route","#e0456b"],["s-act","Actividades","Charlas y dónde comer","i-mega","#F5821F"],["s-ani","Animales","Las 52 figuritas","i-paw","#2FAE55"],["s-alb","Álbum y logros","La colección de la familia","i-trophy","#E0A000"],["s-quiz","Quiz","Para el viaje de vuelta","i-quiz","#7A5CFA"],["s-tmk","Datos de Temaikèn","Curiosidades del parque","i-spark","#0FA3A3"]];
+{const M=[["top","Inicio","Portada y álbum","i-home","#145A32"],["s-plano","Plano","Pines de cada sector","i-map","#EF4B5F"],["s-rec","Recorridos","Cuatro ideas y el de ustedes","i-route","#e0456b"],["s-act","Actividades","Charlas y dónde comer","i-mega","#F5821F"],["s-ani","Animales","Las 52 figuritas","i-paw","#2FAE55"],["s-alb","Álbum y logros","La colección de la familia","i-trophy","#E0A000"],["s-quiz","Quiz","Para el viaje de vuelta","i-quiz","#7A5CFA"],["s-tmk","Datos de Temaikèn","Curiosidades del parque","i-spark","#0FA3A3"]];
  const sh=$("sheet");
  const go=id=>{sh.close();if(id=="top"){scrollTo({top:0,behavior:"smooth"});return}const el=document.getElementById(id),off=document.querySelector(".qn").offsetHeight+6;const f=()=>scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:"smooth"});f();setTimeout(f,700)};
  const goSec=s=>{sh.close();setSec(s);const el=document.querySelector(`.sec[data-sk="${s}"]`)||$("list");scrollTo({top:$("s-ani").getBoundingClientRect().top+scrollY-document.querySelector(".qn").offsetHeight,behavior:"smooth"})};
