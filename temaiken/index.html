@@ -67,13 +67,14 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
 </svg>
 
 <style>
-.hero0{position:relative;min-height:min(80vh,660px);display:grid;align-items:end;color:#fff;background:#3a2a18 url(img/portada.webp) center 35%/cover;overflow:hidden}
-.hero0::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 28%,#2a1d12cc 72%,#2a1d12)}
-.hero0 .in{position:relative;z-index:1;padding:clamp(20px,5vw,56px) max(4vw,16px);max-width:1240px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
-.hero0 h1{font-size:clamp(56px,11vw,112px);text-shadow:0 5px 0 #0006}
+.hero0{position:relative;color:#fff;background:#2a1d12}
+.hero0 .hi{display:block;width:100%;aspect-ratio:1376/768;max-height:78vh;object-fit:cover;object-position:center 60%}
+.hero0 .in{position:relative;z-index:1;padding:clamp(18px,4vw,44px) max(4vw,16px);max-width:1240px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.hero0 .in::before{content:"";position:absolute;left:0;right:0;top:-60px;height:60px;background:linear-gradient(180deg,#2a1d1200,#2a1d12)}
+.hero0 h1{font-size:clamp(52px,10vw,104px);text-shadow:0 5px 0 #0006;margin-top:-.2em}
 .hero0 h1 .a{display:block;font-size:.36em;color:#fff}
 .hero0 h1 .b{color:var(--mus)}
-.hero0 p{margin:.5em 0 0;font-size:18px;max-width:44ch;text-shadow:0 2px 8px #000a}
+.hero0 p{margin:.5em 0 0;font-size:18px;max-width:46ch}
 .nov{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .nov span{background:var(--red);border-radius:6px;padding:3px 10px;font:900 13px Nunito;transform:rotate(-1.5deg)}
 .prog{background:#ffffff1f;backdrop-filter:blur(10px);border:1px solid #ffffff40;border-radius:22px;padding:16px 18px}
@@ -83,12 +84,12 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
 .prog .stk img:first-child{margin-left:0}
 .bar{height:14px;border-radius:9px;background:#ffffff30;overflow:hidden;margin-top:10px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mus),#e0607e,#7ccf6b);transition:width .5s}
-@media(max-width:760px){.hero0 .in{grid-template-columns:1fr}.hero0{min-height:90vh}}
+@media(max-width:760px){.hero0 .in{grid-template-columns:1fr}}
 </style>
-<header class="hero0"><div class="in">
+<header class="hero0"><img class="hi" src="img/portada.webp" alt="Ilustración de Marce, Euge, Male, Jaz, Luca, Juancho, Ani y Lara llegando a Temaikèn"><div class="in">
   <div>
     <h1><span class="a">Guía de animales</span><span class="b">Temaikèn</span></h1>
-    <p><b>Sábado 5 de diciembre</b> · Vamos Marce, Euge, Male, Jaz y Luca con Juancho, Anie y Larita. 52 animales y más de 260 datos curiosos: tocá una figurita y, cuando lo encuentren en el parque, márquenlo con «¡Lo vimos!».</p>
+    <p><b>Sábado 5 de diciembre</b> · Vamos Marce, Euge, Male, Jaz y Luca con Juancho, Ani y Lara. 52 animales y más de 260 datos curiosos: tocá una figurita y, cuando lo encuentren en el parque, márquenlo con «¡Lo vimos!».</p>
     <div class="nov"><span>Novedades: Planeta Vida</span><span>Plaza Osununú</span><span>Territorio Aguará</span><span>Huemul</span></div>
   </div>
   <div class="prog"><div>Álbum de figuritas de <b id="myf" style="font-size:20px">…</b></div><b id="cnt">0</b> <span id="tot"></span><div class="bar"><i id="pbar"></i></div><div class="stk" id="stk"></div><div class="fam" id="fam"></div><button class="who" id="who">Cambiar familia</button><div class="sync" id="sync"></div></div>
@@ -264,7 +265,7 @@ dialog::backdrop{background:#000a}
 <dialog id="dlg" aria-labelledby="dn"><div id="dc"></div></dialog>
 <dialog id="fdlg" aria-labelledby="fdt"><div class="in"><h2 id="fdt">¿Quiénes son?</h2><p style="margin:.4em 0 0">Elegí tu familia: lo que marquen se guarda y lo ven todos los que entren con la misma familia.</p>
 <button class="f" data-f="elvira"><b>Elvira Fernández</b>Marce, Euge, Male, Jaz y Luca</button>
-<button class="f" data-f="barbaglia"><b>Barbaglia Rodríguez</b>Juancho, Anie y Larita</button></div></dialog>
+<button class="f" data-f="barbaglia"><b>Barbaglia Rodríguez</b>Juancho, Ani y Lara</button></div></dialog>
 
 <footer class="band"><div class="wrap">
 <p>Sectores, horarios, actividades y gastronomía tomados del plano oficial del Bioparque. Algún animal puede no estar en exhibición el día de la visita. Tamaños y pesos de ejemplares adultos, aproximados. Estado de conservación global según la Lista Roja de la UICN. Las ilustraciones fueron generadas con Google Flow y no son fotos de los animales del parque.</p>
@@ -292,7 +293,7 @@ const ic=(id,cls="i")=>`<svg class="${cls}"><use href="#${id}"/></svg>`;
 const $=id=>document.getElementById(id);
 const byId={};A.forEach((a,i)=>byId[a.id]=i);
 const API="https://script.google.com/macros/s/AKfycbzjtj7tOtC8iUzjANjzNuRLnNWj2IIYtLQ8Axq_Neeljc9lBhc5f_V0-d4h8V1rdG-WeA/exec";
-const FAM={elvira:{n:"Elvira Fernández",p:"Marce, Euge, Male, Jaz y Luca"},barbaglia:{n:"Barbaglia Rodríguez",p:"Juancho, Anie y Larita"}};
+const FAM={elvira:{n:"Elvira Fernández",p:"Marce, Euge, Male, Jaz y Luca"},barbaglia:{n:"Barbaglia Rodríguez",p:"Juancho, Ani y Lara"}};
 const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let fam=ls.get("tmk-fam",null);
 let ALL=ls.get("tmk-all",{elvira:{},barbaglia:{}});
