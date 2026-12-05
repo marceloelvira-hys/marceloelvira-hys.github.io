@@ -361,7 +361,7 @@ footer{color:var(--mut);font-size:13px}
 <main class="band" style="padding-top:8px"><div class="wrap" id="list"></div>
 <p class="empty" id="none" hidden>No encontramos ese animal. Probá con otro nombre.</p></main>
 </div>
-<div class="strip" id="s-alb"><div class="wrap"><h2>Álbumes y logros de cada familia</h2></div></div>
+<div class="strip" id="s-alb"><div class="wrap"><h2>Nuestro álbum y nuestros logros</h2></div></div>
 <section class="band" style="padding-top:18px"><div class="wrap">
   <div class="albt" id="albt"></div>
   <div class="h" style="--c:var(--red);margin-top:4px"><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span>Logros</div>
@@ -371,7 +371,7 @@ footer{color:var(--mut);font-size:13px}
 </div></section>
 <div class="strip" id="s-quiz"><div class="wrap"><h2>Quiz para el viaje de vuelta</h2></div></div>
 <section class="band" style="padding-top:18px"><div class="wrap">
-  <p class="tip">Cada uno tiene su propio juego, armado para su edad. A Luca y a Lara el celular les lee la pregunta en voz alta y contestan tocando el dibujo. Jaz y Male suman estrellas y queda guardado el mejor puntaje en su familia.</p>
+  <p class="tip">Cada chico tiene su propio juego, armado para su edad. A los más chiquitos el celular les lee la pregunta en voz alta y contestan tocando el dibujo. Los más grandes suman estrellas, y el mejor puntaje de cada uno queda guardado en la colección de su familia.</p>
   <div class="kids" id="kids"></div>
 </div></section>
 <dialog id="qdlg" aria-label="Quiz"><div class="qz" id="qz"></div></dialog>
@@ -549,7 +549,7 @@ function render(){
  $("list").querySelectorAll(".fig").forEach(b=>b.onclick=()=>open(+b.dataset.i));
  const n=A.filter(a=>seen[a.id]).length;$("cnt").textContent=n;$("tot").textContent=`de ${A.length} animales vistos`;$("pbar").style.width=(n/A.length*100)+"%";
  $("myf").textContent=fam?FAM[fam].n:"…";
- $("fam").innerHTML=Object.entries(FAM).map(([k,f])=>{const c=Object.keys(ALL[k]||{}).filter(id=>byId[id]!=null).length;return `<div class="fr ${k==fam?"me":""}"><b>${f.n}</b> · ${c} de ${A.length}<div class="fb"><i style="width:${c/A.length*100}%"></i></div></div>`}).join("");
+ $("fam").innerHTML="";
  $("stk").innerHTML=A.filter(a=>seen[a.id]).slice(-8).map(a=>`<img src="img/${a.id}.webp" alt="">`).join("");
 }
 
@@ -680,11 +680,12 @@ toggleSeen=function(id){
 };
 
 /* ===== álbum ===== */
-let albF=fam||"elvira";
+
 function renderAlb(){
  if(!$("albt"))return;
- $("albt").innerHTML=Object.entries(FAM).map(([k,f])=>{const c=Object.keys(ALL[k]||{}).filter(id=>byId[id]!=null).length;return `<button data-f="${k}" aria-pressed="${k==albF}"><span class="avs">${MEMB[k].map(p=>`<img src="img/av-${p}.webp" alt="">`).join("")}</span><span><b>${f.n}</b><small>${c} de ${A.length} figuritas · ${achList(ALL[k]||{}).filter(x=>x.ok).length} logros</small></span></button>`}).join("");
- $("albt").querySelectorAll("button").forEach(b=>b.onclick=()=>{albF=b.dataset.f;renderAlb()});
+ if(!fam){$("albt").innerHTML=`<button onclick="document.getElementById('fdlg').showModal()" aria-pressed="false"><span><b>¿Quiénes son?</b><small>Elegí tu familia para ver su álbum</small></span></button>`;$("medals").innerHTML="";$("slots").innerHTML="";$("albn").textContent="";return}
+ const albF=fam,cnt=Object.keys(ALL[fam]||{}).filter(id=>byId[id]!=null).length;
+ $("albt").innerHTML=`<button aria-pressed="true" style="cursor:default"><span class="avs">${MEMB[fam].map(p=>`<img src="img/av-${p}.webp" alt="">`).join("")}</span><span><b>Álbum ${FAM[fam].n}</b><small>${cnt} de ${A.length} figuritas · ${achList(ALL[fam]||{}).filter(x=>x.ok).length} de ${achList({}).length} logros en la colección</small></span></button>`;
  const m=ALL[albF]||{};
  $("medals").innerHTML=achList(m).map(x=>`<div class="mdl ${x.ok?"":"off"}" style="--mc:${x.c}"><span class="c"><span>${ic(x.ic)}</span></span><b>${esc(x.t)}</b><small>${esc(x.s)}</small></div>`).join("");
  const n=A.filter(a=>m[a.id]).length;$("albn").textContent=`· ${n} de ${A.length}`;
@@ -847,7 +848,7 @@ function saveBest(k,sc){const b=best(k);if(sc<=b)return false;const t=Date.now()
  if(b>=0){delete m[`qz-${k.id}-${b}`];Q.push({fam:k.fam,id:`qz-${k.id}-${b}`,v:false,t})}
  m[`qz-${k.id}-${sc}`]=t;Q.push({fam:k.fam,id:`qz-${k.id}-${sc}`,v:true,t});ls.set("tmk-all",ALL);ls.set("tmk-queue",Q);flush();return true}
 function renderKids(){if(!$("kids"))return;
- $("kids").innerHTML=KIDS.map(k=>{const b=best(k);return `<button class="kid" data-k="${k.id}" style="--kc:${k.c}"><span class="go">¡Jugar!</span><img src="img/av-${k.id}.webp" alt=""><h3>${k.n}</h3><small>${k.age} · ${FAM[k.fam].n}</small><small>${k.nq} preguntas${k.lv<2?" con dibujos y voz":k.lv==2?" con dibujos":" de experto"}</small><div class="st">${b>=0?`${Array.from({length:k.nq},(_,j)=>j<b?STAR:"").join("")}<small style="margin-left:6px">Récord: ${b} de ${k.nq}</small>`:`<small>Todavía no jugó</small>`}</div></button>`}).join("");
+ $("kids").innerHTML=KIDS.filter(k=>!fam||k.fam==fam).map(k=>{const b=best(k);return `<button class="kid" data-k="${k.id}" style="--kc:${k.c}"><span class="go">¡Jugar!</span><img src="img/av-${k.id}.webp" alt=""><h3>${k.n}</h3><small>${k.age} · ${FAM[k.fam].n}</small><small>${k.nq} preguntas${k.lv<2?" con dibujos y voz":k.lv==2?" con dibujos":" de experto"}</small><div class="st">${b>=0?`${Array.from({length:k.nq},(_,j)=>j<b?STAR:"").join("")}<small style="margin-left:6px">Récord: ${b} de ${k.nq}</small>`:`<small>Todavía no jugó</small>`}</div></button>`}).join("");
  $("kids").querySelectorAll(".kid").forEach(b=>b.onclick=()=>startQ(KIDS.find(k=>k.id==b.dataset.k)))}
 let G=null;
 function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="es-AR";u.rate=.92;u.pitch=1.15;const v=speechSynthesis.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
