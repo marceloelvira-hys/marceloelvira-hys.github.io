@@ -352,7 +352,10 @@ details.gd summary{cursor:pointer;font:22px "Luckiest Guy";color:var(--br);list-
 .fig .cap{position:absolute;inset:auto 0 0 0;padding:44px 12px 12px;background:linear-gradient(180deg,#0000,color-mix(in srgb,var(--c) 80%,#000) 70%);color:#fff}
 .fig h3{font-size:20px}
 .fig small{display:block;font-style:italic;font-size:13px;opacity:.9}
-.fig .seen{position:absolute;top:10px;right:10px;background:#2e7d32;color:#fff;border:3px solid #fff;border-radius:99px;font:900 13px Nunito;padding:4px 10px;display:none;transform:rotate(8deg);box-shadow:0 4px 10px #0004}
+.fig .fv{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#0005;color:#fff;border:2px solid #fff;cursor:pointer}
+.fig .fv svg{width:22px;height:22px}
+.fig .fv.on{background:#e0456b}.fig .fv.on svg{fill:#fff}
+.fig .seen{position:absolute;top:58px;right:8px;background:#2e7d32;color:#fff;border:3px solid #fff;border-radius:99px;font:900 13px Nunito;padding:4px 10px;display:none;transform:rotate(8deg);box-shadow:0 4px 10px #0004}
 .fig.ok .seen{display:block}
 .fig .num{position:absolute;top:10px;left:10px;background:#fff;color:var(--c);border-radius:99px;font:900 12px Nunito;padding:3px 9px;display:flex;gap:4px;align-items:center}
 .empty{padding:40px;text-align:center;color:var(--mut)}
@@ -459,6 +462,7 @@ dialog::backdrop{background:#000a}
 .btn svg{width:22px;height:22px}
 .btn.seenb{background:#2e7d32;color:#fff}
 .btn.seenb.done{background:var(--line);color:var(--ink)}
+.btn.fvb{background:var(--card);color:#e0456b;box-shadow:inset 0 0 0 3px #e0456b}.btn.fvb.on{background:#e0456b;color:#fff}.btn.fvb.on svg{fill:#fff}
 .btn.ph{background:var(--red);color:#fff}
 </style>
 <dialog id="dlg" aria-labelledby="dn"><div id="dc"></div></dialog>
@@ -503,6 +507,9 @@ const applyQ=()=>{for(const q of Q){const m=ALL[q.fam]||(ALL[q.fam]={});if(q.v)m
 async function pull(){try{const r=await fetch(API);const d=await r.json();ALL={elvira:d.elvira||{},barbaglia:d.barbaglia||{}};applyQ();ls.set("tmk-all",ALL);seen=fam?ALL[fam]:{};render();syncMsg(Q.length?"Guardando…":"✓ Guardado en línea")}catch(e){syncMsg(Q.length?"Sin conexión: se guarda apenas vuelva la señal":"Sin conexión")}}
 async function flush(){while(Q.length){const q=Q[0];try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(q)});const d=await r.json();if(!d.ok)throw 0;Q.shift();ls.set("tmk-queue",Q);ALL={elvira:d.elvira||{},barbaglia:d.barbaglia||{}};applyQ();ls.set("tmk-all",ALL);seen=fam?ALL[fam]:{}}catch(e){syncMsg("Sin conexión: se guarda apenas vuelva la señal");return}}syncMsg("✓ Guardado en línea");render()}
 function toggleSeen(id){if(!fam){askFam();return}const v=!seen[id];const t=Date.now();if(v)seen[id]=t;else delete seen[id];ALL[fam]=seen;ls.set("tmk-all",ALL);Q.push({fam,id,v,t});ls.set("tmk-queue",Q);syncMsg("Guardando…");flush()}
+const isFav=id=>!!(seen&&seen["fav-"+id]);
+const favList=()=>A.filter(a=>isFav(a.id));
+function toggleFav(id){if(!fam){askFam();return}_toggle("fav-"+id);render();if(typeof renderRT=="function")renderRT()}
 function askFam(){const d=document.getElementById("fdlg");if(!d.open)d.showModal()}
 document.querySelectorAll("#fdlg .f").forEach(b=>b.onclick=()=>{fam=b.dataset.f;ls.set("tmk-fam",fam);seen=ALL[fam]||{};document.getElementById("fdlg").close();render()});
 document.getElementById("who").onclick=askFam;
@@ -530,23 +537,23 @@ $("agenda").querySelectorAll(".ev").forEach(b=>b.onclick=()=>{if(b.dataset.id)op
 $("gas").innerHTML=GAS.map(g=>`<div><b>${g[0]}</b><span><strong>${esc(g[1])}</strong><br>${esc(g[2])}</span></div>`).join("");
 
 /* chips */
-$("chips").insertAdjacentHTML("afterbegin",`<button class="chip" data-s="all" aria-pressed="true" style="--c:#3a2c22;padding-left:14px">Todos</button>`+Object.entries(S).map(([k,z])=>`<button class="chip" data-s="${k}" aria-pressed="false" style="--c:${z.c}"><span class="dot">${ic("s-"+k)}</span>${z.n}</button>`).join(""));
+$("chips").insertAdjacentHTML("afterbegin",`<button class="chip" data-s="all" aria-pressed="true" style="--c:#3a2c22;padding-left:14px">Todos</button><button class="chip" data-s="fav" aria-pressed="false" style="--c:#e0456b"><span class="dot">${ic("i-heart")}</span>Quiero verlos <b id="fvn"></b></button>`+Object.entries(S).map(([k,z])=>`<button class="chip" data-s="${k}" aria-pressed="false" style="--c:${z.c}"><span class="dot">${ic("s-"+k)}</span>${z.n}</button>`).join(""));
 $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>setSec(b.dataset.s));
 $("q").oninput=render;
 function setSec(s){sec=s;document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s==s));document.querySelectorAll(".pinz").forEach(g=>g.classList.toggle("on",g.dataset.s==s));render()}
 const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 function render(){
  const q=norm($("q").value.trim());
- list=A.map((a,i)=>i).filter(i=>(sec=="all"||A[i].s==sec)&&(!q||norm(A[i].n+" "+A[i].c).includes(q)));
+ list=A.map((a,i)=>i).filter(i=>(sec=="all"||(sec=="fav"?isFav(A[i].id):A[i].s==sec))&&(!q||norm(A[i].n+" "+A[i].c).includes(q)));
  let h="";
  for(const [k,z] of Object.entries(S)){
   const ids=list.filter(i=>A[i].s==k);if(!ids.length)continue;
   const note=k=="as"?" · buscalos en el plano con el ícono de tigres y murciélagos":k=="me"?" · yacarés, tapires, carpinchos y yaguaretés":k=="av"?" · abre de 12 a 17:30":"";
   h+=`<div class="sec" style="--c:${z.c}"><div class="tx"><div class="badge">${ic("s-"+k)}<b>${z.r}</b></div><div><h2>${z.n}</h2><span>${ids.length} animales${note}</span></div></div><div class="col" aria-hidden="true">${A.filter(a=>a.s==k).slice(0,4).map(a=>`<img src="img/${a.id}.webp" alt="" loading="lazy">`).join("")}</div></div><div class="grid">`+
-  ids.map(i=>{const a=A[i];return `<button class="fig ${seen[a.id]?"ok":""}" data-i="${i}" style="--c:${z.c}"><img src="img/${a.id}.webp" alt="" loading="lazy"><span class="num">${ic("i-bulb")}${a.f.length} datos</span><span class="seen">✓ ¡Lo vimos!</span><div class="cap"><h3>${esc(a.n)}</h3><small>${esc(a.c)}</small></div></button>`}).join("")+`</div>`;
+  ids.map(i=>{const a=A[i];return `<button class="fig ${seen[a.id]?"ok":""}" data-i="${i}" style="--c:${z.c}"><img src="img/${a.id}.webp" alt="" loading="lazy"><span class="num">${ic("i-bulb")}${a.f.length} datos</span><span class="fv ${isFav(a.id)?"on":""}" role="button" tabindex="0" data-fv="${a.id}" aria-label="${isFav(a.id)?"Quitar de":"Agregar a"} quiero verlo">${ic("i-heart")}</span><span class="seen">✓ ¡Lo vimos!</span><div class="cap"><h3>${esc(a.n)}</h3><small>${esc(a.c)}</small></div></button>`}).join("")+`</div>`;
  }
  $("list").innerHTML=h;$("none").hidden=!!list.length;
- $("list").querySelectorAll(".fig").forEach(b=>b.onclick=()=>open(+b.dataset.i));
+ $("list").querySelectorAll(".fig").forEach(b=>b.onclick=e=>{const f=e.target.closest(".fv");if(f){e.stopPropagation();toggleFav(f.dataset.fv);return}open(+b.dataset.i)});
  const n=A.filter(a=>seen[a.id]).length;$("cnt").textContent=n;$("tot").textContent=`de ${A.length} animales vistos`;$("pbar").style.width=(n/A.length*100)+"%";
  $("myf").textContent=fam?FAM[fam].n:"…";
  $("fam").innerHTML="";
@@ -629,11 +636,13 @@ function open(i){
   <div class="fx"><div class="big"><span class="q">${ic(FI(a.f[0]))}</span><small>¿Sabías que…?</small><span>${esc(a.f[0])}</span></div>${a.f.slice(1).map((f,j)=>`<div class="cd" style="--fc:${FC[(j+1)%FC.length]}"><span class="ic2">${ic(FI(f))}</span><span class="n">${j+2}</span>${esc(f)}</div>`).join("")}</div>
   <div class="acts">
    <button class="btn seenb ${seen[a.id]?"done":""}" id="sb">${ic("i-check")}${seen[a.id]?"Ya lo vimos (tocar para desmarcar)":"¡Lo vimos!"}</button>
+   <button class="btn fvb ${isFav(a.id)?"on":""}" id="fb2">${ic("i-heart")}${isFav(a.id)?"En «Quiero verlos»":"Quiero verlo"}</button>
    <a class="btn ph" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(a.c.replace(" sp.","").replace(" y otras","")+" "+a.n)}" target="_blank" rel="noopener">${ic("i-camera")}Ver fotos reales</a>
   </div>
  </div>`;
  $("cl").onclick=()=>$("dlg").close();
  $("sb").onclick=()=>{toggleSeen(a.id);open(i)};
+ $("fb2").onclick=()=>{toggleFav(a.id);open(i)};
  const step=d=>{const L=list.length?list:A.map((_,k)=>k);const p=L.indexOf(i);open(L[((p<0?0:p)+d+L.length)%L.length])};
  $("pv").onclick=()=>step(-1);$("nx").onclick=()=>step(1);
  if(!$("dlg").open)$("dlg").showModal();
@@ -693,7 +702,7 @@ function renderAlb(){
  $("slots").innerHTML=A.map((a,i)=>m[a.id]?`<button class="slot ok" data-i="${i}" style="--c:${S[a.s].c}"><img src="img/${a.id}.webp" alt="" loading="lazy"><span class="hh">${hm(m[a.id])}</span><span class="lb">${esc(a.n)}</span></button>`:`<button class="slot no" data-i="${i}" aria-label="Figurita ${i+1} sin ver"><img src="sil/${a.id}.png" alt="" loading="lazy"><span class="q">${i+1}</span><span class="lb">${S[a.s].n}</span></button>`).join("");
  $("slots").querySelectorAll(".slot").forEach(b=>b.onclick=()=>open(+b.dataset.i));
 }
-const _render=render;render=function(){_render();renderAlb();renderKids()};
+const _render=render;render=function(){_render();renderAlb();renderKids();const n=favList().length;if($("fvn"))$("fvn").textContent=n?n:"";if(typeof renderRT=="function"&&rtSel=="mine")renderRT()};
 
 /* ===== recorridos ===== */
 const RT=[
@@ -714,11 +723,46 @@ const RT=[
   pro:["Lo más lindo del parque sin agotar a nadie.","Vuelven con los chicos durmiendo en el auto.","Ideal si el pronóstico da mucho calor."],
   con:["Quedan afuera Patagonia, Mesopotamia y La Chacra.","Pocas figuritas para el álbum.","Sin ordeñe ni charlas de la tarde."]}
 ];
+
+/* recorrido armado con los favoritos */
+const ORD=["ag","af","as","av","me","pa","ch"];
+const hm2=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+function mineRoute(){
+ const F=favList();if(!F.length)return null;
+ const by={};F.forEach(a=>(by[a.s]=by[a.s]||[]).push(a.id));
+ let order=ORD.filter(s=>by[s]);
+ let t=600,lunch=false;const st=[];
+ const evFor=(ids,from,to)=>EV.filter(([h,n,e])=>e.some(x=>ids.includes(x))&&tm(h)>=from&&tm(h)<=to);
+ const addLunch=()=>{st.push([hm2(t),"ch","Almuerzo","Paradores del plano (ver «Dónde comer»)",[]]);t+=50;lunch=true};
+ while(order.length){
+  let s=order[0];
+  if(s=="av"&&t<720&&order.length>1){order.push(order.shift());if(order[0]=="av"){}else continue}
+  order.shift();
+  if(!lunch&&t>=750)addLunch();
+  if(s=="av"&&t<720)t=720;
+  const ids=by[s],dur=Math.max(20,ids.length*10);
+  const ev=evFor(ids,t,t+dur+40);
+  let d=ids.map(id=>A[byId[id]].n).join(", ");
+  if(ev.length)d+=` · Charla «${ev[0][1]}» a las ${ev[0][0]}`;
+  st.push([hm2(t),s,S[s].n,d,ids.slice(0,5)]);
+  t+=dur+12;
+ }
+ if(!lunch)addLunch();
+ const all=F.map(a=>a.id),later=EV.filter(([h,n,e])=>e.some(x=>all.includes(x))&&tm(h)>=t-50);
+ later.slice(0,2).forEach(([h,n,e])=>st.push([h,(A[byId[e[0]]]||{}).s||"ch",n,"Charla de uno de sus favoritos",e.filter(x=>all.includes(x))]));
+ st.sort((x,y)=>tm(x[0])-tm(y[0]));
+ const nS=new Set(F.map(a=>a.s)).size;
+ return {id:"mine",n:`Nuestro recorrido (${F.length})`,c:"#e0456b",ic:"i-heart",p:`Armado con los ${F.length} animales que marcaron con el corazón, en ${nS} ${nS==1?"sector":"sectores"}. Los horarios son estimados: unos 10 minutos por animal más las caminatas.`,ideal:fam=="barbaglia"?["lara"]:["male","jaz","luca"],walk:Math.min(5,Math.max(1,Math.round(nS*.75))),rest:Math.max(1,5-Math.round(nS*.6)),st,
+  pro:[`Ven sí o sí los ${F.length} que eligieron.`,"Las aves quedan para después de las 12, cuando abre el aviario.",...(st.some(x=>/Charla/.test(x[3])||x[3]=="Charla de uno de sus favoritos")?["Incluye las charlas de sus favoritos."]:[])],
+  con:["El orden de los sectores es aproximado: confírmenlo con el plano del parque.","Si suman muchos favoritos, el día se alarga.",...(F.length<4?["Con pocos favoritos quedan muchos animales sin ver."]:[])]};
+}
+const _rtFind=()=>rtSel=="mine"?mineRoute():RT.find(x=>x.id==rtSel);
 let rtSel="a";
 function renderRT(){
- $("rtab").innerHTML=RT.map(r=>`<button data-r="${r.id}" aria-pressed="${r.id==rtSel}" style="--rc:${r.c}">${ic(r.ic)}${esc(r.n)}</button>`).join("");
- $("rtab").querySelectorAll("button").forEach(b=>b.onclick=()=>{rtSel=b.dataset.r;renderRT()});
- const r=RT.find(x=>x.id==rtSel),dots=(v)=>[1,2,3,4,5].map(j=>`<b class="${j<=v?"on":""}"></b>`).join("");
+ const mr=mineRoute();if(rtSel=="mine"&&!mr)rtSel="a";
+ $("rtab").innerHTML=(mr?`<button data-r="mine" aria-pressed="${rtSel=="mine"}" style="--rc:#e0456b">${ic("i-heart")}${esc(mr.n)}</button>`:`<button data-r="nofav" aria-pressed="false" style="--rc:#e0456b">${ic("i-heart")}Armar nuestro recorrido</button>`)+RT.map(r=>`<button data-r="${r.id}" aria-pressed="${r.id==rtSel}" style="--rc:${r.c}">${ic(r.ic)}${esc(r.n)}</button>`).join("");
+ $("rtab").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.r=="nofav"){$("rts").innerHTML=`<p class="tip" style="border-color:#e0456b">Tocá el corazón de los animales que quieran ver (en las figuritas o en cada ficha). Con esos favoritos se arma acá su recorrido, en orden y con horarios.</p>`;return}rtSel=b.dataset.r;renderRT()});
+ const r=_rtFind(),dots=(v)=>[1,2,3,4,5].map(j=>`<b class="${j<=v?"on":""}"></b>`).join("");
  const KN={male:"Male",jaz:"Jaz",luca:"Luca",lara:"Lara"};
  $("rts").innerHTML=`<article class="rt" style="--rc:${r.c}"><div class="hd"><h3>${esc(r.n)}</h3><p>${esc(r.p)}</p></div><div class="bd">
  <ol class="tl">${r.st.map(([h,s,t,d,ids])=>`<li style="--c:${S[s].c}"><span class="hr">${h}</span><div><b>${esc(t)}</b><span>${esc(d)}</span>${ids.length?`<div class="im">${ids.map(id=>`<img src="img/${id}.webp" alt="">`).join("")}</div>`:""}</div></li>`).join("")}</ol>
