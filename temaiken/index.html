@@ -84,10 +84,13 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
 .qn::-webkit-scrollbar{display:none}
 .qn .wrap{display:flex;gap:8px;white-space:nowrap;width:max-content;min-width:100%}
 @media(min-width:1100px){.qn .wrap{justify-content:center}}
-.qn a{flex:none;color:#fff;text-decoration:none;font:900 14px Nunito;border:2px solid #ffffff40;border-radius:99px;padding:7px 14px;display:inline-flex;gap:6px;align-items:center;min-height:40px}
-.qn a svg{width:18px;height:18px;color:var(--mus)}
-.qn a.on{background:var(--mus);color:#145A32;border-color:var(--mus)}
-.qn a.on svg{color:#145A32}
+.qn{background:linear-gradient(180deg,#17603a,#0f4a2b)!important}
+.qn a{flex:none;position:relative;color:#fff;text-decoration:none;font:900 14px Nunito;letter-spacing:.01em;border-radius:99px;padding:5px 16px 5px 5px;display:inline-flex;gap:8px;align-items:center;min-height:44px;background:linear-gradient(180deg,#ffffff1f,#ffffff0a);box-shadow:inset 0 0 0 1.5px #ffffff30,0 2px 0 #0003;transition:transform .2s,background .25s,box-shadow .25s}
+.qn a .qi{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 60%);box-shadow:inset 0 -2px 0 #0003,0 2px 4px #0004}
+.qn a .qi svg{width:19px;height:19px;color:#fff}
+.qn a:hover{transform:translateY(-1px)}
+.qn a.on{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 85%,#fff),var(--c));box-shadow:0 0 0 2px #fff,0 4px 12px color-mix(in srgb,var(--c) 60%,#000)}
+.qn a.on .qi{background:#fff}.qn a.on .qi svg{color:var(--c)}
 
 /* logro desbloqueado */
 .ach{position:fixed;inset:14px auto auto 50%;margin:0;border:0;padding:0;background:none;overflow:visible;height:auto;z-index:99;width:min(440px,94vw);transform:translate(-50%,-160%);transition:transform .55s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
@@ -269,12 +272,12 @@ svg.i{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;s
   <div class="prog"><div>Álbum de figuritas de <b id="myf" style="font-size:20px">…</b></div><b id="cnt">0</b> <span id="tot"></span><div class="bar"><i id="pbar"></i></div><div class="stk" id="stk"></div><div class="fam" id="fam"></div><button class="who" id="who">Cambiar familia</button><div class="sync" id="sync"></div></div>
 </div></header>
 <nav class="qn" aria-label="Secciones"><div class="wrap">
-<a href="#s-plano"><svg class="i"><use href="#i-map"/></svg>Plano</a>
-<a href="#s-act"><svg class="i"><use href="#i-mega"/></svg>Actividades</a>
-<a href="#s-ani"><svg class="i"><use href="#i-paw"/></svg>Animales</a>
-<a href="#s-alb"><svg class="i"><use href="#i-trophy"/></svg>Álbum y logros</a>
-<a href="#s-quiz"><svg class="i"><use href="#i-quiz"/></svg>Quiz</a>
-<a href="#s-tmk"><svg class="i"><use href="#i-spark"/></svg>Datos de Temaikèn</a>
+<a href="#s-plano" style="--c:#EF4B5F"><span class="qi"><svg class="i"><use href="#i-map"/></svg></span>Plano</a>
+<a href="#s-act" style="--c:#F5821F"><span class="qi"><svg class="i"><use href="#i-mega"/></svg></span>Actividades</a>
+<a href="#s-ani" style="--c:#2FAE55"><span class="qi"><svg class="i"><use href="#i-paw"/></svg></span>Animales</a>
+<a href="#s-alb" style="--c:#E0A000"><span class="qi"><svg class="i"><use href="#i-trophy"/></svg></span>Álbum y logros</a>
+<a href="#s-quiz" style="--c:#7A5CFA"><span class="qi"><svg class="i"><use href="#i-quiz"/></svg></span>Quiz</a>
+<a href="#s-tmk" style="--c:#0FA3A3"><span class="qi"><svg class="i"><use href="#i-spark"/></svg></span>Datos de Temaikèn</a>
 </div></nav>
 
 <style>
@@ -494,9 +497,10 @@ dialog::backdrop{background:#000a}
 #sheet h3{font:13px Nunito;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:6px 2px 10px}
 .mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
 @media(min-width:520px){.mg{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.mg a{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--bg);border-radius:16px;padding:10px;border:2px solid transparent;min-height:62px}
+.mg a{position:relative;overflow:hidden;display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,var(--card)),var(--card) 70%);border-radius:18px;padding:10px;border:2px solid color-mix(in srgb,var(--c) 30%,transparent);min-height:62px;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 35%,transparent)}
+.mg a::after{content:"";position:absolute;right:-18px;bottom:-18px;width:60px;height:60px;border-radius:50%;background:var(--c);opacity:.12}
 .mg a:hover,.mg a:focus-visible{border-color:var(--c);outline:none}
-.mg a .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff}
+.mg a .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 60%);color:#fff;box-shadow:inset 0 -2px 0 #0003,0 3px 6px #0003;transform:rotate(-4deg)}
 .mg a .ic svg{width:22px;height:22px}
 .mg a b{display:block;font-weight:900;line-height:1.15}
 .mg a small{display:block;font-size:12px;color:var(--mut);font-weight:700;line-height:1.2}
@@ -561,6 +565,36 @@ dialog::backdrop{background:#000a}
 .food small{color:var(--mut);font-weight:700;line-height:1.25;display:block}
 .ag2h{display:flex;align-items:center;gap:10px;font:24px "Luckiest Guy";color:var(--hd);margin:26px 0 4px}
 </style>
+<style>
+#tut{border:0;padding:0;width:min(420px,92vw)!important;max-width:92vw!important;height:auto!important;max-height:92dvh;border-radius:28px!important;background:var(--card);color:var(--ink);overflow:hidden;box-shadow:0 30px 80px #0008}
+dialog#tut{height:auto;width:min(420px,92vw);max-width:92vw;border-radius:28px}
+@media(max-width:600px){dialog#tut{height:auto;width:92vw;max-width:92vw;border-radius:28px}}
+#tut::backdrop{background:#0b1a10cc;backdrop-filter:blur(4px)}
+#tut .art{position:relative;height:190px;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--c) 60%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));overflow:hidden}
+#tut .art::before,#tut .art::after{content:"";position:absolute;border-radius:50%;background:#ffffff22}
+#tut .art::before{width:220px;height:220px;left:-60px;top:-90px}#tut .art::after{width:150px;height:150px;right:-40px;bottom:-60px}
+#tut .art .big{position:relative;z-index:1;width:96px;height:96px;border-radius:30px;background:#fff;display:grid;place-items:center;color:var(--c);box-shadow:0 10px 0 #0002,0 18px 30px #0003;transform:rotate(-6deg);animation:tb .6s cubic-bezier(.2,1.6,.4,1)}
+#tut .art .big svg{width:56px;height:56px}
+#tut .art .fama{position:relative;z-index:1;display:flex}
+#tut .art .fama img{width:48px;height:48px;border-radius:50%;border:3px solid #fff;margin-left:-14px;object-fit:cover;box-shadow:0 6px 12px #0003;animation:tb .5s backwards}
+#tut .art .fama img:first-child{margin-left:0}
+@keyframes tb{from{transform:scale(.4) rotate(-20deg);opacity:0}}
+#tut .tx{padding:18px 22px 6px}
+#tut .tx small{font:900 12px Nunito;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+#tut h2{font-size:30px;color:var(--hd);margin:4px 0 8px}
+#tut p{margin:0;font-weight:700;line-height:1.45}
+#tut ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+#tut li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;font-weight:700;font-size:15px}
+#tut li span{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,var(--card));color:var(--c)}
+#tut li span svg{width:18px;height:18px}
+#tut .ft{display:flex;align-items:center;gap:10px;padding:16px 22px 20px}
+#tut .dots{display:flex;gap:6px;flex:1}
+#tut .dots i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:width .3s,background .3s}
+#tut .dots i.on{width:24px;background:var(--c)}
+#tut .sk:focus{outline:none}#tut .sk{border:0;background:none;color:var(--mut);font:900 15px Nunito;cursor:pointer;padding:10px}
+#tut .nx2{border:0;border-radius:99px;background:var(--c);color:#fff;font:900 16px Nunito;padding:12px 20px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 55%,#000)}
+</style>
+<dialog id="tut" aria-labelledby="tutT" style="height:auto;border-radius:28px;top:50%;bottom:auto;transform:translateY(-50%);margin:0 auto"></dialog>
 <dialog id="dlg" aria-labelledby="dn"><div id="dc"></div></dialog>
 <dialog id="fdlg" aria-labelledby="fdt"><div class="in"><h2 id="fdt">¿Quiénes son?</h2><p style="margin:.4em 0 0">Elegí tu familia: lo que marquen se guarda y lo ven todos los que entren con la misma familia.</p>
 <button class="f" data-f="elvira"><b>Elvira Fernández</b>Marce, Euge, Male, Jaz y Luca</button>
@@ -1053,9 +1087,9 @@ $("qdlg").addEventListener("cancel",()=>{try{speechSynthesis.cancel()}catch(e){}
  links.forEach(a=>a.onclick=e=>{e.preventDefault();const s=document.querySelector(a.getAttribute("href"));const go=()=>scrollTo({top:s.getBoundingClientRect().top+scrollY-qn.offsetHeight-6,behavior:"smooth"});go();setTimeout(go,700)});}
 
 /* plegar secciones */
-const shutStrips=new Set(ls.get("tmk-shut",[]));
+const shutStrips=new Set(ls.get("tmk-shut2",null)??[...document.querySelectorAll(".strip")].map(s=>s.id));
 function stripParts(st){const out=[];let n=st.nextElementSibling;while(n&&!n.classList.contains("strip")&&n.tagName!="FOOTER"&&n.tagName!="DIALOG"&&n.id!="s-ani"&&!n.classList.contains("fab")){if(n.tagName!="STYLE")out.push(n);n=n.nextElementSibling}return out}
-function setStrip(st,shut){st.classList.toggle("shut",shut);stripParts(st).forEach(n=>n.hidden=shut);st.querySelector(".tg").setAttribute("aria-expanded",!shut);if(shut)shutStrips.add(st.id);else shutStrips.delete(st.id);ls.set("tmk-shut",[...shutStrips])}
+function setStrip(st,shut){st.classList.toggle("shut",shut);stripParts(st).forEach(n=>n.hidden=shut);st.querySelector(".tg").setAttribute("aria-expanded",!shut);if(shut)shutStrips.add(st.id);else shutStrips.delete(st.id);ls.set("tmk-shut2",[...shutStrips])}
 document.querySelectorAll(".strip").forEach(st=>{st.querySelector(".wrap").insertAdjacentHTML("beforeend",`<button class="tg" aria-label="Abrir o cerrar sección"><svg class="i"><path d="M6 9l6 6 6-6"/></svg></button>`);st.onclick=()=>setStrip(st,!st.classList.contains("shut"));if(shutStrips.has(st.id))setStrip(st,true)});
 const openStripFor=id=>{const el=document.getElementById(id);if(!el)return;const st=el.classList.contains("strip")?el:el.querySelector(".strip");if(st&&st.classList.contains("shut"))setStrip(st,false)};
 document.querySelectorAll('.qn a').forEach(a=>a.addEventListener("click",()=>openStripFor(a.getAttribute("href").slice(1)),true));
@@ -1070,6 +1104,24 @@ function showOnPlan(k){
  else toast({k:"En el plano",t:z?z.n:"Sector",s:"Este sector no está marcado con nombre en el plano: buscalo por los íconos de sus animales.",ic:"i-map"});
 }
 
+/* tutorial de bienvenida */
+const TUT=[
+ {c:"#2FAE55",k:"Bienvenidos",t:"¡Hola, exploradores!",p:"Esta es la guía de Temaikèn para el sábado. En 30 segundos les cuento cómo usarla.",fam:1},
+ {c:"#E0A000",k:"Paso 1",t:"Elijan su familia",i:"i-trophy",p:"Cada familia tiene su propio álbum. Lo que marquen se guarda en línea y lo ven todos los celulares de esa familia.",l:[["i-check","Elvira Fernández: Marce, Euge, Male, Jaz y Luca"],["i-check","Barbaglia Rodríguez: Juancho, Ani y Lara"]]},
+ {c:"#EF4B5F",k:"Paso 2",t:"Junten figuritas",i:"i-paw",p:"Tocá un animal para ver su ficha. Cuando lo encuentren en el parque:",l:[["i-check","Toquen «¡Lo vimos!» y ganan la figurita y logros"],["i-heart","Con el corazón lo guardan en «Quiero verlos»"],["i-map","«Ver en el plano» les muestra dónde está"]]},
+ {c:"#0FA3A3",k:"Paso 3",t:"Muévanse fácil",i:"i-map",p:"Arriba tienen la barra de secciones y abajo a la derecha dos botones:",l:[["i-route","☰ abre el menú con todas las secciones"],["i-home","↑ vuelve al principio"],["i-zout","Tocando el título de una sección la cierran o la abren"]]},
+ {c:"#7A5CFA",k:"Paso 4",t:"¡Y a la vuelta, quiz!",i:"i-quiz",p:"Cada chico tiene su juego con preguntas para su edad. A Luca y a Lara el celular les lee las preguntas en voz alta.",l:[["i-mega","Charlas del día en «Actividades»"],["i-spark","Curiosidades del parque al final"]]}];
+let tutI=0;
+function showTut(){const d=$("tut"),s=TUT[tutI];d.style.setProperty("--c",s.c);
+ d.innerHTML=`<div class="art">${s.fam?`<div class="fama">${["marce","euge","male","jaz","luca","juancho","ani","lara"].map((p,j)=>`<img src="img/av-${p}.webp" alt="" style="animation-delay:${j*.06}s">`).join("")}</div>`:`<div class="big">${ic(s.i)}</div>`}</div>
+ <div class="tx"><small>${s.k}</small><h2 id="tutT">${s.t}</h2><p>${s.p}</p>${s.l?`<ul>${s.l.map(([i,x])=>`<li><span>${ic(i)}</span>${esc(x)}</li>`).join("")}</ul>`:""}</div>
+ <div class="ft"><div class="dots">${TUT.map((_,j)=>`<i class="${j==tutI?"on":""}"></i>`).join("")}</div>${tutI<TUT.length-1?`<button class="sk" id="tSk">Saltar</button>`:""}<button class="nx2" id="tNx" autofocus>${tutI==0?"¡Empezar!":tutI<TUT.length-1?"Siguiente":"¡A explorar!"}</button></div>`;
+ if(!d.open)d.showModal();
+ $("tNx").onclick=()=>{if(tutI<TUT.length-1){tutI++;showTut()}else endTut()};
+ if($("tSk"))$("tSk").onclick=endTut;}
+function endTut(){$("tut").close();ls.set("tmk-tut",1);if(!fam)askFam()}
+$("tut").addEventListener("cancel",e=>{e.preventDefault();endTut()});
+
 /* menú flotante y volver arriba */
 {const M=[["top","Inicio","Portada y álbum","i-home","#145A32"],["s-plano","Plano","Pines de cada sector","i-map","#EF4B5F"],["s-act","Actividades","Charlas y dónde comer","i-mega","#F5821F"],["s-ani","Animales","Las 52 figuritas","i-paw","#2FAE55"],["s-alb","Álbum y logros","La colección de la familia","i-trophy","#E0A000"],["s-quiz","Quiz","Para el viaje de vuelta","i-quiz","#7A5CFA"],["s-tmk","Datos de Temaikèn","Curiosidades del parque","i-spark","#0FA3A3"]];
  const sh=$("sheet");
@@ -1078,13 +1130,15 @@ function showOnPlan(k){
  $("shB").innerHTML=`<h3>Secciones</h3><div class="mg">${M.map(([id,n,d,i,c])=>`<a href="#${id}" data-go="${id}" style="--c:${c}"><span class="ic">${ic(i)}</span><span><b>${n}</b><small>${d}</small></span></a>`).join("")}</div>
  <h3>Animales por sector</h3><div class="mg sm">${Object.entries(S).map(([k,z])=>`<a href="#s-ani" data-sec="${k}" style="--c:${z.c}"><span class="ic">${ic("s-"+k)}</span><span><b>${z.n}</b><small>${A.filter(a=>a.s==k).length} animales</small></span></a>`).join("")}<a href="#s-ani" data-sec="fav" style="--c:#e0456b"><span class="ic">${ic("i-heart")}</span><span><b>Quiero verlos</b><small>Favoritos</small></span></a></div>`;
  $("shB").querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();a.dataset.sec?goSec(a.dataset.sec):go(a.dataset.go)});
+ $("shB").insertAdjacentHTML("beforeend",`<h3>Ayuda</h3><div class="mg"><a href="#" data-tut="1" style="--c:#7A5CFA"><span class="ic">${ic("i-quiz")}</span><span><b>Ver el tutorial</b><small>Cómo usar la guía</small></span></a></div>`);
+ $("shB").querySelector("[data-tut]").onclick=e=>{e.preventDefault();sh.close();tutI=0;showTut()};
  $("fMn").onclick=()=>sh.showModal();$("shX").onclick=()=>sh.close();
  sh.addEventListener("click",e=>{if(e.target==sh)sh.close()});
  $("fUp").onclick=()=>scrollTo({top:0,behavior:"smooth"});
  const tg=()=>$("fUp").classList.toggle("on",scrollY>600);addEventListener("scroll",tg,{passive:true});tg();}
 
 render();
-if(!fam)askFam();
+if(!ls.get("tmk-tut",0)){tutI=0;showTut()}else if(!fam)askFam();
 flush().then(pull);
 }
 </script>
