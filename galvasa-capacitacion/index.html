@@ -107,6 +107,7 @@ input,select{background:#fff;color:#1B242B}
 .err{color:#FFC9C3}.lec,.ev{box-shadow:0 10px 40px rgba(0,0,0,.35)}.eg img{background:#fff;border-radius:50%}
 .con{color:#1B242B}.con h1{color:#7A2E3E}.con .ch{border-bottom-color:#7A2E3E}.con .ch .g{color:#141C22}.con .sub,.con .cod{color:#5C6873}.con p[style*="--bor"]{color:#7A2E3E!important}
 .demo{background:#6E1E2E}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.chk label{display:flex;gap:10px;align-items:center;margin:0;font-weight:500;background:#1D2832;border:2px solid #33414E;border-radius:12px;padding:10px 12px;cursor:pointer}.chk input{width:22px;height:22px;flex:none;padding:0;accent-color:#2F8F55}.chk label:has(input:checked){border-color:var(--ver);background:var(--ver-s)}
 /* portada */
 .port{position:relative;border-radius:22px;overflow:hidden;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;padding:34px clamp(18px,4vw,44px);background:#10181d center/cover;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .port::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,11,14,.96) 28%,rgba(7,11,14,.35)),linear-gradient(0deg,rgba(7,11,14,.9),transparent 55%)}.port>*{position:relative}
@@ -195,35 +196,40 @@ async function cargarContenido(k){ if(CONT) return; const d=await descifrar(awai
 /* ---------- marco ---------- */
 function marco(html){
   $('#app').innerHTML=`${MODO==='demo'?'<div class="demo">Vista previa · datos de ejemplo</div>':''}<header class="top"><span class="lg">${LOGO}</span><span class="t">Capacitación · Higiene y Seguridad</span><span class="sp"></span>
-  <span class="yo"><b>${h(S.nombre)}</b>${S.rol==='admin'?'Administrador':h((CONT.puestos[S.puesto]||{nombre:'Sin puesto asignado'}).nombre)}</span><button class="btn osc ch" id="sal">Salir</button></header><main>${html}</main>`;
+  <span class="yo"><b>${h(S.nombre)}</b>${S.rol==='admin'?'Administrador':h(nomP(S.puesto)||'Sin puesto asignado')}</span><button class="btn osc ch" id="sal">Salir</button></header><main>${html}</main>`;
   $('#sal').onclick=()=>salir(); scrollTo(0,0); actividad();
 }
-const misMods=()=>CONT.puestos[S.puesto].modulos, visto=(m,l)=>!!(EST&&EST.vistas[m+'/'+l]);
-const modsEval=e=>misMods().filter(m=>e==='pts01'?m==='pts01':m!=='pts01');
+const lstP=s=>String(s||'').split(',').filter(k=>CONT&&CONT.puestos[k]), nomP=s=>lstP(s).map(k=>CONT.puestos[k].nombre).join(' + '), misP=()=>lstP(S.puesto);
+const kE=k=>k.split('@')[0], kP=k=>k.split('@')[1], rotE=k=>kE(k)==='pts01'?'PTS-01':'Inducción y '+((CONT.puestos[kP(k)]||{}).nombre||'puesto');
+const visto=(m,l)=>!!(EST&&EST.vistas[m+'/'+l]);
+const titE=k=>kE(k)==='pts01'?CONT.evals.pts01.titulo:'Inducción general y mi puesto'+(misP().length>1||S.rol==='admin'?': '+((CONT.puestos[kP(k)]||{}).nombre||''):'');
 const avMod=m=>{const L=CONT.modulos[m].lecciones;return [L.filter(l=>visto(m,l.id)).length,L.length]};
 async function pintar(){
   if(!S) return vIngreso();
   if(S.rol==='admin') return vPanel();
-  if(!CONT.puestos[S.puesto]) return marco('<section class="ev"><h2>Todavía no tenés un puesto asignado</h2><p>Avisale a tu supervisor para que te asignen el puesto. Después vas a ver acá tu camino de capacitación.</p></section>');
-  if(!EST){const r=await api('estado'); if(!r.ok) return; EST=r.estado;}
+  if(!EST){const r=await api('estado'); if(r&&r.error==='puesto'){S.puesto='';st.set('cap_s',S);} else if(!r.ok) return; else {EST=r.estado; if(r.puesto!==undefined&&r.puesto!==S.puesto){S.puesto=r.puesto;st.set('cap_s',S);}}}
+  if(!misP().length||!EST) return marco('<section class="ev"><h2>Todavía no tenés un puesto asignado</h2><p>Avisale a tu supervisor para que te asignen el puesto. Después vas a ver acá tu camino de capacitación.</p></section>');
   ({inicio:vInicio,modulo:vModulo,leccion:vLeccion,eval:vEval,constancia:vConstancia})[vista.v]();
 }
 const ir=v=>{vista=v;pintar()};
 
 /* ---------- inicio: portada + camino (un nodo = un video) ---------- */
 const NOMG={ind:['Etapa 1','Inducción general'],pts01:['Procedimiento','Trabajo seguro: tarea del hornero']};
-function camino(){ const P=CONT.puestos[S.puesto], out=[]; let libre=true;
-  P.evals.forEach(e=>{ modsEval(e).forEach(m=>{ const M=CONT.modulos[m]; out.push({g:m,color:M.color,kick:(NOMG[m]||['Etapa 2'])[0],tit:(NOMG[m]||[0,M.titulo])[1]});
-      M.lecciones.forEach((l,i)=>{ const ok=visto(m,l.id); out.push({t:'l',m,i,l,ok,libre:libre||ok,color:M.color}); if(!ok) libre=false; }); });
-    const E=EST.evals[e], ap=E.aprobado&&!E.vencido; out.push({t:'e',e,E,ok:ap,libre:libre||ap,color:'verde'}); if(!ap) libre=false; });
+function camino(){ const out=[], ya={}, P=misP(); let libre=true;
+  const grupo=(m,kick,tit)=>{ const M=CONT.modulos[m], ls=M.lecciones.map((l,i)=>({l,i})).filter(x=>!ya[x.l.id]); if(!ls.length) return; out.push({g:m,color:M.color,kick,tit});
+    ls.forEach(({l,i})=>{ ya[l.id]=1; const ok=visto(m,l.id); out.push({t:'l',m,i,l,ok,libre:libre||ok,color:M.color}); if(!ok) libre=false; }); };
+  const ev=k=>{ const E=EST.evals[k]; if(!E) return; const ap=E.aprobado&&!E.vencido; out.push({t:'e',e:k,E,ok:ap,libre:libre||ap,color:'verde'}); if(!ap) libre=false; };
+  grupo('ind','Etapa 1','Inducción general');
+  P.forEach((q,n)=>{ CONT.puestos[q].modulos.filter(m=>m!=='ind'&&m!=='pts01').forEach(m=>grupo(m,P.length>1?'Etapa 2 · puesto '+(n+1)+' de '+P.length:'Etapa 2',CONT.modulos[m].titulo)); ev('base@'+q); });
+  if(EST.evals.pts01){ grupo('pts01','Procedimiento','Trabajo seguro: tarea del hornero'); ev('pts01'); }
   return out; }
 function vInicio(){
-  const P=CONT.puestos[S.puesto], C=camino(), nodos=C.filter(x=>x.t), hechos=nodos.filter(x=>x.ok).length, pc=Math.round(hechos/nodos.length*100), sig=nodos.find(x=>!x.ok&&x.libre);
+  const PP=misP(), P={nombre:nomP(S.puesto),sector:[...new Set(PP.map(k=>CONT.puestos[k].sector))].join(' · ')}, C=camino(), nodos=C.filter(x=>x.t), hechos=nodos.filter(x=>x.ok).length, pc=Math.round(hechos/nodos.length*100), sig=nodos.find(x=>!x.ok&&x.libre);
   let n=0; const h1=C.map(x=>{ if(x.g) return `<div class="grp c-${x.color}"><b>${h(x.kick)}</b><h2>${h(x.tit)}</h2><i></i></div><div class="cam2">`+'\u0001'; n++;
     const es=x===sig, bo=x.ok?'✓':!x.libre?'🔒':es?'▶':n;
     if(x.t==='l'){ const hay=x.l.video&&(CONT.videos||[]).includes(x.l.video);
       return `<button class="nd c-${x.color} ${x.ok?'ok':''} ${es?'sig':''}" ${x.libre?'':'disabled'} data-go='${JSON.stringify({v:'leccion',m:x.m,i:x.i})}'><span class="tj"><span class="im" style="background-image:url(${foto(x.l.foto||'frente')})"><s>${hay?'▶ Video':x.l.video?'Video en producción':'Ficha'}</s></span><span class="tx"><small>${h(x.l.cap||(x.l.id.startsWith('epp-')?'Elemento de protección':'Mi puesto'))}</small><b>${h(x.l.titulo)}</b><span>${x.ok?'Visto':es?'Sigue este':x.libre?'Disponible':'Se habilita al completar el anterior'}</span></span></span><span class="bo">${bo}</span></button>`; }
-    const E=x.E; return `<button class="nd ev c-verde ${x.ok?'ok':''} ${es?'sig':''}" ${x.libre?'':'disabled'} data-go='${JSON.stringify(x.ok?{v:'constancia',e:x.e}:{v:'eval',e:x.e})}'><span class="tj"><span class="tx"><small>Evaluación · ${CONT.evals[x.e].cant} preguntas · se aprueba con ${CONT.evals[x.e].aprueba}</small><b>${h(CONT.evals[x.e].titulo)}</b><span>${x.ok?'Aprobada '+h(E.nota)+' · vence '+h(E.vence)+' · ver la constancia':E.vencido?'Vencida: hay que renovarla':x.libre?(E.intentos?E.intentos+' intento'+(E.intentos>1?'s':'')+' · volver a rendir':'Lista para rendir'):'Se habilita al completar los videos'}</span></span></span><span class="bo">${x.ok?'✓':x.libre?'★':'🔒'}</span></button>`; }).join('');
+    const E=x.E; return `<button class="nd ev c-verde ${x.ok?'ok':''} ${es?'sig':''}" ${x.libre?'':'disabled'} data-go='${JSON.stringify(x.ok?{v:'constancia',e:x.e}:{v:'eval',e:x.e})}'><span class="tj"><span class="tx"><small>Evaluación · ${CONT.evals[kE(x.e)].cant} preguntas · se aprueba con ${CONT.evals[kE(x.e)].aprueba}</small><b>${h(titE(x.e))}</b><span>${x.ok?'Aprobada '+h(E.nota)+' · vence '+h(E.vence)+' · ver la constancia':E.vencido?'Vencida: hay que renovarla':x.libre?(E.intentos?E.intentos+' intento'+(E.intentos>1?'s':'')+' · volver a rendir':'Lista para rendir'):'Se habilita al completar los videos'}</span></span></span><span class="bo">${x.ok?'✓':x.libre?'★':'🔒'}</span></button>`; }).join('');
   const html=h1.split('\u0001').join('').replace(/<div class="grp/g,'</div><div class="grp').replace('</div><div class="grp','<div class="grp')+'</div>';
   const colores=['c-azul','c-tur','c-vio','c-naranja','c-verde','c-rojo'];
   marco(`<section class="port" style="background-image:url(${foto('horno')})"><span class="k">${h(P.nombre)} · ${h(P.sector)}</span><h1>Tu camino de capacitación</h1>
@@ -266,7 +272,7 @@ function vLeccion(){
 function alertar(t){const d=$('#dlg');d.innerHTML=`<p style="font-size:18px">${h(t)}</p><div class="acc"><button class="btn" id="dc">Aceptar</button></div>`;d.showModal();$('#dc').onclick=()=>d.close();}
 /* ---------- evaluación ---------- */
 async function vEval(){
-  const E=CONT.evals[vista.e];
+  const E=Object.assign({},CONT.evals[kE(vista.e)],{titulo:titE(vista.e)});
   if(!vista.q){ marco(`<div class="mig"><button id="vol">← Mi camino</button></div><section class="ev"><span class="pg">Evaluación</span><h2>${h(E.titulo)}</h2>
     <ul class="li lista"><li>Son ${E.cant} preguntas. Cada una tiene una sola respuesta correcta.</li><li>Se aprueba con ${E.aprueba} respuestas correctas.</li><li>Si no se aprueba, se puede repasar y volver a rendir. Las preguntas cambian en cada intento.</li><li>La evaluación es personal: se debe rendir sin ayuda.</li></ul>
     <div class="acc"><button class="btn ver" id="emp">Empezar la evaluación</button></div></section>`);
@@ -283,18 +289,18 @@ async function vEval(){
 function vResultado(){
   const r=vista.res, rep=[...new Set(r.detalle.filter(d=>d.repasar).map(d=>d.repasar))];
   marco(`<section class="ev res ${r.aprobado?'':'no'}"><div class="big">${r.bien}/${r.total}</div><h2>${r.aprobado?'Evaluación aprobada':'Todavía no se aprobó'}</h2>
-   <p>${r.aprobado?'La capacitación quedó registrada. Ahora se debe imprimir y firmar la constancia.':'Hacen falta '+CONT.evals[vista.e].aprueba+' respuestas correctas. Repasá estas lecciones y volvé a rendir:'}</p>
+   <p>${r.aprobado?'La capacitación quedó registrada. Ahora se debe imprimir y firmar la constancia.':'Hacen falta '+CONT.evals[kE(vista.e)].aprueba+' respuestas correctas. Repasá estas lecciones y volvé a rendir:'}</p>
    ${rep.length?`<ul>${rep.map(x=>`<li>📖 ${h(x)}</li>`).join('')}</ul>`:''}
    <div class="acc" style="justify-content:center">${r.aprobado?'<button class="btn ver" id="con">Ver la constancia</button>':'<button class="btn nar" id="rei">Volver a rendir</button>'}<button class="btn sec" id="vol">Mi camino</button></div></section>`);
   $('#vol').onclick=()=>ir({v:'inicio'}); if(r.aprobado) $('#con').onclick=()=>ir({v:'constancia',e:vista.e}); else $('#rei').onclick=()=>ir({v:'eval',e:vista.e});
 }
 /* ---------- constancia ---------- */
 function htmlConstancia(p,e,E){
-  const mods=CONT.puestos[p.puesto].modulos.filter(m=>e==='pts01'?m==='pts01':m!=='pts01');
+  const pu=E.puesto||kP(e)||lstP(p.puesto)[0], mods=kE(e)==='pts01'?['pts01']:CONT.puestos[pu].modulos.filter(m=>m!=='pts01');
   return `<div class="con"><div class="ch"><img src="${JEA}" alt="JEA"><span class="g">${LOGO}</span></div><h1>Constancia de capacitación</h1><p class="sub">Servicio de Higiene y Seguridad en el Trabajo · Ley 19.587 · Dto. 351/79, arts. 208 a 213</p>
-  <table><tr><td>Empresa</td><td>GALVASA S.A. · San Lorenzo 4781, Munro, Buenos Aires</td></tr><tr><td>Apellido y nombre</td><td>${h(p.nombre)}</td></tr><tr><td>DNI</td><td>${h(p.usuario)}</td></tr><tr><td>Puesto</td><td>${h(CONT.puestos[p.puesto].nombre)}</td></tr>
-  <tr><td>Tema</td><td>${h(CONT.evals[e].titulo)}</td></tr><tr><td>Modalidad</td><td>Virtual, individual, con evaluación escrita de opción múltiple</td></tr>
-  <tr><td>Fecha de aprobación</td><td>${h(E.fecha)}</td></tr><tr><td>Resultado</td><td>${h(E.nota)} respuestas correctas (se aprueba con ${CONT.evals[e].aprueba}) · intento n.º ${E.intento_ok}</td></tr><tr><td>Vigencia</td><td>Hasta el ${h(E.vence)}</td></tr></table>
+  <table><tr><td>Empresa</td><td>GALVASA S.A. · San Lorenzo 4781, Munro, Buenos Aires</td></tr><tr><td>Apellido y nombre</td><td>${h(p.nombre)}</td></tr><tr><td>DNI</td><td>${h(p.usuario)}</td></tr><tr><td>Puesto</td><td>${h(kE(e)==='pts01'?(nomP(p.puesto)||CONT.puestos[pu].nombre):CONT.puestos[pu].nombre)}</td></tr>
+  <tr><td>Tema</td><td>${h(kE(e)==='pts01'?CONT.evals.pts01.titulo:CONT.evals.base.titulo)}</td></tr><tr><td>Modalidad</td><td>Virtual, individual, con evaluación escrita de opción múltiple</td></tr>
+  <tr><td>Fecha de aprobación</td><td>${h(E.fecha)}</td></tr><tr><td>Resultado</td><td>${h(E.nota)} respuestas correctas (se aprueba con ${CONT.evals[kE(e)].aprueba}) · intento n.º ${E.intento_ok}</td></tr><tr><td>Vigencia</td><td>Hasta el ${h(E.vence)}</td></tr></table>
   <b>Contenidos</b>${mods.map(m=>`<p style="margin:8px 0 0;font-weight:700;color:var(--bor)">${h(CONT.modulos[m].titulo)}</p><ol>${CONT.modulos[m].lecciones.map(l=>`<li>${h(l.titulo)}</li>`).join('')}</ol>`).join('')}
   <p style="margin-top:16px">Declaro haber recibido la capacitación indicada, haber comprendido su contenido y haber rendido la evaluación en forma personal.</p>
   <div class="fi"><div>Firma y aclaración del trabajador</div><div>Lic. Marcelo Elvira · Lic. en Higiene y Seguridad<br>M.P. C.P.I.I. LHS 0656</div></div>
@@ -317,30 +323,30 @@ async function vPanel(){
   <div class="fl"><div><label for="ft">Buscar</label><input id="ft" placeholder="Nombre o DNI" value="${h(filtro.t)}"></div><div><label for="fe">Estado</label><select id="fe"><option value="">Todos</option>${[['ok','Al día'],['curso','En curso'],['sin','Sin empezar'],['venc','Vencida'],['baja','Baja']].map(o=>`<option value="${o[0]}" ${filtro.e===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
    <button class="btn" id="alta">+ Agregar persona</button><button class="btn sec" id="csv">Descargar planilla</button></div>
   <div class="tw"><table class="tb"><thead><tr><th>Apellido y nombre</th><th>DNI</th><th>Puesto</th><th>Lecciones</th><th>Evaluaciones</th><th>Estado</th><th></th></tr></thead><tbody>
-  ${ver.map(p=>{const e=estP(p);return `<tr class="${p.activo?'':'baja'}"><td><b>${h(p.nombre)}</b></td><td>${h(p.usuario)}</td><td>${CONT.puestos[p.puesto]?h(CONT.puestos[p.puesto].nombre):'<b style="color:var(--nar)">Sin asignar</b>'}</td><td>${h(p.lecciones)}</td>
-   <td>${Object.keys(p.evals).map(k=>{const x=p.evals[k];return `<span class="chip ${x.aprobado&&!x.vencido?'ok':x.vencido?'ro':x.intentos?'na':'pe'}" title="${h(CONT.evals[k].titulo)}">${k==='base'?'Inducción y puesto':'PTS-01'}: ${x.aprobado?h(x.nota)+' · '+x.intentos+' int.':x.intentos?x.intentos+' int. sin aprobar':'pendiente'}</span>`}).join(' ')}</td>
+  ${ver.map(p=>{const e=estP(p);return `<tr class="${p.activo?'':'baja'}"><td><b>${h(p.nombre)}</b></td><td>${h(p.usuario)}</td><td>${lstP(p.puesto).length?lstP(p.puesto).map(k=>h(CONT.puestos[k].nombre)).join('<br>'):'<b style="color:var(--nar)">Sin asignar</b>'}</td><td>${h(p.lecciones)}</td>
+   <td>${Object.keys(p.evals).map(k=>{const x=p.evals[k];return `<span class="chip ${x.aprobado&&!x.vencido?'ok':x.vencido?'ro':x.intentos?'na':'pe'}" title="${h(CONT.evals[kE(k)].titulo)}">${h(rotE(k))}: ${x.aprobado?h(x.nota)+' · '+x.intentos+' int.':x.intentos?x.intentos+' int. sin aprobar':'pendiente'}</span>`}).join(' ')}</td>
    <td><span class="chip ${e[2]}">${e[1]}</span></td><td><button class="btn sec ch" data-u="${h(p.usuario)}">Abrir</button></td></tr>`}).join('')||'<tr><td colspan="7">No hay personas con ese filtro.</td></tr>'}</tbody></table></div>`);
   $('#ft').oninput=e=>{filtro.t=e.target.value;clearTimeout(vPanel.t);vPanel.t=setTimeout(()=>{vPanel().then(()=>{const i=$('#ft');i.focus();i.setSelectionRange(i.value.length,i.value.length)})},350)}; $('#fe').onchange=e=>{filtro.e=e.target.value;vPanel()};
   $('#alta').onclick=dAlta; $('#csv').onclick=csv; document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>dPersona(b.dataset.u));
 }
-const opP=sel=>Object.keys(CONT.puestos).map(k=>`<option value="${k}" ${sel===k?'selected':''}>${h(CONT.puestos[k].nombre)}</option>`).join('');
+const chkP=sel=>`<div class="chk">${Object.keys(CONT.puestos).map(k=>`<label><input type="checkbox" value="${k}" ${lstP(sel).includes(k)?'checked':''}><span>${h(CONT.puestos[k].nombre)}</span></label>`).join('')}</div>`, selP=d=>[...d.querySelectorAll('.chk input:checked')].map(i=>i.value);
 function dAlta(){const d=$('#dlg');d.innerHTML=`<h2>Agregar persona</h2><p class="ay">Entra con su DNI. La primera clave son los últimos 4 números del DNI y el sistema le pide elegir una propia.</p>
-  <label for="an">Apellido y nombre</label><input id="an"><label for="ad">DNI</label><input id="ad" inputmode="numeric"><label for="ap">Puesto</label><select id="ap"><option value="">Elegir…</option>${opP()}</select><div id="ae"></div>
+  <label for="an">Apellido y nombre</label><input id="an"><label for="ad">DNI</label><input id="ad" inputmode="numeric"><label>Puestos <small style="font-weight:400">(uno o más)</small></label>${chkP('')}<div id="ae"></div>
   <div class="acc"><button class="btn" id="ag">Agregar</button><button class="btn sec" id="ac">Cancelar</button></div>`;d.showModal();$('#ac').onclick=()=>d.close();
-  $('#ag').onclick=async()=>{const r=await api('admin_alta',{nombre:$('#an').value,dni:$('#ad').value,puesto:$('#ap').value}); if(!r.ok) return $('#ae').innerHTML=`<div class="err">${ERR[r.error]||'No se pudo agregar.'}</div>`; PERS=r.personal;d.close();vPanel();};}
+  $('#ag').onclick=async()=>{const r=await api('admin_alta',{nombre:$('#an').value,dni:$('#ad').value,puesto:selP(d)}); if(!r.ok) return $('#ae').innerHTML=`<div class="err">${ERR[r.error]||'No se pudo agregar.'}</div>`; PERS=r.personal;d.close();vPanel();};}
 async function dPersona(u){const p=PERS.find(x=>x.usuario===u),d=$('#dlg'),r=await api('admin_detalle',{usuario:u}); if(!r.ok) return;
   d.innerHTML=`<h2>${h(p.nombre)}</h2><p class="ay">DNI ${h(p.usuario)} · alta ${h(p.alta)} · ${p.ingreso?'ya ingresó':'todavía no ingresó'}</p>
-  <label for="pp">Puesto</label><select id="pp">${opP(p.puesto)}</select><p class="ay">Al cambiar el puesto, la persona debe completar y rendir el módulo del puesto nuevo.</p>
+  <label>Puestos <small style="font-weight:400">(uno o más)</small></label>${chkP(p.puesto)}<div class="acc" style="margin-top:8px"><button class="btn ch" id="pg">Guardar puestos</button></div><p class="ay">Por cada puesto la persona debe ver sus lecciones y rendir su evaluación. Lo que ya vio o aprobó se conserva.</p>
   <label>Intentos de evaluación</label>${r.intentos.length?`<div class="tw"><table class="tb" style="font-size:14px"><tr><th>Fecha</th><th>Evaluación</th><th>Nota</th><th></th></tr>${r.intentos.map(i=>`<tr><td>${h(i.fecha)}</td><td>${i.eval==='base'?'Inducción y puesto':'PTS-01'} (${h((CONT.puestos[i.puesto]||{}).nombre||i.puesto)})</td><td>${h(i.nota)}</td><td>${i.aprobado==='SI'?'<span class="chip ok">Aprobó</span>':'<span class="chip na">No aprobó</span>'}</td></tr>`).join('')}</table></div>`:'<p class="ay">Todavía no rindió.</p>'}
-  <div class="acc">${Object.keys(r.estado.evals).filter(k=>r.estado.evals[k].aprobado).map(k=>`<button class="btn ver ch" data-c="${k}">Constancia ${k==='base'?'inducción y puesto':'PTS-01'}</button>`).join('')}
+  <div class="acc">${Object.keys(r.estado.evals).filter(k=>r.estado.evals[k].aprobado).map(k=>`<button class="btn ver ch" data-c="${k}">Constancia · ${h(rotE(k))}</button>`).join('')}
   <button class="btn sec ch" id="pr">Reiniciar clave</button><button class="btn sec ch" id="pb">${p.activo?'Dar de baja':'Reactivar'}</button><button class="btn ch" id="pc">Cerrar</button></div><div id="pe"></div>`;d.showModal();
   const hecho=x=>{if(x.ok){PERS=x.personal;d.close();vPanel();}};
-  $('#pc').onclick=()=>d.close(); $('#pp').onchange=async e=>hecho(await api('admin_puesto',{usuario:u,puesto:e.target.value}));
+  $('#pc').onclick=()=>d.close(); $('#pg').onclick=async()=>{const v=selP(d); if(!v.length) return $('#pe').innerHTML='<div class="err">Elegí al menos un puesto.</div>'; hecho(await api('admin_puesto',{usuario:u,puesto:v}));};
   $('#pr').onclick=async()=>{const x=await api('admin_reset',{usuario:u}); if(x.ok){PERS=x.personal;$('#pe').innerHTML='<div class="err" style="background:var(--ver-s);color:var(--ver)">Clave reiniciada: vuelve a entrar con los últimos 4 números del DNI.</div>';}};
   $('#pb').onclick=async()=>hecho(await api('admin_activo',{usuario:u,activo:!p.activo}));
   d.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{d.close();marco(`<div class="acc np" style="justify-content:center;margin:0 0 16px"><button class="btn sec" id="vol">← Panel</button><button class="btn" id="imp">Imprimir la constancia</button></div>${htmlConstancia(p,b.dataset.c,r.estado.evals[b.dataset.c])}`);$('#vol').onclick=()=>vPanel();$('#imp').onclick=()=>print();});
 }
-function csv(){const f=[['Apellido y nombre','DNI','Puesto','Estado','Lecciones','Inducción y puesto','Fecha','Vence','Código','PTS-01','Fecha','Vence','Código']].concat(PERS.map(p=>{const b=p.evals.base||{},t=p.evals.pts01||{};return [p.nombre,p.usuario,(CONT.puestos[p.puesto]||{}).nombre||p.puesto,estP(p)[1],p.lecciones,b.nota||'',b.fecha||'',b.vence||'',b.codigo||'',t.nota||'',t.fecha||'',t.vence||'',t.codigo||'']}));
+function csv(){const f=[['Apellido y nombre','DNI','Puesto','Estado','Lecciones','Inducción y puesto','Fecha','Vence','Código','PTS-01','Fecha','Vence','Código']].concat(PERS.map(p=>{const bs=Object.keys(p.evals).filter(k=>kE(k)==='base'),j=c=>bs.map(k=>(bs.length>1?CONT.puestos[kP(k)].nombre+': ':'')+(p.evals[k][c]||'—')).join(' | '),b={nota:j('nota'),fecha:j('fecha'),vence:j('vence'),codigo:j('codigo')},t=p.evals.pts01||{};return [p.nombre,p.usuario,nomP(p.puesto),estP(p)[1],p.lecciones,b.nota||'',b.fecha||'',b.vence||'',b.codigo||'',t.nota||'',t.fecha||'',t.vence||'',t.codigo||'']}));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+f.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n')],{type:'text/csv'}));a.download='GALVASA - Capacitacion - estado del personal.csv';a.click();}
 /* ---------- verificar ---------- */
 function vVerificar(){$('#app').innerHTML=`<main><section class="ev"><span class="pg">GALVASA · Capacitación</span><h2>Verificar una constancia</h2><label for="vc">Código de verificación</label><input id="vc" placeholder="GV-XXXXXXXX" style="text-transform:uppercase"><div id="vr"></div><div class="acc"><button class="btn" id="vb">Verificar</button><a class="btn sec" href="#" style="text-decoration:none;display:inline-flex;align-items:center">Ir al ingreso</a></div></section></main>`;
