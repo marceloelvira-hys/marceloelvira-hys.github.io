@@ -2,7 +2,7 @@
 // Base: portal MIT sin selector de planta (un solo local). PL queda fijo para reusar el código del informe.
 // Lo común (textos editables, publicación por sección, descargas, subir constancia, proponer fecha, video) está en core/v1/modulos.js;
 // acá van las opciones de este cliente (MOD) y lo propio. Una función con el mismo nombre que una del módulo la pisa.
-Object.assign(MOD, {propHorario: "16:00 a 16:45, entre turnos", quien: "el local", delLugar: "del local", sapEncuadre: "con el subsuelo en uso",
+Object.assign(MOD, {inspTel: false, propHorario: "16:00 a 16:45, entre turnos", quien: "el local", delLugar: "del local", sapEncuadre: "con el subsuelo en uso",
   capTitulo: "Capacitaciones propuestas para el local", capCuando: "Cuándo", capReg: true,
   capIntro: "Las capacitaciones previstas para el personal: se puede proponer la fecha y el horario de cada una. Abajo, las constancias firmadas; también se pueden subir desde acá.",
   esgPieNombre: true,
