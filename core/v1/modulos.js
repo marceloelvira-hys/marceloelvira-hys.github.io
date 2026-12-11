@@ -23,6 +23,7 @@ const MOD = {
   esgPieNombre: false,            // … pie con «(nombre del cliente)» después de la razón social
   informes: null,                 // Descargas: lista de informes [[clave, texto]…]; sin esto salen los archivos guardados en pdf/
   descargas: null,                // … cajas [{t, c, de}]; ver dlCajas()
+  sinInforme: null,               // usuarios que no ven el informe de visita (ni su descarga ni el estado de situación): regex sobre el nombre de la cuenta, p. ej. /encargad/i
   pubDef: null,                   // qué solapas ve el cliente mientras el Lic. no publique otra cosa; por defecto {informe: true}
   pubToast: "",                   // aviso al publicar una sección; por defecto «Sección publicada»
   vistas: null,                   // solapas propias del cliente: {clave: función que devuelve el HTML}
@@ -37,7 +38,8 @@ function X(){ return DATA.extra; }   // function y no const: La Madrileña la pi
 let TXT = {}, PUB = null, CONST_UP = [], PROPS = [], EDIT = false;
 const PUB_DEF = {informe: true};                       // hasta que el Lic. publique otras secciones, el cliente ve sólo el informe
 const pubOn = k => PUB && PUB[k] !== undefined ? PUB[k] : !!(MOD.pubDef || PUB_DEF)[k];
-const tabsVis = () => TABS.filter(([k]) => ADMIN || pubOn(k));
+const sinInf = () => !ADMIN && !!MOD.sinInforme && !!USUARIO && MOD.sinInforme.test(USUARIO.nombre || "");
+const tabsVis = () => TABS.filter(([k]) => ADMIN || (pubOn(k) && !(k === "informe" && sinInf())));
 const getP = path => path.split(".").reduce((o, k) => o == null ? o : o[k], DATA.extra);
 const T = (k, def) => TXT[k] !== undefined ? TXT[k] : (def !== undefined ? def : getP(k));
 const E = (k, def) => `<span data-ed="${esc(k)}">${esc(T(k, def) ?? "")}</span>`;   // texto que el Lic. puede editar desde la página
@@ -55,7 +57,7 @@ function modEstado(j){
   barra(); solapas(); if (!tabsVis().some(t => t[0] === TAB)){ irA(tabsVis()[0][0]); return; }
   if (!$("vExtra").hidden) renderExtra();
 }
-function modInicio(){ barra(); }
+function modInicio(){ barra(); if (sinInf()){ const v = tabsVis(); if (v.length) irA(v[0][0]); else { document.body.classList.add("extra"); $("vInforme").hidden = true; } } }
 function barra(){   // barra de herramientas: video (si está publicado) y edición de textos (sólo admin)
   const b = (X().archivos.video && (ADMIN || pubOn("video")) ? `<button type="button" class="pl-vid" data-video="1"><b>▶ Cómo se usa</b><span>Video de 2 minutos</span></button>` : "")
     + (ADMIN ? `<button type="button" class="pl-ed${EDIT ? " on" : ""}" data-editar="1"><b>✏ ${EDIT ? "Terminar de editar" : "Editar textos"}</b><span>${EDIT ? "Tocá un texto y escribí" : "Sólo el Lic. Elvira"}</span></button>` : "");
@@ -93,6 +95,7 @@ async function bajarArch(clave){
 function nomArch(k){ return X().archivos[k].nombre.replace(MOD.archPref || new RegExp("^" + CFG.nombre.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " - "), "").replace(/\.(pdf|html|xlsx?|jpg)$/, ""); }
 function btnDl(k, txt){ return `<button type="button" class="x-btn" data-dl="${k}">${X().archivos[k].tipo === "text/html" ? "▶" : "↓"} ${esc(txt || nomArch(k))}</button>`; }
 function grupoEsg(){
+  if (sinInf()) return "";
   return `<div class="g-box" style="--c:var(--gold-dk)"><h3>Estado de situación general</h3><span class="x-m">Se genera en el momento, con lo último cargado en el portal</span>
   <div class="g-sel"><button type="button" class="g-btn" data-esg="1">Generar e imprimir</button></div></div>`;
 }
@@ -357,6 +360,7 @@ document.addEventListener("click", e => { const t = e.target.closest("[data-mfp]
 // Informes para bajar: los de extra.informes o MOD.informes ([clave, texto]); si no hay, los archivos guardados en pdf/ («Informe <clave>»).
 function dlInformes(){ return X().informes || MOD.informes || Object.entries(X().archivos).filter(([k, a]) => /^pdf\//.test(a.ruta || "")).map(([k]) => [k, "Informe " + k]); }
 function grupoInf(){
+  if (sinInf()) return "";
   return `<div class="g-box" style="--c:var(--brand)"><h3>Informes de visita</h3><span class="x-m">${MOD.infNota || "El último y los anteriores, en PDF"}</span>
   <div class="g-sel"><select id="sel-inf">${dlInformes().map(([k, t]) => `<option value="${esc(k)}">${esc(t)}</option>`).join("")}</select><button type="button" class="g-btn" data-dlsel="inf">Descargar</button></div></div>`;
 }
