@@ -83,6 +83,32 @@ button{font:inherit;color:#fff}
 .carta span{font-size:34px}
 .carta b{display:block;font-size:17px}
 .carta small{font-size:13px;color:#f3dfe8}
+#hud{padding-left:calc(12px + env(safe-area-inset-left));padding-right:calc(12px + env(safe-area-inset-right))}
+#radar{left:calc(12px + env(safe-area-inset-left))}
+#balas{right:calc(12px + env(safe-area-inset-right))}
+#armas{left:calc(112px + env(safe-area-inset-left));right:calc(116px + env(safe-area-inset-right))}
+body.oscuro #cam{filter:brightness(.22)}
+.lista{display:flex;flex-direction:column;gap:8px;width:100%;max-width:360px;margin-top:10px}
+.lista .btn{margin-top:0;font-size:16px;padding:10px 14px}
+.tip{font-size:13px!important;color:#ffcf9e!important}
+@media (orientation:landscape){
+  #armas{justify-content:flex-start}
+  #arma{width:120px;margin-left:-60px}
+  #cartel{top:27%;font-size:30px}
+  #movete{top:68%}
+  .pant{flex-direction:row;flex-wrap:wrap;align-content:center;gap:8px 12px;padding:12px calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left))}
+  .pant>h1,.pant>h2,.pant>p,.pant>.num{flex-basis:100%;margin:0 auto}
+  .pant>.emo{display:none}
+  .pant h1{font-size:30px}.pant h1 br{display:none}
+  .pant p{max-width:none;font-size:14px}
+  .btn{margin-top:4px;min-width:190px;padding:11px 18px;font-size:17px}
+  .num{font-size:40px}
+  .cartas,.lista{flex-direction:row;max-width:none;flex-basis:100%;justify-content:center;margin-top:4px;flex-wrap:wrap}
+  .carta{flex:1 1 200px;max-width:280px;padding:9px 11px}
+  .lista .btn{min-width:170px;flex:0 1 220px}
+  #calibra{padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
+  #calibra p{max-width:none;margin-bottom:4px}
+}
 </style>
 </head>
 <body>
@@ -116,14 +142,23 @@ button{font:inherit;color:#fff}
 
 <div class="pant" id="menu">
   <div class="emo">👹🔥👻</div>
-  <h1>INFIERNO<br>EN CASA</h1>
+  <h1>INFIERNO<br> EN CASA</h1>
   <p>Girá con el celular para apuntar y tocá para disparar. Apuntá a la cabeza: pega doble.</p>
   <button class="btn" id="bCamp">CAMPAÑA<small id="campInfo">9 niveles, 3 jefes</small></button>
   <button class="btn b2" id="bSuperv">SUPERVIVENCIA<small id="supInfo">Oleadas sin fin</small></button>
+  <button class="btn" id="bDes" style="background:linear-gradient(90deg,#b06cff,#ff3d5a)">DESAFÍOS<small>5 variantes con reglas distintas</small></button>
   <button class="btn b3" id="bPortales" hidden>CAMBIAR PORTALES</button>
   <button class="btn b3" id="bReset" hidden>EMPEZAR CAMPAÑA DE CERO</button>
   <p id="aviso"></p>
-  <p style="font-size:11px;opacity:.5">versión 2</p>
+  <p class="tip">📱 Se juega mejor con el celular horizontal</p>
+  <p style="font-size:11px;opacity:.5">versión 3</p>
+</div>
+
+<div class="pant" id="desafios" hidden>
+  <h2>DESAFÍOS</h2>
+  <p>Oleadas sin fin con una regla cambiada. Cada uno guarda su récord.</p>
+  <div class="lista" id="listaDes"></div>
+  <button class="btn b3" id="bDesVolver">VOLVER</button>
 </div>
 
 <div class="pant velo" id="mejora" hidden>
@@ -151,7 +186,7 @@ button{font:inherit;color:#fff}
 <script type="module">
 import * as THREE from 'three';
 const $ = id => document.getElementById(id);
-const VERSION = 'v2';
+const VERSION = 'v3';
 const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
 const leer = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch(e){ return d; } };
 
@@ -212,6 +247,11 @@ const TIPOS = {
   ovni:     {e:'🛸', tam:1.3, vida:2, vel:1.8, dano:12, pts:40, alto:1, esquiva:1, tira:4.2, frena:6},
   kamikaze: {e:'👺', tam:1.1, vida:2, vel:3.0, dano:30, pts:30, kamikaze:1},
   ogro:     {e:'👹', tam:2.0, vida:7, vel:1.0, dano:28, pts:60, carga:1},
+  serpiente:{e:'🐍', tam:1.0, vida:2, vel:2.6, dano:12, pts:22, bajo:1, zig:1},
+  murcielago:{e:'🦇', tam:0.8, vida:1, vel:3.0, dano:7, pts:12, zig:1, vuela:1},
+  payaso:   {e:'🤡', tam:1.5, vida:3, vel:1.5, dano:15, pts:35, parte:1},
+  payasito: {e:'🤡', tam:0.8, vida:1, vel:2.9, dano:8,  pts:15},
+  ojo:      {e:'👁️', tam:1.3, vida:3, vel:1.6, dano:16, pts:55, frena:10.5, rayo:3.2},
   brujo:    {e:'🧙', tam:1.4, vida:4, vel:1.4, dano:12, pts:70, frena:9, invoca:4.5},
   jefe:     {e:'😈', tam:4.2, vida:30, vel:0.7, dano:50, pts:500, frena:8.5, jefe:1},
   fuego:    {e:'🔥', tam:0.7, vida:1, vel:4.4, dano:10, pts:5, bala:1},
@@ -238,16 +278,23 @@ const MEJORAS = [
 ];
 const NIVELES = [
   {nom:'El pasillo',          tipo:'limpiar',  cant:10, pool:['diablillo','diablillo','arania'], ritmo:1.6},
-  {nom:'Visitas',             tipo:'limpiar',  cant:14, pool:['diablillo','arania','zombie','fantasma'], ritmo:1.4, arma:'escopeta'},
+  {nom:'Visitas',             tipo:'limpiar',  cant:14, pool:['diablillo','arania','serpiente','zombie','fantasma'], ritmo:1.4, arma:'escopeta'},
   {nom:'El Portero',          tipo:'jefe',     jefe:{vida:30, nom:'EL PORTERO'}, pool:['diablillo','arania']},
-  {nom:'Lluvia de fuego',     tipo:'aguantar', seg:60, pool:['calavera','ovni','diablillo','fantasma'], ritmo:1.5, arma:'ametralladora'},
-  {nom:'Los que explotan',    tipo:'limpiar',  cant:18, pool:['kamikaze','kamikaze','diablillo','ogro','zombie'], ritmo:1.3},
+  {nom:'Lluvia de fuego',     tipo:'aguantar', seg:60, pool:['calavera','ovni','murcielago','diablillo','fantasma'], ritmo:1.5, arma:'ametralladora'},
+  {nom:'Los que explotan',    tipo:'limpiar',  cant:18, pool:['kamikaze','kamikaze','payaso','diablillo','ogro','zombie'], ritmo:1.3},
   {nom:'La Bruja',            tipo:'jefe',     jefe:{vida:42, nom:'LA BRUJA', e:'🧛', invoca:5}, pool:['fantasma','kamikaze']},
-  {nom:'Invocadores',         tipo:'limpiar',  cant:20, pool:['brujo','calavera','ogro','arania','kamikaze'], ritmo:1.25, arma:'cohetes'},
-  {nom:'Sin respiro',         tipo:'aguantar', seg:90, pool:['diablillo','arania','fantasma','zombie','calavera','ovni','kamikaze','ogro','brujo'], ritmo:1.0},
+  {nom:'Invocadores',         tipo:'limpiar',  cant:20, pool:['brujo','ojo','calavera','ogro','serpiente','kamikaze'], ritmo:1.25, arma:'cohetes'},
+  {nom:'Sin respiro',         tipo:'aguantar', seg:90, pool:['diablillo','serpiente','murcielago','fantasma','zombie','calavera','payaso','ovni','kamikaze','ogro','ojo','brujo'], ritmo:1.0},
   {nom:'El Dueño de Casa',    tipo:'jefe',     jefe:{vida:64, nom:'EL DUEÑO DE CASA', e:'👿', tam:5, invoca:6}, pool:['kamikaze','calavera','ogro']}
 ];
-const POOL_SUP = ['diablillo','arania','fantasma','zombie','calavera','kamikaze','ovni','ogro','brujo'];
+const POOL_SUP = ['diablillo','arania','serpiente','fantasma','murcielago','zombie','calavera','payaso','kamikaze','ovni','ogro','ojo','brujo'];
+const DESAFIOS = [
+  {id:'cabezas', e:'🎯', n:'Sólo cabezas',     d:'Únicamente los tiros a la cabeza hacen daño', mut:{soloCabeza:1}},
+  {id:'untoque', e:'💔', n:'Un golpe',         d:'Te tocan una vez y se terminó', mut:{unToque:1}},
+  {id:'reloj',   e:'⏱️', n:'Contrarreloj',     d:'90 segundos con todas las armas: el mayor puntaje', mut:{reloj:90, arsenal:1}},
+  {id:'jefes',   e:'😈', n:'Desfile de jefes', d:'Un jefe atrás de otro, cada vez más duro', mut:{jefes:1, arsenal:1}},
+  {id:'oscuro',  e:'🌑', n:'A oscuras',        d:'Casi no se ve: guiate por el radar', mut:{oscuro:1}}
+];
 
 // ================= estado =================
 let estado = 'menu';   // menu | calibra | juego | mejora | pausa | fin
@@ -256,6 +303,7 @@ let E = [], FX = [], R = [], portales = [];
 let plan = null, vida = 100, puntos = 0, bajas = 0, tiros = 0, aciertos = 0, combo = 0, tCombo = 0;
 let arma = 'pistola', armasOn = ['pistola'], mag = {}, res = {}, recargando = 0, tDisparo = 0, disparando = false;
 let granadas = 2, mejoras = [], J = {}, tCorazon = 12, tEsquive = -9, bajasVamp = 0;
+let mut = {}, desafio = null, tReloj = 0;
 let camp = leer('infierno_camp', {nivel:0, mejoras:[]});
 
 function aplicarMejoras(){
@@ -271,6 +319,7 @@ function aplicarMejoras(){
     else if (id === 'cabeza') J.cabezaMul = 3;
     else if (id === 'iman') J.iman = true;
   }
+  if (mut.unToque) J.vidaMax = 1;
 }
 const magMax = a => Math.round(ARMAS[a].mag * (ARMAS[a].mag > 1 ? J.magMul : 1));
 function darArma(a, avisar){
@@ -287,7 +336,7 @@ function nuevo(tipo, az, elev, dist, extra){
   const s = sprite(tex(tipo + (extra && extra.e ? extra.e : ''), T.e), T.tam);
   s.position.set(Math.sin(az) * dist * Math.cos(elev), Math.sin(elev) * dist, -Math.cos(az) * dist * Math.cos(elev));
   scene.add(s);
-  const o = {s, T, tipo, vida:T.vida, vmax:T.vida, t:Math.random() * 6, tTiro:1.5 + Math.random() * 2, tInv:3, golpe:0, fase:0, tEsq:0, tMira:0};
+  const o = {s, T, tipo, vida:T.vida, vmax:T.vida, t:Math.random() * 6, tTiro:1.5 + Math.random() * 2, tInv:3, golpe:0, fase:0, tEsq:0, tMira:0, tRayo:0, base:T.elite ? [1, .8, .35] : [1, 1, 1]};
   E.push(o); return o;
 }
 function aparecer(tipo, cerca, extra){
@@ -297,6 +346,7 @@ function aparecer(tipo, cerca, extra){
   else if (portales.length){ const P = portales[Math.floor(Math.random() * portales.length)]; az = P.az + (Math.random() - .5) * .22; elev = P.elev + (Math.random() - .5) * .12; }
   else { az = Math.random() * 6.283; elev = (Math.random() * 28 - 6) * Math.PI / 180; }
   if (T.bajo) elev = -0.22; if (T.alto) elev = 0.42; if (T.jefe) elev = 0.1;
+  if (!extra && !cerca && !T.jefe && dif > 1.1 && Math.random() < Math.min(0.25, (dif - 1) * 0.35)) extra = {tam:T.tam * 1.35, vida:T.vida * 2, pts:T.pts * 2, elite:1};
   return nuevo(tipo, az, elev, T.jefe ? 15 : 12 + Math.random() * 2, extra);
 }
 const hostil = o => !o.T.cura && !o.T.caja && !o.T.bala;
@@ -307,6 +357,7 @@ function danar(o, n, cabeza){
   if (o.T.cura || o.T.caja){ recoger(o); return; }
   if (o.escudo){ flota('ESCUDO', '#b06cff'); sonido('escudo'); return; }
   if (o.T.fantasma && o.fade) return;
+  if (mut.soloCabeza && !cabeza && !o.T.bala) return;
   let d = n * J.dano;
   if (cabeza){ d *= J.cabezaMul; if (o.T.zombie) d = 99; flota('¡CABEZA!', '#ff9a3d'); }
   o.vida -= d; o.golpe = 0.1;
@@ -321,13 +372,15 @@ function matar(o, porJugador, cabeza){
   if (!o.T.bala){
     bajas++; combo++; tCombo = 2.6;
     if (J.vampiro && ++bajasVamp >= 6){ bajasVamp = 0; vida = Math.min(J.vidaMax, vida + 6); }
-    if (Math.random() < 0.14 && armasOn.length > 1 && !o.T.jefe) soltar('caja', pos);
+    if (o.T.elite) soltar(armasOn.length > 1 ? 'caja' : 'corazon', pos);
+    else if (Math.random() < 0.14 && armasOn.length > 1 && !o.T.jefe) soltar('caja', pos);
     else if (Math.random() < 0.05 && vida < J.vidaMax) soltar('corazon', pos);
   }
   const mult = Math.min(5, 1 + Math.floor(combo / 4));
   puntos += Math.round(o.T.pts * mult * (cabeza ? 1.5 : 1));
   sonido('muerte'); efecto('💥', pos, o.T.tam * 1.5);
   if (o.T.kamikaze) explotar(pos, 3.2, 3);
+  if (o.T.parte) for (const lado of [-1, 1]){ const n = nuevo('payasito', 0, 0, 1); n.s.position.copy(pos).applyAxisAngle(ejeY, lado * 0.14); }
   if (o.T.jefe){ puntos += 300; temblar(); }
 }
 function soltar(tipo, pos){
@@ -435,13 +488,14 @@ function iniciarNivel(n){
 }
 function iniciarOleada(){
   oleada++; dif = 1 + oleada * 0.07;
+  const teniaArmas = armasOn.length;
   if (oleada === 2) darArma('escopeta', true); if (oleada === 4) darArma('ametralladora', true); if (oleada === 6) darArma('cohetes', true);
   prepararEtapa();
   const pool = POOL_SUP.slice(0, Math.min(POOL_SUP.length, 2 + Math.floor(oleada * 0.8)));
-  const jefe = oleada % 5 === 0;
+  const jefe = !!mut.jefes || oleada % 5 === 0;
   plan = {tipo:jefe ? 'jefe' : 'limpiar', pool, ritmo:Math.max(0.6, 1.7 - oleada * 0.08), porSalir:jefe ? 0 : 5 + oleada * 2, tiempo:0, tSpawn:2.4, hecho:false};
-  if (jefe){ plan.jefe = aparecer('jefe', null, {vida:24 + oleada * 3, invoca:6, nom:'JEFE'}); plan.tSpawn = 6; }
-  if (![2, 4, 6].includes(oleada)) cartel(jefe ? '¡JEFE!' : 'OLEADA ' + oleada);
+  if (jefe){ plan.jefe = aparecer('jefe', null, {vida:mut.jefes ? 16 + oleada * 8 : 24 + oleada * 3, invoca:6, nom:mut.jefes ? 'JEFE ' + oleada : 'JEFE', e:['😈','🧛','👿','🤡','👹'][(oleada - 1) % 5]}); plan.tSpawn = 6; }
+  if (armasOn.length === teniaArmas) cartel(jefe ? '¡JEFE!' : 'OLEADA ' + oleada);
   sonido('oleada'); estado = 'juego'; pintarHud(); pintarArmas();
 }
 function etapaSuperada(){
@@ -449,6 +503,7 @@ function etapaSuperada(){
   for (const o of [...E]) if (hostil(o) || o.T.bala){ efecto('💨', o.s.position, o.T.tam); matar(o, false); }
   puntos += modo === 'campana' ? 100 * (nivel + 1) : 50;
   if (modo === 'campana' && nivel === NIVELES.length - 1){ camp = {nivel:0, mejoras:[], ganada:true}; guardar('infierno_camp', camp); return terminar(true); }
+  if (mut.reloj) return iniciarOleada();
   estado = 'mejora';
   setTimeout(() => ofrecerMejora(modo === 'campana' ? '¡Nivel superado!' : '¡Oleada ' + oleada + ' superada!', () => {
     if (modo === 'campana'){ camp = {nivel:nivel + 1, mejoras:[...mejoras]}; guardar('infierno_camp', camp); iniciarNivel(nivel + 1); }
@@ -473,14 +528,16 @@ function ofrecerMejora(titulo, seguir){
   }
   $('mejora').hidden = false;
 }
-function empezar(m){
-  modo = m; puntos = 0; bajas = 0; tiros = 0; aciertos = 0; combo = 0; oleada = 0; granadas = 2;
+function empezar(m, des){
+  modo = m; desafio = des || null; mut = desafio ? desafio.mut : {}; tReloj = mut.reloj || 0;
+  document.body.classList.toggle('oscuro', !!mut.oscuro); puntos = 0; bajas = 0; tiros = 0; aciertos = 0; combo = 0; oleada = 0; granadas = 2;
   armasOn = ['pistola']; arma = 'pistola';
   mejoras = modo === 'campana' ? [...(camp.mejoras || [])] : [];
   aplicarMejoras(); vida = J.vidaMax; mag = {pistola:magMax('pistola')}; res = {};
-  for (const id of ['menu', 'fin', 'mejora', 'pausa']) $(id).hidden = true;
+  for (const id of ['menu', 'fin', 'mejora', 'pausa', 'desafios']) $(id).hidden = true;
   for (const id of ['hud', 'cross', 'radar', 'balas', 'armas', 'arma']) $(id).hidden = false;
-  if (modo === 'campana') iniciarNivel(Math.min(camp.nivel || 0, NIVELES.length - 1)); else iniciarOleada();
+  if (modo === 'campana') iniciarNivel(Math.min(camp.nivel || 0, NIVELES.length - 1));
+  else { if (mut.arsenal) for (const a of ORDEN_ARMAS) darArma(a, false); iniciarOleada(); }
 }
 function ocultarJuego(){
   for (const id of ['hud', 'cross', 'radar', 'balas', 'armas', 'arma']) $(id).hidden = true;
@@ -493,12 +550,12 @@ function terminar(gano){
   const punt = tiros ? Math.round(100 * aciertos / tiros) : 0;
   let det = bajas + ' bajas · puntería ' + punt + '%';
   if (modo === 'supervivencia'){
-    const mejor = leer('infierno_mejor', 0);
-    if (puntos > mejor) guardar('infierno_mejor', puntos);
-    det = 'Oleada ' + oleada + ' · ' + det + '<br>' + (puntos > mejor ? '🏆 ¡Récord nuevo!' : 'Tu récord: ' + mejor);
+    const clave = desafio ? 'infierno_des_' + desafio.id : 'infierno_mejor', mejor = leer(clave, 0);
+    if (puntos > mejor) guardar(clave, puntos);
+    det = (desafio ? desafio.n + ' · ' : '') + 'Oleada ' + oleada + ' · ' + det + '<br>' + (puntos > mejor ? '🏆 ¡Récord nuevo!' : 'Tu récord: ' + mejor);
   } else det = (gano ? 'Campaña terminada' : 'Nivel ' + (nivel + 1) + ': ' + NIVELES[nivel].nom) + '<br>' + det;
-  $('finEmo').textContent = gano ? '🏆' : '💀';
-  $('finTit').textContent = gano ? '¡CASA LIMPIA!' : 'TE AGARRARON';
+  $('finEmo').textContent = gano ? (mut.reloj ? '⏱️' : '🏆') : '💀';
+  $('finTit').textContent = gano ? (mut.reloj ? '¡TIEMPO!' : '¡CASA LIMPIA!') : 'TE AGARRARON';
   $('finPuntos').textContent = puntos; $('finDet').innerHTML = det;
   $('bOtra').textContent = gano ? 'JUGAR DE NUEVO' : modo === 'campana' ? 'REINTENTAR NIVEL' : 'OTRA VEZ';
   $('fin').hidden = false;
@@ -506,7 +563,8 @@ function terminar(gano){
 function alMenu(){
   estado = 'menu'; ocultarJuego();
   for (const o of E) scene.remove(o.s); E = []; for (const r of R) scene.remove(r.s); R = [];
-  for (const id of ['fin', 'pausa', 'mejora']) $(id).hidden = true;
+  for (const id of ['fin', 'pausa', 'mejora', 'desafios']) $(id).hidden = true;
+  document.body.classList.remove('oscuro');
   camp = leer('infierno_camp', {nivel:0, mejoras:[]});
   $('campInfo').textContent = camp.nivel > 0 ? 'Seguir en el nivel ' + (camp.nivel + 1) + ' de 9' : '9 niveles, 3 jefes';
   $('supInfo').textContent = 'Oleadas sin fin · récord ' + leer('infierno_mejor', 0);
@@ -521,13 +579,15 @@ function paso(dt){
   if (tCombo > 0){ tCombo -= dt; if (tCombo <= 0) combo = 0; }
   if (J.escudo && !J.escudoListo){ J.tEscudo -= dt; if (J.tEscudo <= 0){ J.escudoListo = true; flota('🛡️ Escudo listo', '#b06cff'); } }
 
+  if (mut.reloj){ tReloj -= dt; if (tReloj <= 0) return terminar(true); }
   // aparición
   const vivos = E.filter(hostil).length, tope = 4 + Math.floor(dif * 2);
   plan.tSpawn -= dt;
   if (plan.tipo === 'aguantar'){ plan.tiempo -= dt; if (plan.tiempo <= 0) return etapaSuperada(); }
   const quiere = plan.tipo === 'limpiar' ? plan.porSalir > 0 : plan.tipo === 'aguantar' ? true : (plan.jefe && E.includes(plan.jefe) && vivos < 3);
   if (quiere && plan.tSpawn <= 0 && vivos < tope){
-    aparecer(plan.pool[Math.floor(Math.random() * plan.pool.length)]);
+    const tp = plan.pool[Math.floor(Math.random() * plan.pool.length)], pri = aparecer(tp);
+    if (tp === 'murcielago'){ aparecer(tp, pri); aparecer(tp, pri); }
     if (plan.tipo === 'limpiar') plan.porSalir--;
     plan.tSpawn = (plan.tipo === 'jefe' ? 3.2 : plan.ritmo) * (0.7 + Math.random() * 0.6);
   }
@@ -551,8 +611,14 @@ function paso(dt){
     const frena = T.frena && d < T.frena;
     if (!frena) p.multiplyScalar(Math.max(0.01, (d - vel * dt) / d)); else p.applyAxisAngle(ejeY, (T.jefe ? 0.12 : 0.28) * dt);
     if (T.zig) p.applyAxisAngle(ejeY, Math.sin(o.t * 2.2) * 0.55 * dt);
+    if (T.vuela) p.y += Math.sin(o.t * 5) * 1.3 * dt;
     if (T.salta) p.y = -0.22 * d + Math.abs(Math.sin(o.t * 4)) * 0.9;
     if (T.fantasma){ o.fade = (o.t % 3.4) > 2.4; o.s.material.opacity = o.fade ? 0.22 : 1; }
+    if (mut.oscuro && !T.bala) o.s.material.opacity = Math.min(T.fantasma && o.fade ? 0.22 : 1, Math.max(0.04, (9.5 - d) / 3));
+    if (T.rayo && frena){
+      o.tRayo += dt; if (o.tRayo > T.rayo - 0.8) peligro = true;
+      if (o.tRayo >= T.rayo){ o.tRayo = 0; efecto('⚡', p.clone().multiplyScalar(0.3), 1.5); sonido('fuego'); herir(T.dano, true); if (estado !== 'juego') return; }
+    }
     if (T.esquiva){
       const m = mira(o); o.tEsq -= dt;
       if (m && m.dentro) o.tMira += dt; else o.tMira = 0;
@@ -581,8 +647,8 @@ function paso(dt){
     }
     if (o.golpe > 0){ o.golpe -= dt; o.s.material.color.setRGB(1, 0.25, 0.25); }
     else if (o.escudo) o.s.material.color.setRGB(0.75, 0.45, 1);
-    else o.s.material.color.setRGB(1, 1, 1);
-    const k = T.tam * (1 + Math.sin(o.t * 6) * 0.04); o.s.scale.set(k, k, 1);
+    else o.s.material.color.setRGB(o.base[0], o.base[1], o.base[2]);
+    const k = T.tam * (1 + Math.sin(o.t * 6) * 0.04) * (T.rayo ? 1 + o.tRayo / T.rayo * 0.6 : 1); o.s.scale.set(k, k, 1);
     if (T.bala && d < 4.2) peligro = true;
     if (p.length() < 1.1){
       const dn = T.dano, esBala = !!T.bala, pos = p.clone();
@@ -618,7 +684,7 @@ function cartel(t, sub){
 let nFlota = 0;
 function flota(t, color){
   const d = document.createElement('div'); d.className = 'flota'; d.textContent = t; d.style.color = color || '#fff';
-  d.style.top = (38 + (nFlota++ % 3) * 4) + '%';
+  d.style.top = ((innerWidth > innerHeight ? 26 : 38) + (nFlota++ % 3) * 5) + '%';
   document.body.appendChild(d); setTimeout(() => d.remove(), 800);
 }
 function pintarHud(){
@@ -635,6 +701,7 @@ function pintarHudRapido(){
     if (plan.tipo === 'limpiar') obj = 'Quedan ' + (plan.porSalir + E.filter(hostil).length);
     else if (plan.tipo === 'aguantar'){ const s = Math.max(0, Math.ceil(plan.tiempo)); obj = 'Aguantá ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
     else obj = 'Bajá al jefe';
+    if (mut.reloj){ const s = Math.max(0, Math.ceil(tReloj)); obj = '⏱ ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + ' · ' + obj; }
   }
   const mult = Math.min(5, 1 + Math.floor(combo / 4));
   const j = plan && plan.jefe && E.includes(plan.jefe) ? plan.jefe : null;
@@ -802,19 +869,29 @@ $('calMarcar').addEventListener('click', () => {
   portales.push({az, elev, s}); sonido('cura'); txtCal();
 });
 $('calListo').addEventListener('click', () => { $('calibra').hidden = true; $('cross').hidden = true; estado = 'menu'; const f = despues; despues = null; f ? f() : alMenu(); });
-async function entrar(m){
-  audio();
+async function entrar(m, des){
+  audio(); $('desafios').hidden = true;
   if (!listo){
     const av = await permisos(); listo = true;
     if (av.length) $('aviso').textContent = av.join(' · ');
-    calibrar(() => empezar(m));
-  } else empezar(m);
+    calibrar(() => empezar(m, des));
+  } else empezar(m, des);
 }
 $('bCamp').addEventListener('click', () => entrar('campana'));
 $('bSuperv').addEventListener('click', () => entrar('supervivencia'));
 $('bPortales').addEventListener('click', () => calibrar(null));
+$('bDes').addEventListener('click', () => {
+  const c = $('listaDes'); c.innerHTML = '';
+  DESAFIOS.forEach((D, i) => {
+    const b = document.createElement('button'); b.className = 'btn ' + (i % 2 ? 'b2' : '');
+    b.innerHTML = D.e + ' ' + D.n + '<small>' + D.d + ' · récord ' + leer('infierno_des_' + D.id, 0) + '</small>';
+    b.onclick = () => entrar('supervivencia', D); c.appendChild(b);
+  });
+  $('menu').hidden = true; $('desafios').hidden = false;
+});
+$('bDesVolver').addEventListener('click', alMenu);
 $('bReset').addEventListener('click', () => { camp = {nivel:0, mejoras:[]}; guardar('infierno_camp', camp); alMenu(); });
-$('bOtra').addEventListener('click', () => { audio(); camp = leer('infierno_camp', {nivel:0, mejoras:[]}); empezar(modo); });
+$('bOtra').addEventListener('click', () => { audio(); camp = leer('infierno_camp', {nivel:0, mejoras:[]}); empezar(modo, desafio); });
 $('bMenu').addEventListener('click', alMenu);
 $('pausaBtn').addEventListener('pointerdown', e => { e.stopPropagation(); if (estado === 'juego'){ estado = 'pausa'; disparando = false; $('pausa').hidden = false; } });
 $('bSeguir').addEventListener('click', () => { $('pausa').hidden = true; estado = 'juego'; audio(); });
@@ -823,7 +900,7 @@ aplicarMejoras(); alMenu();
 
 window.__juego = {get E(){ return E; }, get estado(){ return estado; }, get vida(){ return vida; }, set vida(v){ vida = v; }, get puntos(){ return puntos; }, get plan(){ return plan; },
   get nivel(){ return nivel; }, get oleada(){ return oleada; }, get armasOn(){ return armasOn; }, get mag(){ return mag; }, get mejoras(){ return mejoras; }, get R(){ return R; },
-  gatillo, granada, elegirArma, danar, camera, VERSION, get J(){ return J; }};
+  gatillo, granada, elegirArma, danar, camera, VERSION, get J(){ return J; }, get mut(){ return mut; }, set tReloj(v){ tReloj = v; }};
 </script>
 </body>
 </html>
