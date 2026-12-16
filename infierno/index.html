@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Infierno">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icono.png">
 <title>Infierno en casa</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -93,7 +98,8 @@ body.oscuro #cam{filter:brightness(.22)}
 .tip{font-size:13px!important;color:#ffcf9e!important}
 @media (orientation:landscape){
   #armas{justify-content:flex-start}
-  #arma{width:120px;margin-left:-60px}
+  #arma{width:min(110px,22vh);margin-left:calc(-1 * min(55px,11vh));bottom:-10px}
+  #fogon{width:150px;height:150px;margin-left:-75px;bottom:20px}
   #cartel{top:27%;font-size:30px}
   #movete{top:68%}
   .pant{flex-direction:row;flex-wrap:wrap;align-content:center;gap:8px 12px;padding:12px calc(16px + env(safe-area-inset-right)) 12px calc(16px + env(safe-area-inset-left))}
@@ -108,6 +114,17 @@ body.oscuro #cam{filter:brightness(.22)}
   .lista .btn{min-width:170px;flex:0 1 220px}
   #calibra{padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
   #calibra p{max-width:none;margin-bottom:4px}
+}
+@media (orientation:landscape) and (max-height:380px){
+  #radar{width:76px;height:76px}
+  #armas{left:calc(96px + env(safe-area-inset-left));gap:5px}
+  #armas button{width:42px;height:40px;font-size:18px}
+  #recargar{padding:6px 10px;min-width:84px;font-size:12px}
+  #recargar span{font-size:20px}
+  .pill{padding:4px 9px;font-size:14px}
+  #objetivo{margin-top:4px;font-size:13px}
+  #pausaBtn{padding:7px 11px}
+  #cross{transform:scale(.85)}
 }
 </style>
 </head>
@@ -150,8 +167,8 @@ body.oscuro #cam{filter:brightness(.22)}
   <button class="btn b3" id="bPortales" hidden>CAMBIAR PORTALES</button>
   <button class="btn b3" id="bReset" hidden>EMPEZAR CAMPAÑA DE CERO</button>
   <p id="aviso"></p>
-  <p class="tip">📱 Se juega mejor con el celular horizontal</p>
-  <p style="font-size:11px;opacity:.5">versión 3</p>
+  <p class="tip">📱 Se juega mejor con el celular horizontal. Para pantalla completa: Compartir → Agregar a inicio</p>
+  <p style="font-size:11px;opacity:.5">versión 4</p>
 </div>
 
 <div class="pant" id="desafios" hidden>
@@ -186,7 +203,12 @@ body.oscuro #cam{filter:brightness(.22)}
 <script type="module">
 import * as THREE from 'three';
 const $ = id => document.getElementById(id);
-const VERSION = 'v3';
+const VERSION = 'v4';
+// si hay una versión más nueva publicada, recarga una sola vez (GitHub Pages guarda la vieja unos minutos)
+fetch('version.txt?' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.text() : VERSION).then(v => {
+  v = v.trim(); let ya = null; try { ya = sessionStorage.getItem('infierno_rec'); } catch(e){}
+  if (v && v !== VERSION && ya !== v){ try { sessionStorage.setItem('infierno_rec', v); } catch(e){} location.reload(); }
+}).catch(() => {});
 const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
 const leer = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch(e){ return d; } };
 
