@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import * as Au from './audio.js';
 
 const $ = id => document.getElementById(id);
-const VERSION = 'v5';
+const VERSION = 'v6';
 const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
 const leer = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch(e){ return d; } };
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -45,7 +45,12 @@ addEventListener('resize', medir);
 
 // Arte: cada clave puede tener un PNG en arte/ (lista en arte/arte.json); si no, va el emoji provisorio.
 let ARTE = {};
-fetch('arte/arte.json', {cache:'no-store'}).then(r => r.ok ? r.json() : {}).then(j => { ARTE = j || {}; }).catch(() => {});
+fetch('arte/arte.json', {cache:'no-store'}).then(r => r.ok ? r.json() : {}).then(j => {
+  ARTE = j || {}; for (const k in texCache) delete texCache[k];
+  for (const k in ARTE) if (/\.(webp|png)$/.test(ARTE[k]) && !k.startsWith('arma_') && k !== 'portada') tex(k);   // precarga
+  if (ARTE.portada) for (const id of ['menu', 'fin', 'desafios']) $(id).style.backgroundImage = 'linear-gradient(180deg,rgba(18,6,13,.3),rgba(18,6,13,.66) 55%,rgba(18,6,13,.93)),url(arte/' + ARTE.portada + ')';
+  pintarArmaVista();
+}).catch(() => {});
 const texCache = {}, cargaTex = new THREE.TextureLoader();
 function tex(clave, emoji){
   if (texCache[clave]) return texCache[clave];
@@ -241,7 +246,7 @@ function dibujarCapa(dt){
     for (let i = TRAZ.length - 1; i >= 0; i--){
       const q = TRAZ[i]; q.t += dt; if (q.t > 0.09){ TRAZ.splice(i, 1); continue; }
       g.globalAlpha = 1 - q.t / 0.09; g.strokeStyle = q.col; g.lineWidth = 3; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(cx + q.ox, H - 70); g.lineTo(cx + q.dx, cy + q.dy); g.stroke();
+      g.beginPath(); g.moveTo(q.bx, q.by); g.lineTo(cx + q.dx, cy + q.dy); g.stroke();
       g.strokeStyle = '#fff'; g.lineWidth = 1; g.stroke();
     }
     g.globalAlpha = 1;
@@ -330,7 +335,7 @@ function aparecer(tipo, cerca, extra){
   if (T.bajo) elev = -0.22; if (T.alto) elev = 0.42; if (T.jefe) elev = 0.1;
   if (!extra && !cerca && !T.jefe && dif > 1.1 && Math.random() < Math.min(0.25, (dif - 1) * 0.35)) extra = {tam:T.tam * 1.35, vida:T.vida * 2, pts:T.pts * 2, elite:1};
   const o = nuevo(tipo, az, elev, T.jefe ? 15 : 12 + Math.random() * 2, extra);
-  if (!cerca) Au.sfx(T.jefe ? 'jefe' : 'aparece', panDe(o.s.position));
+  if (!cerca){ Au.sfx(T.jefe ? 'jefe' : 'aparece', panDe(o.s.position)); efecto('fx_onda', '✨', o.s.position, o.T.tam * 1.7); }
   return o;
 }
 const hostil = o => !o.T.cura && !o.T.caja && !o.T.bala;
@@ -381,7 +386,7 @@ function soltar(tipo, pos){
 }
 function recoger(o){
   const i = E.indexOf(o); if (i < 0) return; E.splice(i, 1);
-  if (o.T.cura){ vida = Math.min(J.vidaMax, vida + o.T.cura); numero(o.s.position, '+' + o.T.cura + ' VIDA', '#7bea5a', 18); Au.sfx('cura'); }
+  if (o.T.cura){ vida = Math.min(J.vidaMax, vida + o.T.cura); numero(o.s.position, '+' + o.T.cura + ' VIDA', '#7bea5a', 18); Au.sfx('cura'); efecto('fx_cura', '💚', o.s.position, 1.8); }
   else { for (const a of armasOn) if (ARMAS[a].caja) res[a] += ARMAS[a].caja; granadas++; numero(o.s.position, '+ BALAS', '#ff9a3d', 18); Au.sfx('caja'); pintarArmas(); pintarBalas(); }
   estallido(o.s.position, o.T.col, 12, 300);
   scene.remove(o.s); o.s.material.dispose();
@@ -425,12 +430,12 @@ function gatillo(){
   tDisparo = ahora; mag[arma]--; tiros++;
   retroceso(A); Au.sfx(A.cohete ? 'cohete' : arma);
   let pego = false;
-  if (A.cohete) lanzar(18, 3.2, A.dano, '🚀');
+  if (A.cohete) lanzar(18, 3.2, A.dano, 'fx_cohete', '🚀');
   else if (A.cono){
-    for (let k = 0; k < 5; k++) TRAZ.push({t:0, ox:(k - 2) * 5, dx:(Math.random() - .5) * 90, dy:(Math.random() - .5) * 90, col:A.col});
+    { const bc = boca(); for (let k = 0; k < 5; k++) TRAZ.push({t:0, bx:bc.x + (k - 2) * 4, by:bc.y, dx:(Math.random() - .5) * 90, dy:(Math.random() - .5) * 90, col:A.col}); }
     for (const o of [...E]){ const m = mira(o); if (m && m.off < m.r + A.cono){ pego = true; danar(o, m.d < 6 ? A.dano : m.d < 10 ? 2 : 1, m.cabeza && m.d < 8); } }
   } else {
-    TRAZ.push({t:0, ox:0, dx:(Math.random() - .5) * 6, dy:(Math.random() - .5) * 6, col:A.col});
+    { const bc = boca(); TRAZ.push({t:0, bx:bc.x, by:bc.y, dx:(Math.random() - .5) * 6, dy:(Math.random() - .5) * 6, col:A.col}); }
     const a = apuntado(); if (a){ pego = true; danar(a.o, A.dano, a.m.cabeza); }
   }
   if (pego) aciertos++;
@@ -457,16 +462,19 @@ function elegirArma(a){
   arma = a; recargando = 0; Au.sfx('arma'); pintarArmas(); pintarBalas(); pintarArmaVista(); kickY = 40;
   if (mag[a] <= 0) recargar();
 }
-function lanzar(vel, radio, dano, emoji){
+function lanzar(vel, radio, dano, clave, emoji){
   camera.getWorldDirection(adelante);
-  const s = sprite(tex('fx_' + emoji, emoji), 0.6); s.position.copy(adelante).multiplyScalar(0.8); scene.add(s);
+  const s = sprite(tex(clave, emoji), clave === 'fx_cohete' ? 0.9 : 0.6); s.position.copy(adelante).multiplyScalar(0.8); scene.add(s);
   R.push({s, dir:adelante.clone(), vel, radio, dano, t:0});
 }
 function granada(){
   if (estado !== 'juego' || granadas <= 0) return;
-  granadas--; lanzar(11, 4.6, 5, '💣'); Au.sfx('granada'); pintarArmas(); kickY = 18;
+  granadas--; lanzar(11, 4.6, 5, 'fx_granada', '💣'); Au.sfx('granada'); pintarArmas(); kickY = 18;
 }
-function retroceso(A){ kickY = A.kick; kickA = (Math.random() - .5) * A.kick * 0.25; disp = A.disp; destello(A.cono || A.cohete ? 0.22 : 0.08); if (A.kick > 20) temblar(0.5); }
+function boca(){ const a = $('arma'); if (!a.classList.contains('conArte')) return {x:W / 2, y:H - 70}; const r = a.getBoundingClientRect(), z = document.body.classList.contains('zurdo'); return {x:z ? r.right - r.width * 0.14 : r.left + r.width * 0.14, y:r.top + r.height * 0.06}; }
+function retroceso(A){
+  const f = $('fogon'); if (f){ f.style.transition = 'none'; f.style.opacity = 1; f.style.transform = 'rotate(' + Math.round(Math.random() * 360) + 'deg) scale(' + (A.cono || A.cohete ? 1.5 : 1) + ')'; requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transition = 'opacity .09s'; f.style.opacity = 0; })); }
+  kickY = A.kick; kickA = (Math.random() - .5) * A.kick * 0.25; disp = A.disp; destello(A.cono || A.cohete ? 0.22 : 0.08); if (A.kick > 20) temblar(0.5); }
 function destello(v){ const d = $('destello'); d.style.transition = 'none'; d.style.opacity = v; requestAnimationFrame(() => { d.style.transition = 'opacity .18s'; d.style.opacity = 0; }); }
 let tiembla = 0;
 function temblar(f){ tiembla = Math.max(tiembla, f); }
@@ -657,7 +665,7 @@ function paso(dt){
     if (T.jefe){
       const cortes = [0.66, 0.33];
       if (o.fase < 2 && o.vida / o.vmax < cortes[o.fase]){
-        o.fase++; o.escudo = true; cartel('FASE ' + (o.fase + 1), 'ESCUDO ARRIBA', 'Matá a los esbirros para romperlo'); Au.sfx('jefe');
+        o.fase++; o.escudo = true; efecto('fx_onda', '✨', p, T.tam * 1.5); cartel('FASE ' + (o.fase + 1), 'ESCUDO ARRIBA', 'Matá a los esbirros para romperlo'); Au.sfx('jefe');
         for (let k = 0; k < 3 + o.fase; k++) aparecer(k % 2 ? 'kamikaze' : 'diablillo', o).esbirro = o;
       }
       if (o.escudo && !E.some(x => x.esbirro === o)){ o.escudo = false; numero(p, '¡SIN ESCUDO!', '#7bea5a', 22); Au.sfx('escudo'); }
@@ -770,7 +778,8 @@ function pintarArmaVista(){
     ametralladora:'<rect x="88" y="0" width="24" height="120" rx="8" fill="url(#mt)" stroke="#12060d" stroke-width="4"/><circle cx="100" cy="10" r="6" fill="#12060d"/><g fill="#12060d"><rect x="94" y="34" width="12" height="6" rx="3"/><rect x="94" y="50" width="12" height="6" rx="3"/><rect x="94" y="66" width="12" height="6" rx="3"/><rect x="94" y="82" width="12" height="6" rx="3"/></g><rect x="60" y="108" width="80" height="70" rx="10" fill="url(#ac)" stroke="#12060d" stroke-width="4"/><rect x="140" y="124" width="34" height="46" rx="6" fill="url(#mt)" stroke="#12060d" stroke-width="4"/><path d="M54 174h92l14 72H40z" fill="#1c1420" stroke="#12060d" stroke-width="4"/>',
     cohetes:'<rect x="52" y="0" width="96" height="200" rx="26" fill="url(#mt)" stroke="#12060d" stroke-width="4"/><ellipse cx="100" cy="24" rx="34" ry="18" fill="#12060d"/><rect x="52" y="96" width="96" height="26" fill="url(#ac)" stroke="#12060d" stroke-width="4"/><rect x="150" y="60" width="16" height="40" rx="4" fill="#1c1420" stroke="#12060d" stroke-width="4"/><path d="M60 196h80l12 50H48z" fill="#1c1420" stroke="#12060d" stroke-width="4"/>'
   };
-  $('arma').innerHTML = ARTE['arma_' + arma] ? '<img src="arte/' + ARTE['arma_' + arma] + '" style="width:100%;display:block" alt="">' : '<svg viewBox="0 0 200 240" style="width:100%">' + metal + F[arma] + '</svg>';
+  $('arma').classList.toggle('conArte', !!ARTE['arma_' + arma]);
+  $('arma').innerHTML = ARTE['arma_' + arma] ? '<img src="arte/' + ARTE['arma_' + arma] + '" style="width:100%;display:block" alt="">' + (ARTE.fx_fogon ? '<img id="fogon" src="arte/' + ARTE.fx_fogon + '" alt="">' : '') : '<svg viewBox="0 0 200 240" style="width:100%">' + metal + F[arma] + '</svg>';
 }
 function pintarTodo(){ for (const k in hud) delete hud[k]; pintarArmas(); pintarBalas(); pintarArmaVista(); nHost = 0; pintarHud(0.016); }
 
