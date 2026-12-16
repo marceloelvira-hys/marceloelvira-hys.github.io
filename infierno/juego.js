@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import * as Au from './audio.js';
 
 const $ = id => document.getElementById(id);
-const VERSION = 'v7';
+const VERSION = 'v8';
 const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
 const leer = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch(e){ return d; } };
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -48,7 +48,7 @@ let ARTE = {};
 fetch('arte/arte.json', {cache:'no-store'}).then(r => r.ok ? r.json() : {}).then(j => {
   ARTE = j || {}; for (const k in texCache) delete texCache[k];
   for (const k in ARTE) if (/\.(webp|png)$/.test(ARTE[k]) && !k.startsWith('arma_') && k !== 'portada') tex(k);   // precarga
-  if (ARTE.portada) for (const id of ['menu', 'fin', 'desafios']) $(id).style.backgroundImage = 'linear-gradient(180deg,rgba(18,6,13,.3),rgba(18,6,13,.66) 55%,rgba(18,6,13,.93)),url(arte/' + ARTE.portada + ')';
+  if (ARTE.portada) for (const id of ['menu', 'fin', 'desafios', 'instalar']) $(id).style.backgroundImage = 'linear-gradient(180deg,rgba(18,6,13,.3),rgba(18,6,13,.66) 55%,rgba(18,6,13,.93)),url(arte/' + ARTE.portada + ')';
   pintarArmaVista();
   for (const [id, k] of [['bCamp', 'ico_campana'], ['bSuperv', 'ico_superv'], ['bDes', 'ico_desafios']]) if (ARTE[k]){ const i = $(id).querySelector('.ico'); i.innerHTML = '<img src="arte/' + ARTE[k] + '" alt="">'; i.classList.add('conArte'); }
 }).catch(() => {});
@@ -322,6 +322,7 @@ function dibujarRadar(dt){
 // ================= enemigos =================
 function nuevo(tipo, az, elev, dist, extra){
   const T = Object.assign({}, TIPOS[tipo], extra || {});
+  if (T.jefe) T.vida = Math.round(T.vida * 1.3);   // jefes 30% más duros (v8)
   const s = sprite(tex(extra && extra.e ? tipo + extra.e : tipo, T.e), T.tam);
   s.position.set(Math.sin(az) * dist * Math.cos(elev), Math.sin(elev) * dist, -Math.cos(az) * dist * Math.cos(elev));
   scene.add(s);
@@ -586,7 +587,7 @@ function terminar(gano){
 }
 function alMenu(){
   estado = 'menu'; ocultarJuego(); limpiar(); Au.musica(0);
-  for (const id of ['fin', 'pausa', 'mejora', 'desafios']) $(id).hidden = true;
+  for (const id of ['fin', 'pausa', 'mejora', 'desafios', 'instalar']) $(id).hidden = true;
   document.body.classList.remove('oscuro');
   camp = leer('infierno_camp', {nivel:0, mejoras:[]});
   $('campInfo').textContent = camp.nivel > 0 ? 'Seguir en el nivel ' + (camp.nivel + 1) + ' de 9' : '9 niveles, 3 jefes';
@@ -898,6 +899,23 @@ $('bMenu').addEventListener('click', () => { Au.sfx('ui'); alMenu(); });
 $('pausaBtn').addEventListener('pointerdown', e => { e.stopPropagation(); Au.sfx('ui'); pausar(); });
 $('bSeguir').addEventListener('click', () => { $('pausa').hidden = true; if (estado === 'pausa'){ estado = 'juego'; Au.iniciar(); pedirDespierto(); } else alMenu(); });
 $('bSalir').addEventListener('click', () => { Au.sfx('ui'); alMenu(); });
+const enApp = (navigator.standalone === true) || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
+const esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const esAndroid = /Android/.test(navigator.userAgent);
+const enAppAjena = /FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)|GSA\//.test(navigator.userAgent);
+$('bInstalar').hidden = enApp;
+let avisoInst = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); avisoInst = e; });
+function pasosInstalar(){
+  const ios = '<div class="paso"><b>1</b><span>Abrí este link en <b>Safari</b> (si estás en WhatsApp o Instagram, tocá los tres puntos o la brújula y elegí <i>Abrir en Safari</i>).</span></div><div class="paso"><b>2</b><span>Tocá <b>Compartir</b> (el cuadrado con la flecha para arriba).</span></div><div class="paso"><b>3</b><span>Bajá y tocá <b>Agregar a inicio</b>. Si no aparece, está al final en <i>Editar acciones</i>.</span></div><div class="paso"><b>4</b><span>Abrí el juego desde el ícono nuevo: va a pantalla completa.</span></div>';
+  const and = '<div class="paso"><b>1</b><span>Abrí este link en <b>Chrome</b> (si estás en WhatsApp o Instagram, tocá los tres puntos y elegí <i>Abrir en Chrome</i>).</span></div><div class="paso"><b>2</b><span>Tocá el menú de los <b>tres puntos</b> arriba a la derecha.</span></div><div class="paso"><b>3</b><span>Tocá <b>Agregar a la pantalla principal</b> (o <i>Instalar app</i>) y confirmá.</span></div><div class="paso"><b>4</b><span>Abrí el juego desde el ícono nuevo: va a pantalla completa.</span></div>';
+  $('instSO').innerHTML = (esAndroid ? '' : '<h3>iPhone</h3>' + ios) + (esIOS ? '' : '<h3>Android</h3>' + and);
+  $('instAjena').hidden = !enAppAjena;
+  $('bInstDirecto').hidden = !avisoInst;
+}
+$('bInstalar').addEventListener('click', () => { Au.sfx('ui'); pasosInstalar(); $('menu').hidden = true; $('instalar').hidden = false; });
+$('bInstVolver').addEventListener('click', () => { Au.sfx('ui'); alMenu(); });
+$('bInstDirecto').addEventListener('click', async () => { if (!avisoInst) return; avisoInst.prompt(); try { await avisoInst.userChoice; } catch(e){} avisoInst = null; alMenu(); });
 $('bAjustes').addEventListener('click', () => { Au.iniciar(); Au.sfx('ui'); $('menu').hidden = true; $('pausa').hidden = false; $('bSeguir').hidden = true; $('bSalir').textContent = 'Volver'; $('pausaTit').textContent = 'AJUSTES'; });
 $('aMus').addEventListener('input', e => { aj.mus = +e.target.value; aplicarAjustes(); });
 $('aSfx').addEventListener('input', e => { aj.sfx = +e.target.value; aplicarAjustes(); });

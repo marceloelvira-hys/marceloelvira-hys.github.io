@@ -128,6 +128,10 @@ body.zurdo #der{right:auto;left:calc(var(--sl) + 10px);flex-direction:row-revers
 .btn.b2{background:linear-gradient(180deg,#b9ff8a,var(--cel));box-shadow:0 5px 0 #17705a}
 .btn.b3{font-family:'Rubik',sans-serif;font-weight:700;font-size:14px;color:#fff;background:rgba(255,255,255,.08);border:1px solid var(--borde);box-shadow:none;padding:10px 16px}
 .tip{font-size:12px!important;color:#ffcf9e!important}
+#instSO{width:100%;max-width:420px;text-align:left;position:relative}
+#instSO h3{font-family:var(--tit);font-size:16px;color:var(--nar);margin:10px 0 6px}
+.paso{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.07);border:1px solid var(--borde);border-radius:12px;padding:9px 12px;margin-bottom:6px;font-size:14px;line-height:1.35}
+.paso>b:first-child{flex:none;width:24px;height:24px;border-radius:50%;background:var(--nar);color:#12060d;display:grid;place-items:center;font-size:13px}
 .ver{font-size:10px!important;opacity:.45}
 .cartas{display:flex;flex-direction:column;gap:10px;width:100%;max-width:360px;position:relative}
 .carta{display:flex;align-items:center;gap:12px;text-align:left;border-radius:18px;padding:12px 14px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 26%,#1a0812),rgba(26,8,18,.92));border:2px solid var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 40%,transparent);animation:cartaIn .35s both;transition:transform .08s}
@@ -236,13 +240,24 @@ body.zurdo #der{right:auto;left:calc(var(--sl) + 10px);flex-direction:row-revers
     <button class="modo" id="bDes" style="--c:#b06cff"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l2.900 6.300 6.900.800-5.100 4.700 1.400 6.800L12 17.200 5.900 20.600l1.400-6.800L2.200 9.100l6.900-.800z"/></svg></span><span><b>DESAFÍOS</b><small>5 variantes con reglas distintas</small></span></button>
   </div>
   <div class="fila">
+    <button class="btn b3" id="bInstalar">📲 Instalar en el celular</button>
     <button class="btn b3" id="bAjustes">Ajustes</button>
     <button class="btn b3" id="bPortales" hidden>Cambiar portales</button>
     <button class="btn b3" id="bReset" hidden>Campaña de cero</button>
   </div>
   <p class="tip">Mejor con el celular horizontal y con auriculares: los bichos se escuchan del lado que vienen.</p>
   <p id="aviso" class="tip"></p>
-  <p class="ver">versión 7</p>
+  <p class="ver">versión 8</p>
+</div>
+
+<div class="pant" id="instalar" hidden>
+  <h2>INSTALAR EN EL CELULAR</h2>
+  <p>Queda un ícono en la pantalla de inicio y el juego se abre a pantalla completa, sin las barras del navegador.</p>
+  <p class="tip" id="instAjena" hidden>Estás dentro de otra app (WhatsApp, Instagram…): primero abrí el link en el navegador.</p>
+  <div id="instSO"></div>
+  <button class="btn" id="bInstDirecto" hidden>INSTALAR AHORA</button>
+  <p class="tip">Al jugar la primera vez te pide permiso para la cámara y el movimiento: aceptá los dos. Jugá parado y con lugar para girar.</p>
+  <button class="btn b3" id="bInstVolver">Volver</button>
 </div>
 
 <div class="pant" id="desafios" hidden>

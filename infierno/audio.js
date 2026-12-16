@@ -87,22 +87,90 @@ export function sfx(nombre, pan = 0){
 }
 export function nota(semitono){ if (lista()) try { tono(gSfx, 'sine', 660 * Math.pow(2, semitono / 12), 660 * Math.pow(2, semitono / 12), 0.09, 0.18); } catch(e){} }
 
-// ---------- música adaptativa ----------
-const ACORDES = [[55, 220, 261.6, 329.6], [55, 220, 261.6, 329.6], [43.65, 174.6, 220, 261.6], [49, 196, 246.9, 293.7]];
+// ---------- música: heavy metal clásico original, adaptativa ----------
+// Guitarras con distorsión (power chords y galope en Mi menor), bajo, batería y, con los jefes,
+// dos guitarras líderes armonizadas. Intensidad 0 = calma, 1-2 = acción, 3 / jefe = a fondo.
+let gtr = null, lead = null, bajoIn = null;
+function curva(k){ const n = 2048, c = new Float32Array(n); for (let i = 0; i < n; i++){ const x = i * 2 / n - 1; c[i] = (1 + k) * x / (1 + k * Math.abs(x)); } return c; }
+function cadena(pre, k, lp, vol){
+  const ent = ac.createGain(), hp = ac.createBiquadFilter(), g1 = ac.createGain(), sh = ac.createWaveShaper(), f = ac.createBiquadFilter(), pk = ac.createBiquadFilter(), sal = ac.createGain();
+  hp.type = 'highpass'; hp.frequency.value = 95; g1.gain.value = pre; sh.curve = curva(k); sh.oversample = '2x';
+  f.type = 'lowpass'; f.frequency.value = lp; f.Q.value = 0.8; pk.type = 'peaking'; pk.frequency.value = 2200; pk.gain.value = -5; pk.Q.value = 1.2; sal.gain.value = vol;
+  ent.connect(hp).connect(g1).connect(sh).connect(f).connect(pk).connect(sal).connect(gMus);
+  return {ent, sal};
+}
+function armar(){
+  if (gtr) return;
+  gtr = cadena(9, 60, 4600, 0.2);
+  lead = cadena(5, 30, 5200, 0.11);
+  const d = ac.createDelay(1), fb = ac.createGain(), mz = ac.createGain(); d.delayTime.value = 0.3; fb.gain.value = 0.3; mz.gain.value = 0.3;
+  lead.sal.connect(d); d.connect(fb).connect(d); d.connect(mz).connect(gMus);
+  bajoIn = ac.createGain(); const bl = ac.createBiquadFilter(); bl.type = 'lowpass'; bl.frequency.value = 650; bajoIn.gain.value = 0.32; bajoIn.connect(bl).connect(gMus);
+}
+const E2 = 82.41, hz = n => E2 * Math.pow(2, n / 12);
+function guitarra(dest, n, cuando, dur, muteado, vol, quinta = true){
+  const t = ac.currentTime + cuando, f = ac.createBiquadFilter(), g = ac.createGain();
+  f.type = 'lowpass'; f.frequency.value = muteado ? 750 : 3400; f.connect(g).connect(dest);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.004);
+  g.gain.setValueAtTime(vol, t + dur * 0.75); g.gain.exponentialRampToValueAtTime(0.0008, t + dur + (muteado ? 0.02 : 0.12));
+  const voces = quinta ? [1, 1.4983, 2] : [1];
+  for (const k of voces) for (const det of [-6, 6]){ const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(n) * k; o.detune.value = det; o.connect(f); o.start(t); o.stop(t + dur + 0.2); }
+}
+function bajo(n, cuando, dur){ const t = ac.currentTime + cuando, o = ac.createOscillator(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = hz(n) / 2;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.9, t + 0.005); g.gain.exponentialRampToValueAtTime(0.001, t + dur); o.connect(g).connect(bajoIn); o.start(t); o.stop(t + dur + 0.02); }
+function bombo(c, v = 1){ tono(gMus, 'sine', 160, 42, 0.17, 1.1 * v, c); soplo(gMus, 'lowpass', 3000, 800, 0.015, 0.35 * v, c); }
+function caja(c, v = 1){ soplo(gMus, 'bandpass', 2400, 1400, 0.16, 0.85 * v, c, 0.7); tono(gMus, 'triangle', 210, 150, 0.08, 0.45 * v, c); }
+function hihat(c, v = 1){ soplo(gMus, 'highpass', 8000, 8000, 0.035, 0.22 * v, c); }
+function platillo(c){ soplo(gMus, 'highpass', 5200, 4000, 1.3, 0.38, c); }
+function ride(c){ soplo(gMus, 'bandpass', 6500, 6000, 0.3, 0.12, c, 3); tono(gMus, 'sine', 2200, 2200, 0.25, 0.04, c); }
+// progresión por compás (semitonos sobre Mi2): Mi, Mi, Do, Re
+const PROG = [0, 0, 8, 10];
+// riff a fondo: [paso, semitono, largo, muteado]
+const RIFF = [
+  [[0,0,2,1],[2,0,1,1],[3,0,1,1],[4,0,2,1],[6,0,1,1],[7,1,1,0],[8,0,2,1],[10,0,1,1],[11,0,1,1],[12,0,2,1],[14,0,1,1],[15,1,1,0]],
+  [[0,0,2,1],[2,0,1,1],[3,0,1,1],[4,0,2,1],[6,0,1,1],[7,0,1,1],[8,0,2,1],[10,0,1,1],[11,0,1,1],[12,3,4,0]],
+  [[0,0,2,1],[2,0,1,1],[3,0,1,1],[4,0,2,1],[6,0,1,1],[7,0,1,1],[8,5,4,0],[12,6,4,0]],
+  [[0,0,2,1],[2,0,1,1],[3,0,1,1],[4,0,2,1],[6,0,1,1],[7,0,1,1],[8,0,2,1],[10,0,1,1],[11,0,1,1],[12,7,4,0]]
+];
+// melodía de las guitarras líderes (grados de Mi menor, una por corchea)
+const ESC = [0, 2, 3, 5, 7, 8, 10];
+const MEL = [4,3,2,1, 2,3,4,6, 7,6,4,3, 2,1,0,1, 4,3,2,1, 2,4,5,6, 7,8,7,6, 4,5,4,4];
+const grado = g => 12 * Math.floor(g / 7) + ESC[((g % 7) + 7) % 7];
 export function musica(nivel, esJefe){ intensidad = nivel; jefe = !!esJefe; sonando = nivel >= 0; }
 function planificar(){
   if (!lista() || !sonando || document.hidden){ tSig = 0; return; }
-  const dur = 60 / (jefe ? 132 : 112) / 4;
+  armar();
+  const I = jefe ? 3 : intensidad, dur = 60 / (jefe ? 176 : I >= 3 ? 164 : 150) / 4;
   if (!tSig || tSig < ac.currentTime) tSig = ac.currentTime + 0.05;
-  while (tSig < ac.currentTime + 0.14){
-    const cuando = tSig - ac.currentTime, p = paso16 % 16, ac4 = ACORDES[Math.floor(paso16 / 16) % 4], I = intensidad;
-    const bajo = I >= 1 ? [0, 3, 6, 8, 11, 14] : [0, 8];
-    if (bajo.includes(p)){ const f = ac4[0] * (p === 6 || p === 14 ? 1.5 : 1); tono(gMus, 'sawtooth', f, f, dur * 1.8, 0.34, cuando); tono(gMus, 'sine', f, f, dur * 2, 0.4, cuando); }
-    if (I >= 1 && p % 4 === 0) tono(gMus, 'sine', 130, 42, 0.16, 0.9, cuando);
-    if (I >= 2 && (p === 4 || p === 12)) soplo(gMus, 'bandpass', 1800, 1200, 0.12, 0.5, cuando, 0.8);
-    if (I >= 2 && p % 2 === 1) soplo(gMus, 'highpass', 7000, 7000, 0.03, 0.16, cuando);
-    if (I >= 3 || jefe){ const f = ac4[1 + (p % 3)] * (p % 8 >= 4 ? 2 : 1); tono(gMus, 'square', f, f, dur * 0.9, 0.07, cuando); }
-    if (I === 0 && p === 0) tono(gMus, 'sine', ac4[2], ac4[2], dur * 14, 0.1, cuando);
+  while (tSig < ac.currentTime + 0.16){
+    const c = tSig - ac.currentTime, p = paso16 % 16, comp = Math.floor(paso16 / 16) % 4, raiz = PROG[comp];
+    if (I === 0){
+      if (p === 0 && comp % 2 === 0){ guitarra(gtr.ent, raiz, c, dur * 30, false, 0.16); bajo(raiz, c, dur * 30); platillo(c); }
+      if (p % 4 === 0) ride(c);
+      if (p === 0 || p === 10) bombo(c, 0.6);
+    } else if (I <= 2){
+      if (p % 4 === 0) guitarra(gtr.ent, raiz, c, dur * 1.8, true, 0.3);
+      if (p % 4 >= 2) guitarra(gtr.ent, raiz, c, dur * 0.9, true, 0.28);
+      if (p % 4 !== 1) bajo(raiz, c, dur * (p % 4 === 0 ? 1.8 : 0.9));
+      if (p === 0 && comp === 0) platillo(c);
+      if (I === 1){ if (p === 0 || p === 8) bombo(c); if (p % 2 === 0) hihat(c, 0.8); }
+      else { if (p % 4 !== 1) bombo(c); hihat(c, p % 2 ? 0.5 : 1); }
+      if (p === 4 || p === 12) caja(c);
+    } else {
+      const r = RIFF[comp].find(x => x[0] === p);
+      if (r){ guitarra(gtr.ent, r[1], c, dur * r[2] * 0.95, !!r[3], r[3] ? 0.3 : 0.24); bajo(r[1], c, dur * r[2] * 0.95); }
+      bombo(c, p % 2 ? 0.75 : 1);
+      if (p === 4 || p === 12) caja(c);
+      if (p === 0) platillo(c); else if (p % 2 === 0) hihat(c, 0.7);
+      if (p % 2 === 0 && (jefe || comp >= 2)){
+        const g = MEL[(paso16 / 2) % 32 | 0], b = 24;   // Mi4
+        guitarra(lead.ent, b + grado(g), c, dur * 2, false, 0.2, false);
+        guitarra(lead.ent, b + grado(g - 2), c, dur * 2, false, 0.15, false);
+      }
+    }
     paso16++; tSig += dur;
   }
 }
+
+// para grabar muestras de la música en las pruebas
+export function grabar(){ iniciar(); const d = ac.createMediaStreamDestination(); master.connect(d); return d.stream; }
