@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import * as Au from './audio.js';
 
 const $ = id => document.getElementById(id);
-const VERSION = 'v6';
+const VERSION = 'v7';
 const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
 const leer = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch(e){ return d; } };
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -50,7 +50,9 @@ fetch('arte/arte.json', {cache:'no-store'}).then(r => r.ok ? r.json() : {}).then
   for (const k in ARTE) if (/\.(webp|png)$/.test(ARTE[k]) && !k.startsWith('arma_') && k !== 'portada') tex(k);   // precarga
   if (ARTE.portada) for (const id of ['menu', 'fin', 'desafios']) $(id).style.backgroundImage = 'linear-gradient(180deg,rgba(18,6,13,.3),rgba(18,6,13,.66) 55%,rgba(18,6,13,.93)),url(arte/' + ARTE.portada + ')';
   pintarArmaVista();
+  for (const [id, k] of [['bCamp', 'ico_campana'], ['bSuperv', 'ico_superv'], ['bDes', 'ico_desafios']]) if (ARTE[k]){ const i = $(id).querySelector('.ico'); i.innerHTML = '<img src="arte/' + ARTE[k] + '" alt="">'; i.classList.add('conArte'); }
 }).catch(() => {});
+const icoHTML = (k, emoji) => ARTE[k] ? '<img src="arte/' + ARTE[k] + '" alt="">' : emoji;
 const texCache = {}, cargaTex = new THREE.TextureLoader();
 function tex(clave, emoji){
   if (texCache[clave]) return texCache[clave];
@@ -139,11 +141,11 @@ const NIVELES = [
 ];
 const POOL_SUP = ['diablillo','arania','serpiente','fantasma','murcielago','zombie','calavera','payaso','kamikaze','ovni','ogro','ojo','brujo'];
 const DESAFIOS = [
-  {id:'cabezas', e:'🎯', n:'Sólo cabezas',     d:'Únicamente los tiros a la cabeza hacen daño', mut:{soloCabeza:1}, c:'#ff9a3d'},
-  {id:'untoque', e:'💔', n:'Un golpe',         d:'Te tocan una vez y se terminó', mut:{unToque:1}, c:'#ff3d5a'},
-  {id:'reloj',   e:'⏱️', n:'Contrarreloj',     d:'90 segundos con todas las armas: el mayor puntaje', mut:{reloj:90, arsenal:1}, c:'#7bea5a'},
-  {id:'jefes',   e:'😈', n:'Desfile de jefes', d:'Un jefe atrás de otro, cada vez más duro', mut:{jefes:1, arsenal:1}, c:'#b06cff'},
-  {id:'oscuro',  e:'🌑', n:'A oscuras',        d:'Casi no se ve: guiate por el radar y el oído', mut:{oscuro:1}, c:'#35c9a0'}
+  {id:'cabezas', e:'🎯', ico:'ico_cabeza', n:'Sólo cabezas',     d:'Únicamente los tiros a la cabeza hacen daño', mut:{soloCabeza:1}, c:'#ff9a3d'},
+  {id:'untoque', e:'💔', ico:'ico_untoque', n:'Un golpe',         d:'Te tocan una vez y se terminó', mut:{unToque:1}, c:'#ff3d5a'},
+  {id:'reloj',   e:'⏱️', ico:'ico_reloj', n:'Contrarreloj',     d:'90 segundos con todas las armas: el mayor puntaje', mut:{reloj:90, arsenal:1}, c:'#7bea5a'},
+  {id:'jefes',   e:'😈', ico:'jefe', n:'Desfile de jefes', d:'Un jefe atrás de otro, cada vez más duro', mut:{jefes:1, arsenal:1}, c:'#b06cff'},
+  {id:'oscuro',  e:'🌑', ico:'ico_oscuro', n:'A oscuras',        d:'Casi no se ve: guiate por el radar y el oído', mut:{oscuro:1}, c:'#35c9a0'}
 ];
 
 // ================= estado =================
@@ -531,7 +533,7 @@ function ofrecerMejora(titulo, seguir){
   $('mejTit').textContent = titulo; const c = $('cartas'); c.innerHTML = '';
   for (const m of tres){
     const b = document.createElement('button'); b.className = 'carta'; b.style.setProperty('--c', RAREZA[m.r][1]);
-    b.innerHTML = '<span class="em">' + m.e + '</span><span><em>' + RAREZA[m.r][0] + '</em><b>' + m.n + '</b><small>' + m.d + '</small></span>';
+    b.innerHTML = '<span class="em">' + icoHTML('ico_' + m.id, m.e) + '</span><span><em>' + RAREZA[m.r][0] + '</em><b>' + m.n + '</b><small>' + m.d + '</small></span>';
     b.onclick = () => {
       mejoras.push(m.id); aplicarMejoras();
       if (m.id === 'vida') vida = J.vidaMax; else vida = Math.min(J.vidaMax, vida + 20);
@@ -884,7 +886,7 @@ $('bDes').addEventListener('click', () => {
   const c = $('listaDes'); c.innerHTML = '';
   DESAFIOS.forEach(D => {
     const b = document.createElement('button'); b.className = 'carta'; b.style.setProperty('--c', D.c); b.style.flex = '1 1 240px'; b.style.maxWidth = '360px';
-    b.innerHTML = '<span class="em">' + D.e + '</span><span><em>RÉCORD ' + leer('infierno_des_' + D.id, 0) + '</em><b>' + D.n + '</b><small>' + D.d + '</small></span>';
+    b.innerHTML = '<span class="em">' + icoHTML(D.ico, D.e) + '</span><span><em>RÉCORD ' + leer('infierno_des_' + D.id, 0) + '</em><b>' + D.n + '</b><small>' + D.d + '</small></span>';
     b.onclick = () => entrar('supervivencia', D); c.appendChild(b);
   });
   $('menu').hidden = true; $('desafios').hidden = false;

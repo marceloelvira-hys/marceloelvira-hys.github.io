@@ -135,6 +135,9 @@ body.zurdo #der{right:auto;left:calc(var(--sl) + 10px);flex-direction:row-revers
 @keyframes cartaIn{from{opacity:0;transform:translateY(22px)}}
 .carta:active{transform:scale(.97)}
 .carta .em{width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.35);border:2px solid var(--c);display:grid;place-items:center;font-size:26px;flex:none}
+.carta .em img{width:128%;height:128%;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.modo .ico.conArte{background:radial-gradient(circle,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%)}
+.modo .ico img{width:130%;height:130%;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
 .carta b{display:block;font-size:16px;font-weight:900}
 .carta small{display:block;font-size:12.5px;color:#f0dbe6;margin-top:1px}
 .carta em{display:block;font-style:normal;font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--c);margin-bottom:1px}
@@ -239,7 +242,7 @@ body.zurdo #der{right:auto;left:calc(var(--sl) + 10px);flex-direction:row-revers
   </div>
   <p class="tip">Mejor con el celular horizontal y con auriculares: los bichos se escuchan del lado que vienen.</p>
   <p id="aviso" class="tip"></p>
-  <p class="ver">versión 6</p>
+  <p class="ver">versión 7</p>
 </div>
 
 <div class="pant" id="desafios" hidden>
