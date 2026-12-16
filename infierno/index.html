@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Infierno en casa</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#12060d;color:#fff;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;touch-action:none;overscroll-behavior:none}
+[hidden]{display:none!important}
+#cam,#gl{position:fixed;inset:0;width:100%;height:100%}
+#cam{object-fit:cover;background:radial-gradient(circle at 50% 40%,#3a1030,#12060d 70%)}
+#gl{display:block}
+#tap{position:fixed;inset:0;z-index:2}
+#hud{position:fixed;inset:0;z-index:3;pointer-events:none;padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 14px)}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pill{background:rgba(18,6,13,.62);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:7px 12px;font-weight:800;font-size:15px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pill small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;opacity:.7}
+#vidaBox{flex:1;max-width:210px}
+#vidaBar{height:12px;border-radius:8px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:4px}
+#vidaFill{height:100%;width:100%;background:linear-gradient(90deg,#ff3d5a,#ff9a3d,#7bea5a);background-size:210px 100%;transition:width .2s}
+#cross{position:fixed;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;z-index:3;pointer-events:none}
+#cross i{position:absolute;background:#fff;box-shadow:0 0 4px #000}
+#cross i:nth-child(1){left:26px;top:0;width:2px;height:16px}
+#cross i:nth-child(2){left:26px;bottom:0;width:2px;height:16px}
+#cross i:nth-child(3){top:26px;left:0;height:2px;width:16px}
+#cross i:nth-child(4){top:26px;right:0;height:2px;width:16px}
+#cross b{position:absolute;left:24px;top:24px;width:6px;height:6px;border-radius:50%;background:#ff3d5a;box-shadow:0 0 6px #ff3d5a}
+#cross.hit i{background:#ff3d5a}
+#cross.on b{background:#7bea5a;box-shadow:0 0 8px #7bea5a}
+#radar{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);width:104px;height:104px;z-index:3;pointer-events:none}
+#balas{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:4;text-align:right}
+#recargar{pointer-events:auto;font:inherit;color:#fff;font-weight:800;font-size:15px;background:rgba(18,6,13,.7);border:2px solid #b06cff;border-radius:16px;padding:12px 16px;min-width:104px}
+#recargar span{display:block;font-size:26px;line-height:1}
+.flecha{position:fixed;top:50%;z-index:3;font-size:46px;margin-top:-30px;color:#ff3d5a;text-shadow:0 0 10px #000;pointer-events:none;opacity:0;transition:opacity .15s}
+#fIzq{left:6px}#fDer{right:6px}
+.flecha.on{opacity:1;animation:lat .5s infinite alternate}
+@keyframes lat{to{transform:scale(1.25)}}
+#dano{position:fixed;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 90px 30px rgba(255,20,50,.85);opacity:0;transition:opacity .35s}
+#cartel{position:fixed;left:0;right:0;top:26%;z-index:3;text-align:center;font-size:38px;font-weight:900;letter-spacing:.04em;text-shadow:0 3px 14px #000;pointer-events:none;opacity:0;transition:opacity .3s}
+#cartel small{display:block;font-size:16px;font-weight:700;opacity:.9}
+#jefe{position:fixed;left:14%;right:14%;top:calc(env(safe-area-inset-top) + 74px);z-index:3;pointer-events:none;text-align:center;font-size:12px;font-weight:800;letter-spacing:.1em}
+#jefeBar{height:10px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:3px}
+#jefeFill{height:100%;background:linear-gradient(90deg,#b06cff,#ff3d5a)}
+.pant{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:radial-gradient(circle at 50% 30%,#5a1238 0,#2a0a2e 45%,#12060d 85%)}
+.pant h1{font-size:44px;line-height:1;margin:0 0 6px;font-weight:900;background:linear-gradient(90deg,#ff3d5a,#ff9a3d,#b06cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pant p{margin:8px 0;max-width:330px;font-size:16px;line-height:1.4;color:#f3dfe8}
+.pant .emo{font-size:64px;margin-bottom:8px}
+.btn{font:inherit;font-size:22px;font-weight:900;color:#12060d;background:linear-gradient(90deg,#ff9a3d,#ff3d5a);border:0;border-radius:18px;padding:16px 44px;margin-top:20px}
+.lista{text-align:left;font-size:15px;color:#f3dfe8;margin:10px 0 0;padding:0;list-style:none;max-width:330px}
+.lista li{margin:7px 0}
+#fin .num{font-size:64px;font-weight:900;color:#ff9a3d;line-height:1}
+#aviso{font-size:13px;color:#ffb9c6;min-height:18px}
+</style>
+</head>
+<body>
+<video id="cam" playsinline muted autoplay></video>
+<canvas id="gl"></canvas>
+<div id="tap"></div>
+<div id="dano"></div>
+
+<div id="hud" hidden>
+  <div class="row">
+    <div class="pill" id="vidaBox"><small>VIDA</small><div id="vidaBar"><div id="vidaFill"></div></div></div>
+    <div class="pill" style="text-align:center"><small>OLEADA</small><span id="oleada">1</span></div>
+    <div class="pill" style="text-align:right"><small>PUNTOS</small><span id="puntos">0</span></div>
+  </div>
+</div>
+<div id="jefe" hidden>JEFE<div id="jefeBar"><div id="jefeFill"></div></div></div>
+<div id="cross" hidden><i></i><i></i><i></i><i></i><b></b></div>
+<div class="flecha" id="fIzq">◀</div><div class="flecha" id="fDer">▶</div>
+<canvas id="radar" width="208" height="208" hidden></canvas>
+<div id="balas" hidden><button id="recargar"><span id="nBalas">12</span>RECARGAR</button></div>
+<div id="cartel"></div>
+
+<div class="pant" id="inicio">
+  <div class="emo">👹🔥👻</div>
+  <h1>INFIERNO<br>EN CASA</h1>
+  <p>Los demonios salen por todos lados. Girá con el celular para apuntar y tocá la pantalla para disparar.</p>
+  <ul class="lista">
+    <li>🎯 Apuntás con la mira del centro</li>
+    <li>📡 El radar de abajo muestra de dónde vienen</li>
+    <li>❤️ Disparale a los corazones para curarte</li>
+    <li>🔄 Jugá parado, con lugar para girar</li>
+  </ul>
+  <button class="btn" id="jugar">JUGAR</button>
+  <p id="aviso"></p>
+</div>
+
+<div class="pant" id="fin" hidden>
+  <div class="emo">💀</div>
+  <h1>TE AGARRARON</h1>
+  <p>Puntos</p><div class="num" id="finPuntos">0</div>
+  <p id="finDet"></p>
+  <button class="btn" id="otra">OTRA VEZ</button>
+</div>
+
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+const $ = id => document.getElementById(id);
+const VERSION = 'p1';
+
+// ---------- escena ----------
+const renderer = new THREE.WebGLRenderer({canvas:$('gl'), alpha:true, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(63, 1, 0.1, 100);
+function medir(){
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.fov = w < h ? 63 : 40;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', medir); medir();
+
+// ---------- texturas provisorias (emoji) ----------
+const texCache = {};
+function tex(emoji){
+  if (texCache[emoji]) return texCache[emoji];
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  g.font = '200px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(emoji, 128, 140);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return texCache[emoji] = t;
+}
+function sprite(emoji, tam){
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map:tex(emoji), transparent:true, depthWrite:false}));
+  s.scale.set(tam, tam, 1);
+  return s;
+}
+
+// ---------- tipos de enemigo ----------
+const TIPOS = {
+  diablillo:{e:'👿', tam:1.0, vida:1, vel:2.6, dano:10, pts:10},
+  ogro:     {e:'👹', tam:1.9, vida:4, vel:1.1, dano:25, pts:40},
+  fantasma: {e:'👻', tam:1.2, vida:2, vel:1.7, dano:12, pts:25, zig:1},
+  calavera: {e:'💀', tam:1.2, vida:2, vel:1.5, dano:12, pts:35, tira:1},
+  zombie:   {e:'🧟', tam:1.5, vida:3, vel:0.9, dano:18, pts:30},
+  ovni:     {e:'🛸', tam:1.3, vida:2, vel:2.0, dano:12, pts:30, zig:1, alto:1},
+  arania:   {e:'🕷️', tam:0.8, vida:1, vel:3.3, dano:8,  pts:15, bajo:1},
+  jefe:     {e:'😈', tam:4.2, vida:26, vel:0.55, dano:50, pts:400, tira:1, jefe:1},
+  fuego:    {e:'🔥', tam:0.7, vida:1, vel:4.2, dano:10, pts:5, bala:1},
+  corazon:  {e:'❤️', tam:0.8, vida:1, vel:0, dano:0, pts:0, cura:25}
+};
+const ORDEN = ['diablillo','arania','fantasma','zombie','calavera','ovni','ogro'];
+
+// ---------- estado ----------
+let E = [];            // enemigos vivos
+let FX = [];           // efectos
+let jugando = false, pausa = false;
+let vida, puntos, oleada, porSalir, tSpawn, entreOleadas, bajas, tiros, aciertos;
+let balas, recargando = 0, tDisparo = 0, tCorazon = 0;
+const CARGADOR = 12;
+
+function nuevo(tipo, az, elev, dist){
+  const T = TIPOS[tipo];
+  const s = sprite(T.e, T.tam);
+  const y = dist * Math.tan(elev);
+  s.position.set(Math.sin(az) * dist, y, -Math.cos(az) * dist);
+  scene.add(s);
+  const o = {s, T, tipo, vida:T.vida, t:Math.random()*6, tTiro:2 + Math.random()*2, golpe:0};
+  E.push(o);
+  return o;
+}
+function aparecer(tipo){
+  const T = TIPOS[tipo];
+  const az = Math.random() * Math.PI * 2;
+  let elev = (Math.random() * 30 - 8) * Math.PI / 180;
+  if (T.bajo) elev = -14 * Math.PI / 180;
+  if (T.alto) elev = 24 * Math.PI / 180;
+  if (T.jefe) elev = 6 * Math.PI / 180;
+  nuevo(tipo, az, elev, T.jefe ? 16 : 13 + Math.random() * 3);
+}
+function elegirTipo(){
+  const n = Math.min(ORDEN.length, 1 + Math.floor(oleada * 0.9));
+  const i = Math.floor(Math.pow(Math.random(), 1.4) * n);
+  return ORDEN[i];
+}
+
+function arrancar(){
+  for (const o of E) scene.remove(o.s);
+  for (const f of FX) scene.remove(f.s);
+  E = []; FX = [];
+  vida = 100; puntos = 0; oleada = 0; bajas = 0; tiros = 0; aciertos = 0;
+  balas = CARGADOR; recargando = 0; tCorazon = 14;
+  jugando = true; pausa = false;
+  $('fin').hidden = true; $('inicio').hidden = true;
+  for (const id of ['hud','cross','radar','balas']) $(id).hidden = false;
+  proximaOleada();
+  pintarHud();
+}
+function proximaOleada(){
+  oleada++;
+  porSalir = 4 + oleada * 2;
+  tSpawn = 2.2; entreOleadas = 0;
+  const jefe = oleada % 5 === 0;
+  cartel(jefe ? '¡JEFE!' : 'OLEADA ' + oleada, jefe ? 'Apuntale a la cabeza… es todo cabeza' : porSalir + ' bichos en camino');
+  if (jefe) aparecer('jefe');
+  sonido('oleada');
+}
+let tCartel;
+function cartel(t, sub){
+  const c = $('cartel');
+  c.innerHTML = t + (sub ? '<small>' + sub + '</small>' : '');
+  c.style.opacity = 1; clearTimeout(tCartel);
+  tCartel = setTimeout(() => c.style.opacity = 0, 2200);
+}
+function pintarHud(){
+  $('vidaFill').style.width = Math.max(0, vida) + '%';
+  $('oleada').textContent = oleada;
+  $('puntos').textContent = puntos;
+  $('nBalas').textContent = recargando > 0 ? '…' : balas;
+  const j = E.find(o => o.T.jefe);
+  $('jefe').hidden = !j;
+  if (j) $('jefeFill').style.width = (100 * j.vida / j.T.vida) + '%';
+}
+
+// ---------- disparo ----------
+const adelante = new THREE.Vector3(), tmp = new THREE.Vector3();
+function apuntado(){
+  camera.getWorldDirection(adelante);
+  let mejor = null, dMejor = 1e9;
+  for (const o of E){
+    const d = o.s.position.length();
+    const ang = adelante.angleTo(tmp.copy(o.s.position).normalize());
+    const lim = Math.atan(o.T.tam * 0.42 / d) * 1.15 + 0.025;
+    if (ang < lim && d < dMejor){ mejor = o; dMejor = d; }
+  }
+  return mejor;
+}
+function disparar(){
+  if (!jugando || pausa) return;
+  const ahora = performance.now();
+  if (recargando > 0 || ahora - tDisparo < 170) return;
+  if (balas <= 0){ recargar(); return; }
+  tDisparo = ahora; balas--; tiros++;
+  sonido('tiro');
+  const o = apuntado();
+  if (o){
+    aciertos++;
+    o.vida--; o.golpe = 0.1;
+    $('cross').classList.add('hit'); setTimeout(() => $('cross').classList.remove('hit'), 90);
+    if (o.vida <= 0) matar(o, true); else sonido('golpe');
+  }
+  if (balas <= 0) recargar();
+  pintarHud();
+}
+function recargar(){
+  if (recargando > 0 || balas === CARGADOR || !jugando) return;
+  recargando = 1.1; sonido('recarga'); pintarHud();
+}
+function matar(o, porTiro){
+  const i = E.indexOf(o); if (i < 0) return;
+  E.splice(i, 1);
+  if (porTiro){
+    if (o.T.cura){ vida = Math.min(100, vida + o.T.cura); sonido('cura'); efecto('💚', o.s.position, o.T.tam * 1.4); }
+    else { puntos += o.T.pts; if (!o.T.bala) bajas++; sonido('muerte'); efecto('💥', o.s.position, o.T.tam * 1.5); }
+    if (o.T.jefe){ puntos += 200; cartel('¡JEFE ABAJO!', '+200 de premio'); }
+  }
+  scene.remove(o.s); o.s.material.dispose();
+}
+function efecto(emoji, pos, tam){
+  const s = sprite(emoji, tam); s.position.copy(pos); scene.add(s);
+  FX.push({s, t:0, tam});
+}
+function herir(n){
+  vida -= n; sonido('dano');
+  const d = $('dano'); d.style.transition = 'none'; d.style.opacity = 1;
+  requestAnimationFrame(() => { d.style.transition = 'opacity .5s'; d.style.opacity = 0; });
+  if (vida <= 0) terminar();
+}
+function terminar(){
+  jugando = false;
+  let mejor = 0;
+  try { mejor = +localStorage.getItem('infierno_mejor') || 0; if (puntos > mejor){ localStorage.setItem('infierno_mejor', puntos); } } catch(e){}
+  $('finPuntos').textContent = puntos;
+  const punt = tiros ? Math.round(100 * aciertos / tiros) : 0;
+  $('finDet').innerHTML = 'Oleada ' + oleada + ' · ' + bajas + ' bajas · puntería ' + punt + '%<br>' +
+    (puntos > mejor ? '🏆 ¡Récord nuevo!' : 'Tu récord: ' + mejor);
+  for (const id of ['hud','cross','radar','balas','jefe']) $(id).hidden = true;
+  $('fIzq').classList.remove('on'); $('fDer').classList.remove('on');
+  $('fin').hidden = false;
+}
+
+// ---------- bucle ----------
+const ejeY = new THREE.Vector3(0, 1, 0);
+function paso(dt){
+  if (recargando > 0){ recargando -= dt; if (recargando <= 0){ balas = CARGADOR; pintarHud(); } }
+
+  // salida de enemigos
+  if (porSalir > 0){
+    tSpawn -= dt;
+    if (tSpawn <= 0){
+      aparecer(elegirTipo()); porSalir--;
+      tSpawn = Math.max(0.55, 1.7 - oleada * 0.09) * (0.7 + Math.random() * 0.6);
+    }
+  } else if (!E.some(o => !o.T.cura && !o.T.bala)){
+    entreOleadas += dt;
+    if (entreOleadas > 2.5) proximaOleada();
+  }
+  // corazones
+  tCorazon -= dt;
+  if (tCorazon <= 0){
+    tCorazon = 18 + Math.random() * 10;
+    if (vida < 90){ const c = nuevo('corazon', Math.random() * 6.28, 0.25, 5); c.dura = 9; }
+  }
+
+  for (const o of [...E]){
+    const p = o.s.position, d = p.length();
+    o.t += dt;
+    if (o.T.cura){
+      p.y += Math.sin(o.t * 3) * dt * 0.4;
+      o.dura -= dt; if (o.dura <= 0) matar(o, false);
+      continue;
+    }
+    const frena = o.T.tira && !o.T.jefe && d < 7;
+    if (!frena) p.multiplyScalar(Math.max(0.01, (d - o.T.vel * (1 + oleada * 0.03) * dt) / d));
+    if (o.T.zig) p.applyAxisAngle(ejeY, Math.sin(o.t * 2.2) * 0.55 * dt);
+    if (frena) p.applyAxisAngle(ejeY, 0.25 * dt);
+    if (o.T.tira){
+      o.tTiro -= dt;
+      if (o.tTiro <= 0 && d > 3){
+        o.tTiro = o.T.jefe ? 1.9 : 3.2;
+        const f = nuevo('fuego', 0, 0, 1); f.s.position.copy(p).multiplyScalar(0.92);
+        sonido('fuego');
+      }
+    }
+    // parpadeo al recibir un tiro y latido al acercarse
+    if (o.golpe > 0){ o.golpe -= dt; o.s.material.color.setRGB(1, 0.25, 0.25); } else o.s.material.color.setRGB(1, 1, 1);
+    const k = o.T.tam * (1 + Math.sin(o.t * 6) * 0.04);
+    o.s.scale.set(k, k, 1);
+    if (p.length() < 1.1){ const dn = o.T.dano; matar(o, false); herir(dn); if (!jugando) return; }
+  }
+  for (const f of [...FX]){
+    f.t += dt; const k = f.tam * (1 + f.t * 3);
+    f.s.scale.set(k, k, 1); f.s.material.opacity = 1 - f.t / 0.35;
+    if (f.t > 0.35){ scene.remove(f.s); f.s.material.dispose(); FX.splice(FX.indexOf(f), 1); }
+  }
+  $('cross').classList.toggle('on', !!apuntado());
+  radar();
+}
+
+// ---------- radar y flechas ----------
+const rc = $('radar').getContext('2d');
+function radar(){
+  camera.getWorldDirection(adelante);
+  const yaw = Math.atan2(adelante.x, -adelante.z);
+  rc.clearRect(0, 0, 208, 208);
+  rc.fillStyle = 'rgba(18,6,13,.6)'; rc.beginPath(); rc.arc(104, 104, 100, 0, 7); rc.fill();
+  rc.strokeStyle = 'rgba(255,255,255,.3)'; rc.lineWidth = 2; rc.stroke();
+  rc.beginPath(); rc.arc(104, 104, 50, 0, 7); rc.stroke();
+  // cono de visión
+  rc.fillStyle = 'rgba(176,108,255,.3)'; rc.beginPath(); rc.moveTo(104, 104); rc.arc(104, 104, 100, -Math.PI/2 - 0.45, -Math.PI/2 + 0.45); rc.fill();
+  let cerca = null, dC = 1e9;
+  for (const o of E){
+    const p = o.s.position, d = Math.hypot(p.x, p.z);
+    let rel = Math.atan2(p.x, -p.z) - yaw;
+    rel = Math.atan2(Math.sin(rel), Math.cos(rel));
+    const r = Math.min(96, d / 16 * 96);
+    const x = 104 + Math.sin(rel) * r, y = 104 - Math.cos(rel) * r;
+    rc.fillStyle = o.T.cura ? '#7bea5a' : o.T.jefe ? '#b06cff' : o.T.bala ? '#ff9a3d' : '#ff3d5a';
+    rc.beginPath(); rc.arc(x, y, o.T.jefe ? 11 : o.T.bala ? 4 : 7, 0, 7); rc.fill();
+    if (!o.T.cura && d < dC){ dC = d; cerca = rel; }
+  }
+  rc.fillStyle = '#fff'; rc.beginPath(); rc.arc(104, 104, 5, 0, 7); rc.fill();
+  const lejos = cerca !== null && Math.abs(cerca) > 0.6 && dC < 9;
+  $('fIzq').classList.toggle('on', lejos && cerca < 0);
+  $('fDer').classList.toggle('on', lejos && cerca > 0);
+}
+
+let tAnt = 0;
+function cuadro(t){
+  requestAnimationFrame(cuadro);
+  const dt = Math.min(0.05, (t - tAnt) / 1000 || 0); tAnt = t;
+  orientar();
+  if (jugando && !pausa) paso(dt);
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(cuadro);
+document.addEventListener('visibilitychange', () => { pausa = document.hidden; });
+
+// ---------- giroscopio (y arrastre como respaldo) ----------
+let ori = null, hayGiro = false, yawM = 0, pitchM = 0;
+const zee = new THREE.Vector3(0, 0, 1), eu = new THREE.Euler(), q0 = new THREE.Quaternion(),
+      q1 = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5));
+function onOri(e){ if (e.alpha === null && e.beta === null) return; ori = e; hayGiro = true; }
+function orientar(){
+  if (hayGiro && ori){
+    const R = Math.PI / 180;
+    const ang = (screen.orientation ? screen.orientation.angle : (window.orientation || 0)) * R;
+    eu.set((ori.beta || 0) * R, (ori.alpha || 0) * R, -(ori.gamma || 0) * R, 'YXZ');
+    camera.quaternion.setFromEuler(eu).multiply(q1).multiply(q0.setFromAxisAngle(zee, -ang));
+  } else {
+    eu.set(pitchM, yawM, 0, 'YXZ'); camera.quaternion.setFromEuler(eu);
+  }
+}
+// toque: con giroscopio dispara al tocar; sin giroscopio, arrastrar mira y soltar dispara
+let px = 0, py = 0, movido = 0, abajo = false;
+const tap = $('tap');
+tap.addEventListener('pointerdown', e => {
+  e.preventDefault(); abajo = true; px = e.clientX; py = e.clientY; movido = 0;
+  if (hayGiro) disparar();
+});
+tap.addEventListener('pointermove', e => {
+  if (!abajo || hayGiro) return;
+  const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
+  movido += Math.abs(dx) + Math.abs(dy);
+  yawM += dx * 0.005; pitchM = Math.max(-1.3, Math.min(1.3, pitchM + dy * 0.005));
+});
+tap.addEventListener('pointerup', () => { if (abajo && !hayGiro && movido < 10) disparar(); abajo = false; });
+tap.addEventListener('pointercancel', () => abajo = false);
+document.addEventListener('touchmove', e => e.preventDefault(), {passive:false});
+document.addEventListener('gesturestart', e => e.preventDefault());
+$('recargar').addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); recargar(); });
+
+// ---------- sonido ----------
+let ac = null, ruido = null;
+function audio(){
+  if (ac) { ac.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  ac = new AC();
+  ruido = ac.createBuffer(1, ac.sampleRate * 0.4, ac.sampleRate);
+  const d = ruido.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+}
+function tono(tipo, f0, f1, dur, vol){
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+  o.type = tipo; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur);
+}
+function soplo(dur, vol, frec){
+  const s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter(), t = ac.currentTime;
+  s.buffer = ruido; f.type = 'lowpass'; f.frequency.setValueAtTime(frec, t); f.frequency.exponentialRampToValueAtTime(200, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  s.connect(f).connect(g).connect(ac.destination); s.start(t); s.stop(t + dur);
+}
+function sonido(n){
+  if (!ac) return;
+  try {
+    if (n === 'tiro'){ soplo(0.16, 0.5, 5000); tono('square', 220, 50, 0.12, 0.25); }
+    else if (n === 'golpe') tono('triangle', 700, 250, 0.08, 0.3);
+    else if (n === 'muerte'){ soplo(0.25, 0.35, 2500); tono('sawtooth', 400, 60, 0.25, 0.25); }
+    else if (n === 'dano') tono('sawtooth', 140, 50, 0.35, 0.5);
+    else if (n === 'recarga'){ tono('square', 300, 500, 0.07, 0.15); setTimeout(() => ac && tono('square', 500, 800, 0.08, 0.15), 800); }
+    else if (n === 'oleada'){ tono('triangle', 330, 330, 0.15, 0.3); setTimeout(() => ac && tono('triangle', 494, 494, 0.25, 0.3), 160); }
+    else if (n === 'cura') tono('sine', 500, 1000, 0.3, 0.3);
+    else if (n === 'fuego') tono('sawtooth', 900, 300, 0.2, 0.12);
+  } catch(e){}
+}
+
+// ---------- inicio: permisos de cámara y movimiento ----------
+async function permisos(){
+  audio();
+  const aviso = [];
+  try {
+    if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission){
+      const r = await DeviceOrientationEvent.requestPermission();
+      if (r !== 'granted') aviso.push('sin sensor de movimiento: arrastrá el dedo para mirar');
+    }
+  } catch(e){ aviso.push('sin sensor de movimiento: arrastrá el dedo para mirar'); }
+  addEventListener('deviceorientation', onOri);
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:'environment'}, width:{ideal:1920}, height:{ideal:1080}}});
+    $('cam').srcObject = st; await $('cam').play().catch(() => {});
+  } catch(e){ aviso.push('sin cámara: se juega con fondo oscuro'); }
+  return aviso;
+}
+let listo = false;
+$('jugar').addEventListener('click', async () => {
+  $('jugar').disabled = true;
+  if (!listo){ const a = await permisos(); listo = true; if (a.length) cartelLargo(a.join(' · ')); }
+  arrancar();
+  $('jugar').disabled = false;
+});
+function cartelLargo(t){ setTimeout(() => cartel('', t), 2600); }
+$('otra').addEventListener('click', () => { audio(); arrancar(); });
+
+// para pruebas
+window.__juego = {get E(){ return E; }, get vida(){ return vida; }, get puntos(){ return puntos; }, get oleada(){ return oleada; }, disparar, camera, VERSION};
+</script>
+</body>
+</html>
