@@ -41,6 +41,7 @@ body.zurdo #arma.conArte img:first-child{transform:scaleX(-1)}
 body.zurdo #fogon{left:auto;right:-26%}
 /* ---------- HUD ---------- */
 #hud{position:fixed;left:0;right:0;top:0;z-index:4;pointer-events:none;padding:calc(var(--st) + 8px) calc(var(--sr) + 10px) 0 calc(var(--sl) + 10px);display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start}
+#sensorBox{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 20px;max-width:min(92vw,420px);text-align:center;background:rgba(14,6,10,.92);border:1px solid rgba(255,140,80,.45);border-radius:18px}#sensorBox[hidden]{display:none}#sensorBox small{color:#e8d6cf;font-size:14px;line-height:1.35}
 .chip{background:var(--panel);border:1px solid var(--borde);border-radius:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #hVida{display:flex;align-items:center;gap:8px;padding:7px 10px;max-width:210px}
 #hVida svg{width:22px;height:22px;flex:none}
@@ -224,6 +225,7 @@ body.zurdo #der{right:auto;left:calc(var(--sl) + 10px);flex-direction:row-revers
 <div id="movete">¡MOVETE!</div>
 <div id="cartel"></div>
 <div id="pista"></div>
+<div id="sensorBox" hidden><button class="btn b2" id="bSensor">📱 Activar mira con movimiento</button><small id="sensorTxt">El juego no está recibiendo el movimiento del celular.</small><button class="btn b3" id="bSensorNo">Seguir con el dedo</button></div>
 
 <div id="calibra" hidden>
   <p id="calTxt"></p>
@@ -247,7 +249,7 @@ body.zurdo #der{right:auto;left:calc(var(--sl) + 10px);flex-direction:row-revers
   </div>
   <p class="tip">Mejor con el celular horizontal y con auriculares: los bichos se escuchan del lado que vienen.</p>
   <p id="aviso" class="tip"></p>
-  <p class="ver">versión 9</p>
+  <p class="ver">versión 9.1</p>
 </div>
 
 <div class="pant" id="instalar" hidden>

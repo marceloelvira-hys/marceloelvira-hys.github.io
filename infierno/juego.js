@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import * as Au from './audio.js';
 
 const $ = id => document.getElementById(id);
-const VERSION = 'v9';
+const VERSION = 'v9.1';
 const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
 const leer = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch(e){ return d; } };
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -915,17 +915,36 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && es
 
 // ================= permisos, portales y menú =================
 let listo = false, despues = null;
-async function permisos(){
-  const av = [];
+let permPend = null, sensorNo = false;
+// Hay que pedir el permiso de movimiento PRIMERO y sin nada antes en el toque: si no, iPhone no muestra el cartel
+function pedirSensor(){
   try {
     if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission){
-      if (await DeviceOrientationEvent.requestPermission() !== 'granted') av.push('Sin sensor de movimiento: arrastrá el dedo para mirar.');
+      const p = DeviceOrientationEvent.requestPermission().catch(() => 'denied');
+      if (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission().catch(() => {});
+      return p;
     }
-    if (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission) await DeviceMotionEvent.requestPermission().catch(() => {});
-  } catch(e){ av.push('Sin sensor de movimiento: arrastrá el dedo para mirar.'); }
-  addEventListener('deviceorientation', onOri); addEventListener('devicemotion', onMov);
-  return av;
+  } catch(e){ return Promise.resolve('denied'); }
+  return Promise.resolve('granted');
 }
+function escucharSensor(){ removeEventListener('deviceorientation', onOri); removeEventListener('devicemotion', onMov); addEventListener('deviceorientation', onOri); addEventListener('devicemotion', onMov); }
+function vigilarSensor(){
+  setTimeout(() => {
+    if (hayGiro || sensorNo || estado !== 'juego') return;
+    if (!('ontouchstart' in window)) return;           // compu: se juega con el dedo/mouse
+    estado === 'juego' && pausaSensor();
+  }, 1800);
+}
+function pausaSensor(){ estado = 'pausa'; disparando = false; Au.musica(0); $('sensorTxt').textContent = 'El juego no está recibiendo el movimiento del celular. Tocá el botón y elegí «Permitir».'; $('sensorBox').hidden = false; }
+function cerrarSensor(){ $('sensorBox').hidden = true; if (estado === 'pausa'){ estado = 'juego'; Au.iniciar(); pedirDespierto(); } }
+$('bSensor').addEventListener('click', () => {
+  pedirSensor().then(r => {
+    escucharSensor();
+    if (r !== 'granted'){ $('sensorTxt').textContent = 'El iPhone tiene bloqueado el movimiento para este juego. Cerralo del todo (deslizalo hacia arriba en el selector de apps), abrilo de nuevo y, cuando pregunte, tocá «Permitir».'; return; }
+    setTimeout(() => { if (hayGiro) cerrarSensor(); else $('sensorTxt').textContent = 'Todavía no llega el movimiento. Cerrá el juego del todo, abrilo de nuevo y tocá «Permitir».'; }, 700);
+  });
+});
+$('bSensorNo').addEventListener('click', () => { sensorNo = true; cerrarSensor(); });
 function calibrar(luego){
   despues = luego; estado = 'calibra';
   for (const P of portales) scene.remove(P.s); portales = [];
@@ -944,13 +963,10 @@ $('calMarcar').addEventListener('click', () => {
   portales.push({az, elev, s, pulso:1}); Au.sfx('uiOk'); destello(0.15); txtCal();
 });
 $('calListo').addEventListener('click', () => { Au.sfx('ui'); $('calibra').hidden = true; estado = 'menu'; const f = despues; despues = null; f ? f() : alMenu(); });
-async function entrar(m, des){
+function entrar(m, des){
+  if (!listo){ listo = true; permPend = pedirSensor(); escucharSensor(); }   // primero, antes del sonido
   Au.iniciar(); Au.sfx('uiOk'); $('desafios').hidden = true;
-  if (!listo){
-    const av = await permisos(); listo = true;
-    if (av.length) $('aviso').textContent = av.join(' ');
-  }
-  empezar(m, des);
+  empezar(m, des); vigilarSensor();
 }
 function pausar(){ if (estado !== 'juego') return; estado = 'pausa'; disparando = false; Au.musica(0); $('pausa').hidden = false; $('bSeguir').hidden = false; $('bSalir').textContent = 'Salir al menú'; $('pausaTit').textContent = 'PAUSA'; }
 $('bCamp').addEventListener('click', () => entrar('campana'));
