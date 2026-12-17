@@ -1,0 +1,62 @@
+{
+ "castillo": {
+  "img": "esc_castillo.jpg",
+  "asp": 1.3727,
+  "top": "#151616",
+  "bot": "#242220"
+ },
+ "cementerio": {
+  "img": "esc_cementerio.jpg",
+  "asp": 1.3727,
+  "top": "#121b1f",
+  "bot": "#1a1f1c"
+ },
+ "mazmorras": {
+  "img": "esc_mazmorras.jpg",
+  "asp": 1.3727,
+  "top": "#1e1e19",
+  "bot": "#21221d"
+ },
+ "entrada": {
+  "img": "esc_entrada.jpg",
+  "asp": 1.3727,
+  "top": "#250d0b",
+  "bot": "#2a1510"
+ },
+ "puente": {
+  "img": "esc_puente.jpg",
+  "asp": 1.3727,
+  "top": "#180c08",
+  "bot": "#1a1410"
+ },
+ "ciudad": {
+  "img": "esc_ciudad.jpg",
+  "asp": 1.3727,
+  "top": "#27100c",
+  "bot": "#211612"
+ },
+ "hielo": {
+  "img": "esc_hielo.jpg",
+  "asp": 1.3727,
+  "top": "#151e2d",
+  "bot": "#192838"
+ },
+ "pantano": {
+  "img": "esc_pantano.jpg",
+  "asp": 1.3727,
+  "top": "#2f352b",
+  "bot": "#242214"
+ },
+ "catedral": {
+  "img": "esc_catedral.jpg",
+  "asp": 1.3727,
+  "top": "#19181a",
+  "bot": "#171716"
+ },
+ "trono": {
+  "img": "esc_trono.jpg",
+  "asp": 1.3727,
+  "top": "#201714",
+  "bot": "#1c1715"
+ }
+}

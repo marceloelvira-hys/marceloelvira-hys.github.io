@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import * as Au from './audio.js';
 
 const $ = id => document.getElementById(id);
-const VERSION = 'v8';
+const VERSION = 'v9';
 const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
 const leer = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch(e){ return d; } };
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -52,6 +52,8 @@ fetch('arte/arte.json', {cache:'no-store'}).then(r => r.ok ? r.json() : {}).then
   pintarArmaVista();
   for (const [id, k] of [['bCamp', 'ico_campana'], ['bSuperv', 'ico_superv'], ['bDes', 'ico_desafios']]) if (ARTE[k]){ const i = $(id).querySelector('.ico'); i.innerHTML = '<img src="arte/' + ARTE[k] + '" alt="">'; i.classList.add('conArte'); }
 }).catch(() => {});
+let ESC_META = {};
+fetch('arte/escenas.json', {cache:'no-store'}).then(r => r.ok ? r.json() : {}).then(j => { ESC_META = j || {}; if (escenaAct) ponerEscena(escenaIdx, true); }).catch(() => {});
 const icoHTML = (k, emoji) => ARTE[k] ? '<img src="arte/' + ARTE[k] + '" alt="">' : emoji;
 const texCache = {}, cargaTex = new THREE.TextureLoader();
 function tex(clave, emoji){
@@ -137,7 +139,21 @@ const NIVELES = [
   {nom:'La Bruja',         tipo:'jefe',     jefe:{vida:42, nom:'LA BRUJA', e:'🧛', invoca:5}, pool:['fantasma','kamikaze']},
   {nom:'Invocadores',      tipo:'limpiar',  cant:20, pool:['brujo','ojo','calavera','ogro','serpiente','kamikaze'], ritmo:1.25, arma:'cohetes'},
   {nom:'Sin respiro',      tipo:'aguantar', seg:90, pool:['diablillo','serpiente','murcielago','fantasma','zombie','calavera','payaso','ovni','kamikaze','ogro','ojo','brujo'], ritmo:1.0},
-  {nom:'El Dueño de Casa', tipo:'jefe',     jefe:{vida:64, nom:'EL DUEÑO DE CASA', e:'👿', tam:5, invoca:6}, pool:['kamikaze','calavera','ogro']}
+  {nom:'La guardia negra', tipo:'limpiar',  cant:24, pool:['ogro','brujo','ojo','calavera','payaso','kamikaze','fantasma'], ritmo:1.0},
+  {nom:'El Rey del Infierno', tipo:'jefe',  jefe:{vida:64, nom:'EL REY DEL INFIERNO', e:'👿', tam:5, invoca:6}, pool:['kamikaze','calavera','ogro']}
+];
+// escenarios 360°: uno por nivel (la imagen y sus colores salen de arte/escenas.json)
+const ESCENAS = [
+  {id:'castillo',   n:'El castillo',            amb:'polvo'},
+  {id:'cementerio', n:'El cementerio',          amb:'niebla'},
+  {id:'mazmorras',  n:'Las mazmorras',          amb:'polvo'},
+  {id:'entrada',    n:'La entrada al infierno', amb:'brasas'},
+  {id:'puente',     n:'El puente de lava',      amb:'brasas'},
+  {id:'ciudad',     n:'La ciudad en llamas',    amb:'brasas'},
+  {id:'hielo',      n:'El lago congelado',      amb:'nieve'},
+  {id:'pantano',    n:'El pantano de azufre',   amb:'niebla'},
+  {id:'catedral',   n:'La catedral profana',    amb:'polvo'},
+  {id:'trono',      n:'La sala del trono',      amb:'brasas'}
 ];
 const POOL_SUP = ['diablillo','arania','serpiente','fantasma','murcielago','zombie','calavera','payaso','kamikaze','ovni','ogro','ojo','brujo'];
 const DESAFIOS = [
@@ -215,6 +231,7 @@ function dibujarCapa(dt){
   if (estado !== 'juego' && estado !== 'calibra' && estado !== 'pausa' && estado !== 'mejora') return;
   const cx = W / 2, cy = H / 2;
   if (estado === 'juego' || estado === 'pausa' || estado === 'mejora'){
+    dibujarAmbiente(dt);
     // barras de vida y avisos fuera de pantalla
     for (const o of E){
       const T = o.T, pos = o.s.position, d = pos.length();
@@ -317,6 +334,64 @@ function dibujarRadar(dt){
     punto(Math.atan2(p.x, -p.z), Math.hypot(p.x, p.z), o.T.cura ? '#7bea5a' : o.T.caja ? '#fff' : o.T.jefe ? '#b06cff' : o.T.bala ? '#ff9a3d' : o.T.elite ? '#ffd27a' : '#ff3d5a', o.T.jefe ? 6 : o.T.bala ? 2 : 3.4);
   }
   g.fillStyle = '#fff'; g.beginPath(); g.arc(C, D, 3, 0, 7); g.fill();
+}
+
+// ================= escenarios =================
+let fondo = null, escenaAct = null, escenaIdx = -1, AMB = [];
+function ponerEscena(i, forzar){
+  i = ((i % ESCENAS.length) + ESCENAS.length) % ESCENAS.length;
+  if (i === escenaIdx && !forzar) return;
+  escenaIdx = i; escenaAct = ESCENAS[i];
+  if (fondo){ scene.remove(fondo); fondo.traverse(o => { if (o.material){ if (o.material.map) o.material.map.dispose(); o.material.dispose(); } if (o.geometry) o.geometry.dispose(); }); }
+  fondo = new THREE.Group(); fondo.renderOrder = -10;
+  const M = ESC_META[escenaAct.id] || {}, top = M.top || '#140810', bot = M.bot || '#0a0406', R = 40;
+  // relleno de arriba y abajo
+  const c = document.createElement('canvas'); c.width = 4; c.height = 256; const x = c.getContext('2d');
+  const gr = x.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, top); gr.addColorStop(0.5, top); gr.addColorStop(0.5, bot); gr.addColorStop(1, bot);
+  x.fillStyle = gr; x.fillRect(0, 0, 4, 256);
+  const tc = new THREE.CanvasTexture(c); tc.colorSpace = THREE.SRGBColorSpace;
+  const esf = new THREE.Mesh(new THREE.SphereGeometry(70, 24, 16), new THREE.MeshBasicMaterial({map:tc, side:THREE.BackSide, depthWrite:false}));
+  esf.renderOrder = -10; fondo.add(esf);
+  if (M.img){
+    const t = cargaTex.load('arte/' + M.img); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.MirroredRepeatWrapping; t.repeat.x = 2; t.anisotropy = 4;
+    const alto = Math.PI * R / (M.asp || 1.6);
+    const cil = new THREE.Mesh(new THREE.CylinderGeometry(R, R, alto, 96, 1, true), new THREE.MeshBasicMaterial({map:t, side:THREE.BackSide, depthWrite:false}));
+    cil.renderOrder = -9; cil.position.y = (M.dy || 0) * alto; fondo.add(cil);
+  }
+  if (mut.oscuro) fondo.traverse(o => { if (o.material) o.material.color.setScalar(0.22); });
+  scene.add(fondo);
+  // partículas de ambiente
+  AMB = [];
+  for (let k = 0; k < 70; k++) AMB.push({az:Math.random() * 6.283, d:7 + Math.random() * 16, y:(Math.random() - .5) * 10, v:0.3 + Math.random() * 0.7, f:Math.random() * 6.283});
+}
+const COL_AMB = {brasas:['#ff9a3d', '#ffd27a', '#ff3d5a'], nieve:['#ffffff', '#d8ecff'], niebla:['rgba(210,220,230,.05)'], polvo:['#d9c8a8', '#ffffff']};
+const vAmb = new THREE.Vector3();
+function dibujarAmbiente(dt){
+  if (!escenaAct) return;
+  const tipo = escenaAct.amb, cols = COL_AMB[tipo];
+  for (const q of AMB){
+    q.f += dt;
+    if (tipo === 'brasas'){ q.y += q.v * 1.6 * dt; q.az += Math.sin(q.f) * 0.004; if (q.y > 6) q.y = -4; }
+    else if (tipo === 'nieve'){ q.y -= q.v * 1.1 * dt; q.az += Math.sin(q.f * 0.8) * 0.003; if (q.y < -4) q.y = 6; }
+    else if (tipo === 'niebla'){ q.az += q.v * 0.02 * dt; q.y = -2.2 + Math.sin(q.f * 0.3) * 0.4; }
+    else { q.y += Math.sin(q.f * 0.7) * 0.05 * dt; q.az += q.v * 0.01 * dt; }
+    vAmb.set(Math.sin(q.az) * q.d, q.y, -Math.cos(q.az) * q.d);
+    const p = aPantalla(vAmb); if (!p || !p.on) continue;
+    const esc = 10 / q.d;
+    if (tipo === 'niebla'){ const r = 90 * esc + 40; const gg = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); gg.addColorStop(0, 'rgba(200,215,225,.16)'); gg.addColorStop(1, 'rgba(200,215,225,0)'); g.fillStyle = gg; g.fillRect(p.x - r, p.y - r, r * 2, r * 2); continue; }
+    g.globalAlpha = tipo === 'polvo' ? 0.35 : 0.85; g.fillStyle = cols[(q.az * 10 | 0) % cols.length];
+    g.beginPath(); g.arc(p.x, p.y, (tipo === 'brasas' ? 2.4 : tipo === 'nieve' ? 2.8 : 1.6) * esc, 0, 7); g.fill();
+  }
+  g.globalAlpha = 1;
+}
+function portalesFijos(){
+  for (const P of portales) scene.remove(P.s); portales = [];
+  const base = Math.random() * 6.283, n = 3;
+  for (let k = 0; k < n; k++){
+    const az = base + k * 6.283 / n + (Math.random() - .5) * 0.5, elev = 0.02 + Math.random() * 0.1;
+    const s = sprite(texPortal(), 3); s.position.set(Math.sin(az) * 14 * Math.cos(elev), Math.sin(elev) * 14, -Math.cos(az) * 14 * Math.cos(elev)); scene.add(s);
+    portales.push({az, elev, s, pulso:1});
+  }
 }
 
 // ================= enemigos =================
@@ -493,11 +568,11 @@ function iniciarNivel(n){
   nivel = n; const N = NIVELES[n]; dif = 1 + n * 0.12;
   const antes = armasOn.length;
   for (let i = 0; i <= n; i++) if (NIVELES[i].arma) darArma(NIVELES[i].arma, false);
-  prepararEtapa();
+  prepararEtapa(); ponerEscena(n); portalesFijos();
   plan = {tipo:N.tipo, pool:N.pool, ritmo:N.ritmo || 2.2, total:N.cant || 0, porSalir:N.cant || 0, tiempo:N.seg || 0, tTotal:N.seg || 0, tSpawn:2.6, hecho:false};
   if (N.tipo === 'jefe'){ plan.jefe = aparecer('jefe', null, {vida:N.jefe.vida, e:N.jefe.e || TIPOS.jefe.e, tam:N.jefe.tam || 4.2, invoca:N.jefe.invoca, nom:N.jefe.nom}); plan.tSpawn = 6; }
   const obj = N.tipo === 'limpiar' ? 'Eliminá ' + N.cant + ' bichos' : N.tipo === 'aguantar' ? 'Aguantá ' + N.seg + ' segundos' : 'Bajá a ' + N.jefe.nom;
-  cartel('NIVEL ' + (n + 1), N.nom.toUpperCase(), obj + (armasOn.length > antes && N.arma ? ' · arma nueva: ' + ARMAS[N.arma].n : ''));
+  cartel('NIVEL ' + (n + 1) + ' · ' + N.nom.toUpperCase(), ESCENAS[n % ESCENAS.length].n.toUpperCase(), obj + (armasOn.length > antes && N.arma ? ' · arma nueva: ' + ARMAS[N.arma].n : ''));
   if (N.arma && armasOn.length > antes){ arma = N.arma; }
   Au.sfx('oleada'); estado = 'juego'; pintarTodo();
 }
@@ -506,12 +581,12 @@ function iniciarOleada(){
   const antes = armasOn.length;
   if (oleada === 2) darArma('escopeta', false); if (oleada === 4) darArma('ametralladora', false); if (oleada === 6) darArma('cohetes', false);
   const nueva = armasOn.length > antes ? armasOn[armasOn.length - 1] : null; if (nueva) arma = nueva;
-  prepararEtapa();
+  prepararEtapa(); ponerEscena(oleada - 1); portalesFijos();
   const pool = POOL_SUP.slice(0, Math.min(POOL_SUP.length, 2 + Math.floor(oleada * 0.8)));
   const jefe = !!mut.jefes || oleada % 5 === 0, cant = jefe ? 0 : 5 + oleada * 2;
   plan = {tipo:jefe ? 'jefe' : 'limpiar', pool, ritmo:Math.max(0.6, 1.7 - oleada * 0.08), total:cant, porSalir:cant, tiempo:0, tTotal:0, tSpawn:2.6, hecho:false};
   if (jefe){ plan.jefe = aparecer('jefe', null, {vida:mut.jefes ? 16 + oleada * 8 : 24 + oleada * 3, invoca:6, nom:mut.jefes ? 'JEFE ' + oleada : 'JEFE', e:['😈','🧛','👿','🤡','👹'][(oleada - 1) % 5]}); plan.tSpawn = 6; }
-  cartel(desafio ? desafio.n.toUpperCase() : 'SUPERVIVENCIA', jefe ? '¡JEFE!' : 'OLEADA ' + oleada, nueva ? 'Arma nueva: ' + ARMAS[nueva].n : jefe ? '' : cant + ' bichos en camino');
+  cartel((desafio ? desafio.n.toUpperCase() : 'SUPERVIVENCIA') + ' · ' + ESCENAS[escenaIdx].n.toUpperCase(), jefe ? '¡JEFE!' : 'OLEADA ' + oleada, nueva ? 'Arma nueva: ' + ARMAS[nueva].n : jefe ? '' : cant + ' bichos en camino');
   Au.sfx('oleada'); estado = 'juego'; pintarTodo();
 }
 function etapaSuperada(){
@@ -549,7 +624,7 @@ function ofrecerMejora(titulo, seguir){
 const HUD_IDS = ['hud', 'radarBox', 'armas', 'der', 'arma'];
 function empezar(m, des){
   modo = m; desafio = des || null; mut = desafio ? desafio.mut : {}; tReloj = mut.reloj || 0;
-  document.body.classList.toggle('oscuro', !!mut.oscuro);
+  document.body.classList.toggle('oscuro', !!mut.oscuro); escenaIdx = -1;
   puntos = 0; puntosVis = 0; bajas = 0; tiros = 0; aciertos = 0; combo = 0; oleada = 0; granadas = 2; lento = 0;
   st = {cabezas:0, comboMax:0, t0:performance.now()};
   armasOn = ['pistola']; arma = 'pistola'; limpiar();
@@ -560,7 +635,7 @@ function empezar(m, des){
   medirCajas(); pedirDespierto();
   if (modo === 'campana') iniciarNivel(Math.min(camp.nivel || 0, NIVELES.length - 1));
   else { if (mut.arsenal) for (const a of ORDEN_ARMAS) darArma(a, false); iniciarOleada(); }
-  pista('apuntar', hayGiro ? 'Girá el celular para mover la mira y tocá la pantalla para disparar.' : 'Arrastrá el dedo para mirar y tocá para disparar.');
+  pista('apuntar', hayGiro ? 'Girá el celular para apuntar. También podés arrastrar el dedo para girar sin moverte. Tocá para disparar.' : 'Arrastrá el dedo para mirar y tocá para disparar.');
 }
 function ocultarJuego(){
   for (const id of HUD_IDS) $(id).hidden = true;
@@ -576,8 +651,8 @@ function terminar(gano){
     if (puntos > mejor) guardar(clave, puntos);
     det = (desafio ? desafio.n + ' · ' : 'Supervivencia · ') + 'oleada ' + oleada;
     rec = puntos > mejor ? '¡RÉCORD NUEVO!' : 'Tu récord: ' + mejor;
-  } else det = gano ? 'Campaña terminada: los 9 niveles' : 'Nivel ' + (nivel + 1) + ' · ' + NIVELES[nivel].nom;
-  $('finTit').textContent = gano ? (mut.reloj ? '¡TIEMPO!' : '¡CASA LIMPIA!') : 'TE AGARRARON';
+  } else det = gano ? 'Campaña terminada: los ' + NIVELES.length + ' niveles' : 'Nivel ' + (nivel + 1) + ' · ' + NIVELES[nivel].nom;
+  $('finTit').textContent = gano ? (mut.reloj ? '¡TIEMPO!' : (modo === 'campana' ? '¡CAYÓ EL REY!' : '¡SOBREVIVISTE!')) : 'TE AGARRARON';
   $('finDet').textContent = det; $('record').textContent = rec;
   $('stats').innerHTML = [[bajas, 'BAJAS'], [punt + '%', 'PUNTERÍA'], [st.cabezas, 'CABEZAS'], ['×' + st.comboMax, 'MEJOR RACHA']].map(x => '<div><b>' + x[0] + '</b><small>' + x[1] + '</small></div>').join('');
   $('bOtra').textContent = gano ? 'JUGAR DE NUEVO' : modo === 'campana' ? 'REINTENTAR' : 'OTRA VEZ';
@@ -590,9 +665,9 @@ function alMenu(){
   for (const id of ['fin', 'pausa', 'mejora', 'desafios', 'instalar']) $(id).hidden = true;
   document.body.classList.remove('oscuro');
   camp = leer('infierno_camp', {nivel:0, mejoras:[]});
-  $('campInfo').textContent = camp.nivel > 0 ? 'Seguir en el nivel ' + (camp.nivel + 1) + ' de 9' : '9 niveles, 3 jefes';
+  $('campInfo').textContent = camp.nivel > 0 ? 'Seguir en el nivel ' + (camp.nivel + 1) + ' de ' + NIVELES.length : NIVELES.length + ' escenarios, 3 jefes';
   $('supInfo').textContent = 'Oleadas sin fin · récord ' + leer('infierno_mejor', 0);
-  $('bReset').hidden = !(camp.nivel > 0); $('bPortales').hidden = !listo;
+  $('bReset').hidden = !(camp.nivel > 0); $('bPortales').hidden = true;
   $('menu').hidden = false;
 }
 
@@ -806,7 +881,8 @@ function cuadro(t){
 }
 
 // ================= sensores y toques =================
-let ori = null, hayGiro = false, yawM = 0, pitchM = 0;
+let ori = null, hayGiro = false, yawM = 0, pitchM = 0, yawOff = 0;
+const qOff = new THREE.Quaternion(), ejeYc = new THREE.Vector3(0, 1, 0);
 const zee = new THREE.Vector3(0, 0, 1), eu = new THREE.Euler(), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5));
 function onOri(e){ if (e.alpha === null && e.beta === null) return; ori = e; hayGiro = true; }
 function onMov(e){ const a = e.acceleration; if (!a || a.x === null) return; if (Math.hypot(a.x, a.y, a.z) > 4.5) tEsquive = performance.now(); }
@@ -815,14 +891,16 @@ function orientar(){
     const K = Math.PI / 180, ang = (screen.orientation ? screen.orientation.angle : (window.orientation || 0)) * K;
     eu.set((ori.beta || 0) * K, (ori.alpha || 0) * K, -(ori.gamma || 0) * K, 'YXZ');
     camera.quaternion.setFromEuler(eu).multiply(q1).multiply(q0.setFromAxisAngle(zee, -ang));
+    camera.quaternion.premultiply(qOff.setFromAxisAngle(ejeYc, yawOff));
   } else { eu.set(pitchM, yawM, 0, 'YXZ'); camera.quaternion.setFromEuler(eu); }
 }
 let px = 0, py = 0, movido = 0, abajo = false;
 const tap = $('tap');
 tap.addEventListener('pointerdown', e => { e.preventDefault(); abajo = true; px = e.clientX; py = e.clientY; movido = 0; if (hayGiro){ disparando = true; gatillo(); } });
 tap.addEventListener('pointermove', e => {
-  if (!abajo || hayGiro) return;
+  if (!abajo) return;
   const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY; movido += Math.abs(dx) + Math.abs(dy);
+  if (hayGiro){ yawOff += dx * 0.006; return; }
   yawM += dx * 0.005; pitchM = clamp(pitchM + dy * 0.005, -1.3, 1.3);
 });
 tap.addEventListener('pointerup', () => { if (abajo && !hayGiro && movido < 10) gatillo(); abajo = false; disparando = false; });
@@ -846,10 +924,6 @@ async function permisos(){
     if (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission) await DeviceMotionEvent.requestPermission().catch(() => {});
   } catch(e){ av.push('Sin sensor de movimiento: arrastrá el dedo para mirar.'); }
   addEventListener('deviceorientation', onOri); addEventListener('devicemotion', onMov);
-  try {
-    const sm = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:'environment'}, width:{ideal:1920}, height:{ideal:1080}}});
-    $('cam').srcObject = sm; await $('cam').play().catch(() => {});
-  } catch(e){ av.push('Sin cámara: se juega con fondo oscuro.'); }
   return av;
 }
 function calibrar(luego){
@@ -875,13 +949,13 @@ async function entrar(m, des){
   if (!listo){
     const av = await permisos(); listo = true;
     if (av.length) $('aviso').textContent = av.join(' ');
-    calibrar(() => empezar(m, des));
-  } else empezar(m, des);
+  }
+  empezar(m, des);
 }
 function pausar(){ if (estado !== 'juego') return; estado = 'pausa'; disparando = false; Au.musica(0); $('pausa').hidden = false; $('bSeguir').hidden = false; $('bSalir').textContent = 'Salir al menú'; $('pausaTit').textContent = 'PAUSA'; }
 $('bCamp').addEventListener('click', () => entrar('campana'));
 $('bSuperv').addEventListener('click', () => entrar('supervivencia'));
-$('bPortales').addEventListener('click', () => { Au.sfx('ui'); calibrar(null); });
+
 $('bDes').addEventListener('click', () => {
   Au.iniciar(); Au.sfx('ui');
   const c = $('listaDes'); c.innerHTML = '';
