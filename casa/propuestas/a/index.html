@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><title>La Banderola</title><meta name="theme-color" content="#111111">
+<link rel="preload" href="../comun/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../comun/comun.css?v=1">
+<script type="importmap">{"imports":{"three":"/casa-cuarto/lib/three.module.min.js"}}</script>
+<style>
+@font-face{font-family:Gloock;src:url(../comun/fonts/gloock-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Albert;src:url(../comun/fonts/albert-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--p:#fbfcfb;--t:#16241f;--s:#50605a;--r:#cf3420;--l:#d9cdf3;--m:#d3ebe0;--k:#f8c9c0;--mg:max(20px,5vw)}
+body{background:var(--p);color:var(--t);font:400 17px/1.6 Albert,system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.012em;margin:0;text-wrap:balance}
+a{color:inherit}:focus-visible{outline:2px solid var(--r);outline-offset:3px}
+.cab{display:flex;align-items:center;justify-content:space-between;padding:16px var(--mg)}.cab button,.cab a{background:none;border:0;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:9px;font-weight:550;padding:0}
+.marca svg{width:34px}.marca{font:400 22px/1 Gloock,serif}
+/* tapa */
+.tapa{overflow-x:clip}.tapa h1{font-size:min(16.6vw,300px);line-height:.86;text-align:center;padding:8px 0 .13em;letter-spacing:-.03em;white-space:nowrap}
+.tapa .foto{display:block;position:relative}.tapa .foto img{width:100%;aspect-ratio:16/9;max-height:78vh;object-fit:cover}
+.tapa .pie{display:grid;gap:14px 6vw;padding:26px var(--mg) 0}.tapa h2{font-size:clamp(34px,6.2vw,84px)}
+.lee{display:inline-flex;align-items:center;gap:10px;min-height:46px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--r);background:none;border-width:0 0 2px;padding:0}
+.est{color:var(--r);font-weight:600}
+/* notas */
+.notas{display:grid;gap:80px;padding:88px 0 96px}.nota{display:block;text-decoration:none;background:none;border:0;padding:0;text-align:left;width:100%}
+.nota img{width:100%;aspect-ratio:4/3;object-fit:cover}.nota .tx{padding:20px var(--mg) 0}.nota h2{font-size:clamp(34px,5.4vw,72px);margin:4px 0 12px}.nota p{margin:0;color:var(--s);max-width:36ch;font-size:18px}
+.prox{background:var(--l);padding:72px var(--mg) 80px}.prox h2{font-size:clamp(20px,2.4vw,28px);margin-bottom:26px}.prox button{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;background:none;border:0;border-top:1px solid rgba(22,36,31,.35);padding:18px 0;text-align:left}.prox button:last-child{border-bottom:1px solid rgba(22,36,31,.35)}
+.prox b{font:400 clamp(30px,6vw,78px)/1.02 Gloock,serif;letter-spacing:-.015em}.prox .ic{width:30px;height:30px}
+.fin{padding:64px var(--mg) 72px;background:var(--t);color:var(--p);display:grid;gap:22px}.fin h2{font-size:clamp(32px,5vw,64px)}.fin .lee{color:var(--p)}
+/* nota interior */
+.ap img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:52% 50%}.ap .tt{padding:28px var(--mg) 0;display:grid;gap:18px}.ap h1{font-size:clamp(46px,9.6vw,150px);line-height:.92}.baj{font:400 clamp(22px,2.6vw,32px)/1.3 Gloock,serif;max-width:26em;margin:0}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 20px;padding:64px var(--mg)}.nums dt{color:var(--s)}.nums dd{margin:0;font:400 clamp(30px,3.7vw,60px)/1 Gloock,serif;white-space:nowrap}.nums div:nth-child(3){grid-column:1/-1}
+.blo{padding:64px var(--mg)}.blo h2{font-size:clamp(32px,4.8vw,62px);margin-bottom:20px}.blo p{max-width:60ch}
+.menta{background:var(--m)}.rosa{background:var(--k)}.lila{background:var(--l)}
+.par{list-style:none;margin:0;padding:0}.par li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-top:1px solid rgba(22,36,31,.22)}.par b{font-weight:600}.par span{color:var(--s);grid-column:1}.par em{font:400 22px/1.2 Gloock,serif;font-style:normal;grid-row:1;grid-column:2}
+.dib{width:100%;margin:10px 0 28px}.muestras{margin:8px 0 22px}.muestras [aria-pressed=true] span{border-bottom:2px solid var(--r)}.mt{font-weight:600;margin:0}
+.abre3d{background:var(--t);color:var(--p);border:0;min-height:52px;padding:0 24px;font-weight:600}
+.gal{display:flex;gap:14px;overflow-x:auto;padding:0 var(--mg) 8px;scroll-snap-type:x proximity}.gal figure{margin:0;flex:0 0 min(74vw,340px);scroll-snap-align:center}.gal img{width:100%;aspect-ratio:3/4;object-fit:cover}figcaption{color:var(--s);font-size:15px;padding-top:8px}
+.com{border-top:1px solid rgba(22,36,31,.25);padding:16px 0}.com p{font:400 21px/1.35 Gloock,serif}.com-0{color:var(--s)}.com-form textarea{border:0;border-bottom:1px solid var(--t);background:transparent;padding:10px 0;margin-top:4px}.quienes button{border:0;background:none;padding:10px 0;margin-right:14px;font:400 22px/1 Gloock,serif;opacity:.65;border-bottom:2px solid transparent}.quienes [aria-pressed=true]{opacity:1;border-color:var(--r)}.com-env{border:0;background:var(--t);color:var(--p);min-height:48px;padding:0 20px;font-weight:600}
+.pasa{display:grid}.pasa button{position:relative;border:0;padding:0;background:var(--t);color:#fff;text-align:left}.pasa img{width:100%;height:44vh;min-height:280px;object-fit:cover;filter:brightness(.52)}.pasa span{position:absolute;inset:auto var(--mg) 28px}.pasa b{display:block;font:400 clamp(34px,5vw,64px)/1 Gloock,serif}
+.pasa .sin{height:44vh;min-height:280px;background:var(--r)}
+/* materiales */
+.franja{display:grid;grid-template-columns:1fr;border:0;padding:0;width:100%;text-align:left;background:none}.franja i{display:block;height:116px;background-size:200px}.franja div{padding:10px var(--mg) 22px;display:flex;justify-content:space-between;gap:14px;align-items:baseline}.franja b{font:400 clamp(24px,3vw,40px)/1.1 Gloock,serif}.franja span{color:var(--s);text-align:right;font-size:15px}
+.ver{display:grid;gap:34px}.ver article{border-top:1px solid rgba(22,36,31,.3);padding-top:16px}.ver h3{font-size:30px;margin-bottom:2px}.ver button{margin-top:6px}
+#indice{border:0;padding:0;width:100%;max-width:none;height:100dvh;max-height:none;background:var(--r);color:#fff}#indice::backdrop{background:none}#indice .cab{color:#fff}#indice ol{list-style:none;margin:0;padding:0 var(--mg) 40px}#indice li button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 0;font:400 clamp(27px,4.2vw,46px)/1.08 Gloock,serif}#indice small{font:500 15px/1 Albert;opacity:.9;margin-left:8px}#indice :focus-visible{outline-color:#fff}
+.dos{display:grid;gap:44px}
+@media(min-width:860px){.tapa .pie{grid-template-columns:7fr 4fr;align-items:end}
+.nota.x1 img{aspect-ratio:21/9}.nota.x2,.nota.x3{display:grid;grid-template-columns:7fr 5fr;align-items:end}.nota.x2 img,.nota.x3 img{aspect-ratio:5/4}.nota.x3{grid-template-columns:5fr 7fr}.nota.x3 .im{order:2}.nota.x3 .tx{padding:0 48px 0 var(--mg)}.nota.x2 .tx{padding-left:48px}
+.ap img{aspect-ratio:16/9;max-height:84vh}.ap .tt{grid-template-columns:7fr 5fr;gap:5vw;align-items:end;padding-top:40px}.nums{grid-template-columns:repeat(4,auto);justify-content:space-between;padding:90px var(--mg)}.nums div:nth-child(3){grid-column:auto}
+.dos{display:grid;grid-template-columns:7fr 5fr;gap:6vw;align-items:start}.blo{padding:96px var(--mg)}.gal{overflow:visible}.gal figure{flex:1}.gal figure:nth-child(2){margin-top:70px}.gal figure:nth-child(3){margin-top:26px}.pasa{grid-template-columns:1fr 1fr}
+.franjas{display:grid;grid-template-columns:repeat(6,1fr)}.franja{grid-column:span 2}.franja:nth-child(5n+1),.franja:nth-child(5n+2){grid-column:span 3}.franja i{height:230px}.franja div{padding:12px 24px 34px;flex-direction:column;gap:2px}.franja span{text-align:left}.ver{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:no-preference){.nota img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.nota .im{overflow:hidden}.nota:hover img{transform:scale(1.025)}#indice[open]{animation:ab .32s cubic-bezier(.2,.8,.2,1)}@keyframes ab{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}}
+</style></head><body><main id="app"></main>
+<dialog id="indice" aria-label="Sumario"></dialog>
+<script src="../comun/ic-light.js?v=1"></script><script src="../comun/datos.js?v=1"></script><script src="../comun/comun.js?v=1"></script>
+<script>
+const LOGO='<svg viewBox="0 0 68 44" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M2 42V24C10 9 22 2 34 2s24 7 32 22v18z"/><path d="M24 42V4M44 42V4M2 26h64"/></svg>';
+const cab=(home)=>`<header class="cab">${home?`<span></span>`:`<a class="marca" href="#portada" aria-label="La Banderola, volver a la portada">${LOGO}La Banderola</a>`}<button type="button" data-ind>${ic('list')}Sumario</button></header>`;
+const act=PROYECTOS.filter(p=>p.est!=='pronto'),pro=PROYECTOS.filter(p=>p.est==='pronto');
+const orden=['chicas','cocina','escalera','terraza','entrepiso'].map(i=>act.find(p=>p.img===i));
+const est=p=>`<span class="est">${ESTADOS[p.est]}</span>`;
+const pasa=id=>`<nav class="pasa" aria-label="Pasar la página">${[[-1,'Página anterior'],[1,'Página siguiente']].map(([d,t])=>{const p=sigue(id,d);return `<button data-abre="${p.id}">${p.img?foto(p.img,'',{s:'50vw'}):'<div class="sin"></div>'}<span>${t}<b>${p.n}</b></span></button>`}).join('')}</nav>`;
+arranca('a',{
+portada:()=>`${cab(1)}<section class="tapa"><h1>La Banderola</h1><button class="nota foto" data-abre="sum">${foto('sum','El SUM con el mueble de TV terminado',{e:1})}</button><div class="pie"><h2>Un mueble largo para juntarse</h2><div><p style="margin:0 0 6px">${P('sum').f} ${est(P('sum'))}</p><button class="lee" data-abre="sum">Leer el proyecto ${ic('arrow-right')}</button></div></div></section>
+<section class="notas">${orden.map((p,i)=>`<button class="nota x${[1,2,3,2,3][i]}" data-abre="${p.id}"><div class="im">${foto(p.img,p.n,{s:'(min-width:860px) 60vw,100vw'})}</div><div class="tx">${est(p)}<h2>${p.n}</h2><p>${p.f}</p></div></button>`).join('')}</section>
+<section class="prox"><h2>En los próximos números</h2>${pro.map(p=>`<button data-abre="${p.id}"><b>${p.n}</b>${ic('arrow-right')}</button>`).join('')}</section>
+<section class="fin"><h2>La paleta de la casa, junta en un solo lugar</h2><div><a class="lee" href="#materiales">Ver materiales y versiones ${ic('arrow-right')}</a></div></section>`,
+proyecto:()=>`${cab()}<article><header class="ap">${foto('sum','El SUM con el mueble de TV terminado',{e:1})}<div class="tt"><h1>Un mueble largo para juntarse</h1><div><b>${P('sum').n}</b>, 2.º piso · ${est(P('sum'))}<p class="baj">${SUMDET.bajada}</p></div></div></header>
+<dl class="nums">${SUMDET.med.map(m=>`<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join('')}</dl>
+<section class="blo menta"><div class="dos"><div><h2>Pieza por pieza</h2><div id="dib"></div><p class="mt">Tapa y estante</p>${muestras('top',TAPAS)}<p class="mt">Frentes</p>${muestras('fr',FRENTES)}<div data-3d></div></div><div><ul class="par">${SUMDET.partes.map(p=>`<li><b>${p[0]}</b><em>${p[1]}</em><span>${p[2]}</span></li>`).join('')}</ul></div></div></section>
+<section class="blo"><div class="dos"><div>${antes('sum-hoy','sum-final')}</div><div><h2>De hoy a terminado</h2><p>Deslizá sobre la foto para comparar. Es un montaje sobre la foto real, con las medidas del plano.</p><h3 style="font-size:28px;margin:34px 0 6px">Lo que falta definir</h3><ul class="par">${SUMDET.falta.map(f=>`<li><b>${f}</b></li>`).join('')}</ul></div></div></section>
+<div class="gal">${SUMDET.fotos.map(f=>`<figure>${foto(f[0],f[1])}<figcaption>${f[1]}</figcaption></figure>`).join('')}</div>
+<section class="blo"><div class="dos"><div><h2>Opciones</h2><ul class="par">${SUMDET.ops.map(o=>`<li><b>${o[0]}</b><em>${o[1]}</em></li>`).join('')}</ul></div><div><h2>Presupuesto</h2><p>Todavía no hay presupuestos cargados para este mueble.</p><a class="lee" href="${SUMDET.pdf}">PDF para el carpintero ${ic('arrow-down')}</a></div></div></section>
+<section class="blo rosa"><h2>Cartas de lectores</h2><div data-com="${SUMDET.sec}" data-ph="Por ejemplo: prefiero la tapa más clara"></div></section>${pasa('sum')}</article>`,
+pronto:p=>`${cab()}<article><header class="ap">${p.img?foto(p.img,p.n,{e:1}):''}<div class="tt"><h1>${p.n}</h1><div><span class="est">En un próximo número</span><p class="baj">${p.f}</p></div></div></header>
+<section class="blo"><div class="dos"><div><h2>Lo que ya sabemos</h2><p>${p.hoy}</p><ul class="par">${p.med.map(m=>`<li><b>${m[0]}</b><em>${m[1]}</em><span>${ORIGEN[m[2]]}</span></li>`).join('')}</ul></div><div><h2>Para arrancar</h2><ul class="par">${p.falta.map(f=>`<li><b>${f}</b></li>`).join('')}</ul></div></div></section>
+<section class="blo lila"><h2>¿Qué te imaginás acá?</h2><div data-com="Idea · ${p.n}" data-lb="Tu idea" data-ph="Una frase alcanza" data-v="Todavía no hay ideas anotadas."></div></section>${pasa(p.id)}</article>`,
+materiales:()=>`${cab()}<section class="blo" style="padding-bottom:44px"><h1 style="font-size:clamp(46px,9vw,140px)">La paleta de la casa</h1><p class="baj" style="margin-top:20px">Lo que elegimos en un proyecto queda disponible para todos los demás.</p></section>
+<div class="franjas">${MATERIALES.map(m=>`<div class="franja"><i style="${tex(m.id)}"></i><div><b>${m.n}</b><span>${m.e}${m.uso.length?' · '+m.uso.map(u=>P(u).n).join(', '):''}</span></div></div>`).join('')}</div>
+<section class="blo menta"><h2>Versiones</h2><p>Así se van a ver las versiones guardadas. Estas tres son de ejemplo.</p><div class="ver">${VERSEJ.map((v,i)=>`<article>${muebleSVG({top:v.top,fr:v.fr,cotas:0,pared:0})}<h3>${v.n}</h3><span>${v.q} · ${P(v.p).n}</span><br><button class="lee" data-ver="${i}">Abrir esta versión ${ic('arrow-right')}</button></article>`).join('')}</div></section>
+<section class="blo"><div class="dos"><h2>Una medida, un solo dato</h2><ul class="par">${COTAS.map(c=>`<li><b>${c[0]}</b><em>${c[1]}</em><span>${ORIGEN[c[2]]}</span></li>`).join('')}</ul></div></section>
+<section class="fin"><h2>Volver a los proyectos</h2><div><a class="lee" href="#portada">Ir a la portada ${ic('arrow-right')}</a></div></section>`,
+listo:(p,m)=>{const d=$('#dib',m);if(d)d.innerHTML=muebleSVG({...SEL})}});
+addEventListener('sel',()=>{const d=$('#dib');if(d)d.innerHTML=muebleSVG({...SEL})});
+const I=$('#indice');I.innerHTML=`<div class="cab"><span class="marca">${LOGO}</span><button type="button" data-cierra>${ic('x')}Cerrar</button></div><ol>${PROYECTOS.map(p=>`<li><button data-abre="${p.id}">${p.n}<small>${ESTADOS[p.est]}</small></button></li>`).join('')}<li><button data-ir="materiales">Materiales y versiones</button></li><li><button data-ir="portada">Portada</button></li></ol>`;
+document.addEventListener('click',e=>{if(e.target.closest('[data-ind]'))I.showModal();if(e.target.closest('#indice button'))I.close();const r=e.target.closest('[data-ir]');if(r)ir(r.dataset.ir);const v=e.target.closest('[data-ver]');if(v){const x=VERSEJ[v.dataset.ver];elige('top',x.top);elige('fr',x.fr);ir('proyecto')}},true);
+</script></body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><title>Elegir el diseño de la página de la casa</title><meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="comun/comun.css?v=1">
+<style>
+@font-face{font-family:Schib;src:url(comun/fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--bar:0px;--t:#171717;--s:#5a5a5a;--e:#c4205a;--mg:max(16px,4vw)}
+body{background:#fff;color:var(--t);font:400 17px/1.5 Schib,system-ui,sans-serif;padding-bottom:96px}h1,h2,h3{margin:0;font-weight:750;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}:focus-visible{outline:3px solid var(--e);outline-offset:3px}
+header{padding:36px var(--mg) 8px}h1{font-size:clamp(34px,5.4vw,68px);max-width:16ch}header p{max-width:56ch;color:var(--s);margin:14px 0 0}
+.qu{padding:22px var(--mg) 0}.qu p{margin:0 0 8px;font-weight:650}.quienes button{border:2px solid var(--t);background:#fff;border-radius:10px;min-height:48px;padding:0 26px;font-weight:700}.quienes [aria-pressed=true]{background:var(--t);color:#fff}
+.abre{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:26px var(--mg) 0}.abre a{text-decoration:none;color:#fff;border-radius:14px;padding:16px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;line-height:1.1}.abre b{font-size:20px;letter-spacing:-.02em}.abre span{display:flex;justify-content:space-between;align-items:center;font-weight:550;font-size:15px}
+.va{background:#cf3420}.vb{background:#0c6a4d}.vc{background:#2a1238}.vd{background:#1d6556}.abre .vb{background:#cdbcf3;color:#141414}
+section.pa{padding:52px 0 0}.pa h2{font-size:clamp(26px,3.4vw,42px);padding:0 var(--mg)}.fila{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px;padding:18px var(--mg) 0}
+.op{min-width:0}.op a{display:block;border:1px solid #d4d4d4;border-radius:14px;overflow:hidden;position:relative}.op img{width:100%;aspect-ratio:390/700;object-fit:cover;object-position:top}
+.op label{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;line-height:1.15;font-weight:600}.op input{width:26px;height:26px;margin:0;flex:none;accent-color:var(--e)}.op:has(input:checked) a{outline:5px solid var(--e);outline-offset:-1px}
+.vo{padding:56px var(--mg) 0;display:grid;gap:34px}.vo h2{font-size:clamp(26px,3.4vw,42px);margin-bottom:14px}.vo textarea{width:100%;border:2px solid var(--t);border-radius:10px;padding:12px;font-size:16px;margin-top:6px}
+.bt,.com-env{border:0;border-radius:10px;background:var(--e);color:#fff;font-weight:700;min-height:54px;padding:0 24px;margin-top:12px}.com-env{background:var(--t);min-height:48px;margin:0}
+.vt{border-top:2px solid var(--t);padding:14px 0}.vt b{font-size:20px}.vt ul{margin:8px 0 0;padding:0;list-style:none}.vt li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.vt li span{color:var(--s)}.com{border-top:1px solid #d4d4d4;padding:12px 0}.com-form textarea{border:2px solid var(--t);border-radius:10px;padding:12px}
+.pie{position:fixed;left:0;right:0;bottom:0;background:#171717;color:#fff;display:flex;align-items:center;gap:14px;padding:12px var(--mg);z-index:30}.pie p{margin:0;flex:1;line-height:1.25;font-size:15px}.pie a{background:#fff;color:#171717;text-decoration:none;font-weight:700;border-radius:9px;min-height:44px;display:grid;place-items:center;padding:0 18px}
+@media(min-width:900px){.abre{grid-template-columns:repeat(4,1fr)}.fila{grid-template-columns:repeat(4,1fr);gap:26px}.vo{grid-template-columns:1fr 1fr;gap:6vw}}
+</style></head><body>
+<header><h1>Elijan cómo va a ser la página de la casa</h1><p>Hay cuatro propuestas. Cada una tiene las mismas cuatro pantallas y se puede recorrer entera. Pueden elegir la portada de una y la página de proyecto de otra.</p></header>
+<div class="qu"><p>¿Quién vota?</p><div id="qu"></div></div><nav class="abre" aria-label="Recorrer las propuestas"></nav><div id="pas"></div>
+<div class="vo" id="votar"><div><h2>Mi voto</h2><label for="cv">¿Algo que cambiarías? (opcional)</label><textarea id="cv" rows="3" placeholder="Por ejemplo: me gusta C, pero con las fotos más grandes"></textarea><button class="bt" id="env">Enviar mi voto</button><p id="ev" role="status"></p></div><div><h2>Cómo viene la votación</h2><div id="res"></div></div>
+<div><h2>Comentarios</h2><div data-com="Propuestas de diseño" data-ph="Lo que quieran decir sobre las propuestas"></div></div></div>
+<div class="pie"><p id="cu"></p><a href="#votar">Votar</a></div>
+<script src="comun/ic-regular.js?v=1"></script><script src="comun/datos.js?v=1"></script><script src="comun/comun.js?v=1"></script>
+<script>
+const S='Propuestas de diseño',PR={portada:'¿Qué portada?',proyecto:'¿Qué página de proyecto?',pronto:'¿Qué página de Próximamente?',materiales:'¿Qué página de materiales y versiones?'},V=Object.keys(VARS);
+let E=LS.j('cp_voto',{});
+$('.abre').innerHTML=V.map(k=>`<a class="v${k}" href="${k}/"><b>${k.toUpperCase()}. ${VARS[k].n}</b><span>${VARS[k].t}${ic('arrow-right')}</span></a>`).join('');
+$('#pas').innerHTML=Object.keys(PR).map((p,i)=>`<section class="pa"><h2>${PR[p]}</h2><div class="fila" role="radiogroup" aria-label="${PR[p]}">${V.map(k=>`<div class="op"><a href="${k}/#${p}" aria-label="Abrir ${PANT[p]} de ${VARS[k].n}"><img src="comun/mini/${k}-${p}.webp?v=1" alt="${PANT[p]} de ${VARS[k].n}" ${i?'loading="lazy"':''} width="390" height="700"></a><label><input type="radio" name="${p}" value="${k}" ${E[p]===k?'checked':''}>${k.toUpperCase()}. ${VARS[k].n}</label></div>`).join('')}</div></section>`).join('');
+const cu=()=>{const n=Object.keys(PR).filter(p=>E[p]).length;$('#cu').textContent=n===4?'Ya elegiste las cuatro. Falta enviar el voto.':n?`Elegiste ${n} de 4`:'Tocá una imagen para abrirla y el círculo para elegirla'};
+$('#pas').addEventListener('change',e=>{E[e.target.name]=e.target.value;LS.s('cp_voto',JSON.stringify(E));cu()});
+const cv=$('#cv');cv.value=LS.g('cp_voto_c')||'';cv.oninput=()=>LS.s('cp_voto_c',cv.value);
+$('#env').onclick=async()=>{const e=$('#ev');if(!GUARDADO.yo){e.textContent='Elegí primero quién vota, arriba de todo: Marce o Euge';return}if(!Object.keys(PR).some(p=>E[p])){e.textContent='Elegí al menos una pantalla';return}
+ const t='VOTO '+Object.keys(PR).filter(p=>E[p]).map(p=>`${PANT[p]}: ${E[p].toUpperCase()} ${VARS[E[p]].n}`).join(' · ')+(cv.value.trim()?' · Comentario: '+cv.value.trim():'');e.textContent='Enviando…';$('#env').disabled=true;const f=await GUARDADO.agrega(S,t);$('#env').disabled=false;
+ e.textContent=f?'Sin conexión. Tu voto quedó guardado acá y se envía solo cuando vuelva.':'Voto enviado. Si cambiás de idea, votá de nuevo y vale el último.';if(!f)$('#cu').textContent='Voto enviado'};
+const res=()=>{$('#qu').innerHTML=quien();$('#res').innerHTML=['Marce','Euge'].map(q=>{const L=GUARDADO.de(S).filter(o=>o.q===q&&/^VOTO /.test(o.t)),o=L[L.length-1];if(!o)return `<div class="vt"><b>${q}</b><p style="margin:4px 0 0">Todavía no votó</p></div>`;const[a,c]=o.t.slice(5).split(' · Comentario: ');return `<div class="vt"><b>${q}</b> <span style="color:var(--s)">${esc(o.f)}</span><ul>${a.split(' · ').map(x=>{const[p,v]=x.split(': ');return `<li><span>${esc(p)}</span>${esc(v||'')}</li>`}).join('')}</ul>${c?`<p style="margin:6px 0 0">${esc(c)}</p>`:''}</div>`}).join('')};
+GUARDADO.oye.push(res);comentarios($('[data-com]'));res();cu();GUARDADO.cargar().then(()=>GUARDADO.manda());setInterval(()=>document.hidden||GUARDADO.cargar(),60000);
+</script></body></html>
