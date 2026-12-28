@@ -48,7 +48,7 @@ a.gr{text-decoration:none;display:inline-flex;align-items:center}.gr.g2{backgrou
 @media(max-width:480px){h1 span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}#gal .dib{height:98px}#gal .tx{font-size:.84rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{@page{size:A4;margin:12mm}html,body{display:block;height:auto;overflow:visible;background:#fff;font-size:11pt}header,.lienzo,#tira,.nav,dialog,.pan:not(#p-pla),.noimp,#aviso{display:none!important}main{overflow:visible}#p-pla{display:block!important;padding:0;max-width:none}.solo{display:block}#foto{width:100%;max-height:95mm;object-fit:contain}figure{break-inside:avoid;padding:0}figure svg{max-height:118mm}tr{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-.gcu{border:4px solid #b9cbc5;border-radius:12px;background:#b9cbc5;display:flex;flex-direction:column;gap:4px;margin:8px 0;overflow:hidden}.gf{display:flex;gap:4px;flex:none}.gf>button{border:0;font-weight:700;font-size:.86rem;min-width:0;padding:4px 6px}.gf .ga,.gf .gp{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:7px;}.gf .ga{background:#fffaf0}.gf .ga svg{height:22px;width:27px;flex:none}.gf .gp{background:#a9dccd;position:relative}.gf .gp i{width:5px;height:22px;border-radius:4px;background:#8a6a35;flex:none}.gf .gh{flex:0 0 74px;background:#e2f2ec;font-weight:800;border-radius:0 6px 6px 0}.gf.on .gh{background:var(--teal);color:#fff}.gf button:disabled{color:inherit;cursor:default}
+#p-opc:not([hidden]){display:flex;flex-direction:column}#gal{flex:1;min-height:0}.dn{padding:0 14px 8px;flex:none}.dn b{display:block;margin-bottom:6px}.dn .seg{flex-wrap:nowrap}.dn button{flex:1}#gal .op.an{flex-basis:236px}@media(max-width:480px){.dn b{position:absolute;clip-path:inset(50%)}#gal{min-height:225px}#gal .an .dib{height:84px}}@media(min-width:900px),(orientation:landscape) and (max-height:520px){#p-opc:not([hidden]){display:block}.dn{padding:0 0 12px}}.gcu{border:4px solid #b9cbc5;border-radius:12px;background:#b9cbc5;display:flex;flex-direction:column;gap:4px;margin:8px 0;overflow:hidden}.gf{display:flex;gap:4px;flex:none}.gf>button{border:0;font-weight:700;font-size:.86rem;min-width:0;padding:4px 6px}.gf .ga,.gf .gp{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:7px;}.gf .ga{background:#fffaf0}.gf .ga svg{height:22px;width:27px;flex:none}.gf .gp{background:#a9dccd;position:relative}.gf .gp i{width:5px;height:22px;border-radius:4px;background:#8a6a35;flex:none}.gf .gh{flex:0 0 74px;background:#e2f2ec;font-weight:800;border-radius:0 6px 6px 0}.gf.on .gh{background:var(--teal);color:#fff}.gf button:disabled{color:inherit;cursor:default}
 .gf:has(button:nth-child(5)) span,.gf:has(button:nth-child(4)) .ga svg,.gf:has(button:nth-child(4)) .gp i{display:none}.gf:has(button:nth-child(5)) .ga svg,.gf:has(button:nth-child(5)) .gp i{display:block}.gpi{background:#eef3f1;text-align:center;font-weight:700;font-size:.86rem;padding:8px;color:var(--sua)}
 .gba{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#eef7f4;border-radius:12px;padding:10px}.gba b{margin-right:auto}.gba .seg{flex:1 1 100%}.gba button:disabled{opacity:.4}.paso output{min-width:52px;text-align:center;font-weight:800;font-size:1.02rem}.gri .bs{margin:8px 0}.gri .bs .gr{flex:1 1 150px;padding:9px 10px}
 #globo{position:absolute;z-index:5;display:flex;align-items:center;gap:8px;border:0;border-radius:99px;background:#c94a3d;color:#fff;font-weight:800;font-size:1rem;min-height:50px;padding:8px 20px 8px 16px;box-shadow:0 6px 20px rgba(20,40,36,.4);max-width:calc(100% - 16px)}#globo svg{width:22px;height:22px;flex:none}#c{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -71,7 +71,7 @@ a.gr{text-decoration:none;display:inline-flex;align-items:center}.gr.g2{backgrou
 <div class="lienzo"><canvas id="c" aria-label="Cuarto en 3D. Doble click en una parte para editarla; en el celular, mantenela apretada"></canvas><div id="sin3d" hidden></div>
 <div class="arr"><button type="button" id="estado"></button><button type="button" id="abrir" aria-pressed="false" aria-label="Abrir o cerrar cajones y puertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v7H4zM2 13h20v8H2zM10 6.500h4M10 17h4"/></svg><span>Abrir</span></button><button type="button" id="undo" class="ic" aria-label="Deshacer" title="Deshacer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4L3 9l5 5M3 9h11a6 6 0 0 1 0 12h-4"/></svg></button><button type="button" id="grande" class="ic" aria-pressed="false" aria-label="Agrandar la imagen" title="Agrandar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div>
 <div class="vs"><button type="button" data-v="frente">Frente</button><button type="button" data-v="cocinita">Cocinita</button><button type="button" data-v="todo">Todo</button><button type="button" data-v="costado">Costado</button><button type="button" data-v="planta">Planta</button></div></div>
-<main><section class="pan" id="p-opc"><div id="gal"></div></section>
+<main><section class="pan" id="p-opc"><div class="dn"><b>¿En qué pared va el escritorio?</b><div class="seg" id="donde" role="group" aria-label="Pared del escritorio"></div></div><div id="gal"></div></section>
 <section class="pan" id="p-dis" hidden><div id="partes"></div><div id="secs"></div></section>
 <section class="pan" id="p-pla" hidden><div class="solo"><h2 id="ptit"></h2><img id="foto" alt=""></div><h2 class="noimp">Para el carpintero</h2><div class="bs noimp"><button type="button" class="gr r" id="pdf">Bajar el proyecto en PDF</button></div><p class="nota noimp">Vistas en 3D, planos a escala, cada cuerpo con sus medidas, fotos del lugar, lista de piezas y materiales.</p><div id="pl"></div></section>
 <section class="pan" id="p-ide" hidden><div id="lista"></div><div class="bs"><button type="button" class="gr l" id="cop">Copiar link de la que está en pantalla</button></div></section></main>
@@ -1891,6 +1891,8 @@ const grTxt=g=>{const T=g.F.map(q=>q.c.every(c=>c==='p')?'con puerta':q.c.every(
 // Diseño del escritorio: de los parámetros salen las piezas, y de las piezas el 3D, los planos, los controles y el despiece.
 // Coordenadas del mueble principal: x desde el contramarco hacia la ventana, y desde el piso, z desde la pared hacia el cuarto.
 const HUECO=1.92,LIBRE_COC=1.44,VENT=1.374,E=0.018;
+// el escritorio también puede ir en la pared del fondo, donde hoy está la cama: 3,44 m de la ventana al placard
+const FONDO=3.44,VENTF=1.313,esF=d=>d.pa==='fondo',CAMA={w:1,gap:.15,marco:.03};
 const COL={blanco:['Blanco','#f7f5f0'],roble:['Roble claro','#d9b98c'],pino:['Pino','#e3c48f'],nogal:['Nogal','#8d6245'],gris:['Gris claro','#cfd3d2'],
  rosa:['Rosa','#f2bcc6'],coral:['Coral','#f0917b'],lila:['Lila','#c9b6e4'],agua:['Verde agua','#a9dccd'],salvia:['Salvia','#a3b899'],durazno:['Durazno','#f8cfa9'],mix:['Combinados','']};
 const MIX=['rosa','agua','lila','durazno'];
@@ -1901,7 +1903,7 @@ const BASE={t:.13,tope:1,ancho:1.78,alto:.75,prof:.60,esp:.025,apoyo:'placa',
  ele:0,lz:1.30,lp:.50,lc:0,
  coc:0,ow:.46,oh:1.83,op:.40,on:4,ot:'abierto',
  ca:1,cm:0,cx:.34,cz:2.12,cr:3,si:1,sa:0,sx:2.55,sz:3.218,sr:2,
- cu:'blanco',ta:'roble',fr:'mix',sillas:1,ag:'',kg:'',og:''};
+ cu:'blanco',ta:'roble',fr:'mix',sillas:1,ag:'',kg:'',og:'',pa:'puerta',cam:'punta',cl:2};
 const mix=o=>Object.assign({},BASE,o);
 const MODELOS=[
  ['La idea de Euge','Una columna al lado del escritorio y la otra donde hoy está la cocinita.',{col:'ventana',coc:1,caj:'centro',cw:.28,cn:3,kw:.36}],
@@ -1917,14 +1919,30 @@ const MODELOS=[
  ['Mesa amplia','Más profunda, patas metálicas y las columnas en la cocinita.',{prof:.70,apoyo:'metal',caj:'centro',cn:4,coc:2,fr:'salvia'}],
  ['El más simple','Tapa, cajonera y dos estantes. El más económico.',{caj:'centro',cn:3,arr:'estantes',an:2,fr:'blanco'}]
 ].map(m=>({n:m[0],t:m[1],d:mix(m[2])}));
+const F_=(n,t,o)=>({n,t,d:mix(Object.assign({pa:'fondo',tope:0,ancho:2.84,prof:.65,esp:.036,caj:'centro',cw:.45,cn:4},o))});
+const MODF=[
+ F_('Mesa grande para las dos','2,84 m con cajonera al medio: más de un metro para cada una.',{arr:'estantes',an:2,ay:1.35,ap:.26}),
+ F_('Una columna de cada lado','Escritorio al medio, columnas en las puntas y puente con puertas arriba.',{col:'ambas',kw:.44,kh:2.05,kp:.42,kt:'mixto',cw:.36,arr:'mixto',ay:1.33,ah:.72,ag:'aaa/ppp'}),
+ F_('Biblioteca de punta a punta','Dos hileras de libros en todo el largo y cajones en las puntas.',{caj:'puntas',cw:.42,arr:'biblio',ay:1.33,ah:.72,ag:'aaaaaa/aaaaaa'}),
+ F_('Estantes y puertas','Lo de todos los días a la vista, lo demás guardado.',{caj:'puntas',cw:.42,arr:'mixto',ay:1.33,ah:.96,ap:.30,ag:'aaaaa/pappa/ppppp',fr:'agua'}),
+ F_('Tres cajoneras','Una para cada una y otra al medio para compartir.',{caj:'tres',cw:.38,arr:'estantes',an:1,ay:1.35,ap:.26,ta:'roble',cu:'blanco'}),
+ F_('Pared completa','De la ventana al placard, con columna en la esquina. El que más guarda.',{tope:1,col:'ventana',kw:.50,kh:2.33,kp:.40,kt:'mixto',caj:'puerta',cw:.45,arr:'mixto',ay:1.33,ah:1.0,ap:.32,ag:'aaaaaa/pppppp/pppppp',fr:'blanco'}),
+ F_('En L con la ventana','Un puesto contra la pared y otro mirando afuera.',{ancho:2.60,ele:1,lz:1.25,lp:.55,lc:1,caj:'puerta',cw:.45,arr:'estantes',an:2,ay:1.35}),
+ F_('Mesa profunda','0,80 m de fondo: entran pantalla, cuadernos y codos.',{prof:.80,ancho:2.70,apoyo:'metal',cw:.45,fr:'salvia',arr:'estantes',an:1,ay:1.40}),
+ F_('Flotante','Colgado de la pared, sin patas. El piso queda libre para jugar.',{apoyo:'flota',caj:'puntas',cw:.42,cn:2,arr:'estantes',an:2,ay:1.35,fr:'durazno'}),
+ F_('Arte y manualidades','Panel perforado en todo el largo, repisa y dos cajoneras.',{caj:'puntas',cw:.42,fondo:'perforado',ay:1.45,arr:'estantes',an:1,ap:.22,fr:'coral'})
+];
 const r3=v=>Math.round(v*1000)/1000;
 const f=v=>{let s=(Math.round(v*1000)/1000).toFixed(3);if(s.endsWith('0'))s=s.slice(0,-1);return s.replace('.',',');};
-const anchoMax=d=>r3(HUECO-d.t-.01);
+const anchoMax=d=>esF(d)?r3(FONDO-.02):r3(HUECO-d.t-.01);
+// lugar de la cama en planta: x desde la pared de la ventana, z desde la de la puerta
+const camaR=d=>!esF(d)?{x0:0,x1:2,z0:3.018,z1:4.018}:d.cam==='largo'?{x0:0,x1:d.cl,z0:CAMA.marco,z1:CAMA.marco+CAMA.w}:{x0:CAMA.gap,x1:CAMA.gap+CAMA.w,z0:0,z1:d.cl};
 function normal(d){d=Object.assign({},BASE,d);const M=anchoMax(d);if(d.tope||d.ancho>M)d.ancho=M;
  if(d.ele&&(d.col==='ventana'||d.col==='ambas'))d.col=d.col==='ambas'?'puerta':'no';
- if(d.ele)d.lz=Math.min(d.lz,VENT);
+ if(d.ele)d.lz=Math.min(d.lz,esF(d)?VENTF:VENT);if(esF(d))d.coc=0;
  // lugares por defecto, los mismos que en la página del cuarto: hoy, la casita en la ventana y el sillón delante de la cocinita;
  // si ahí van columnas, el sillón pasa a la ventana y la casita al lado de la columna, o detrás de la puerta si no hay lugar
+ if(esF(d)){if(!d.sa){d.sx=.57;d.sz=d.cam==='largo'?2.10:r3(Math.min(2.55,d.cl+.395));d.sr=3;}if(!d.cm){d.cx=3.088;d.cz=.16;d.cr=0;}return d;}
  if(!d.sa){if(!d.coc){d.sx=2.55;d.sz=3.218;d.sr=2;}else{d.sx=.57;d.sz=2.05;d.sr=3;}}
  if(!d.cm){if(!d.coc){d.cx=.34;d.cz=2.12;d.cr=3;}else{const f0=2.02+d.coc*d.ow;if(3.44-f0>=.70){d.cx=r3((f0+3.44)/2);d.cz=3.858;d.cr=2;}else{d.cx=3.088;d.cz=.16;d.cr=0;}}}return d;}
 // casita y sillón: huella en planta, medida desde la pared de la ventana (x) y desde la de la puerta (z)
@@ -1933,7 +1951,7 @@ function huella(d,q){const J=JUEGO[q],x=d[J.k+'x'],z=d[J.k+'z'],g=d[J.k+'r']%2,w
 
 // media altura con puertas abajo y estantes a la vista arriba
 const grMix=n=>{const a=Math.max(1,Math.floor(n/2));return '+'+Array.from({length:Math.max(2,n)},(_,i)=>i<a?'p':'a').join('/');};
-function piezas(d){d=normal(d);const P=[],Z=[],U=HUECO-d.t,x0=r3(U-d.ancho),A=[],C=[],H={caj:0,pta:0,est:0,bis:0,col:0};
+function piezas(d){d=normal(d);const P=[],Z=[],U=esF(d)?FONDO:HUECO-d.t,x0=r3(U-d.ancho),A=[],C=[],H={caj:0,pta:0,est:0,bis:0,col:0};
  let map=b=>b,mod='escr',ci=0,gr='';
  const frente=()=>d.fr==='mix'?MIX[ci++%4]:d.fr;
  function p(n,x,y,z,w,h,dd,m,cut,o){const b=Object.assign({n,x,y,z,w,h,d:dd,m,mod,cut,g:gr},o||{});P.push(map(b));}
@@ -1968,7 +1986,7 @@ function piezas(d){d=normal(d);const P=[],Z=[],U=HUECO-d.t,x0=r3(U-d.ancho),A=[]
  const a=x0+cp,b=U-cv,S=r3(b-a),yt=d.alto-d.esp,ap=[];
  p('Tapa',a,yt,0,S,d.esp,d.prof,'tapa',[S,d.prof,d.esp]);
  if(cp)ap.push([a,a]);if(cv)ap.push([b,b]);
- const pos=d.caj==='no'?[]:d.caj==='centro'?[a+S/2-d.cw/2]:d.caj==='puerta'?[a]:d.caj==='ventana'?[b-d.cw]:[a,b-d.cw];
+ const pos=d.caj==='no'?[]:d.caj==='centro'?[a+S/2-d.cw/2]:d.caj==='puerta'?[a]:d.caj==='ventana'?[b-d.cw]:d.caj==='tres'?[a,a+S/2-d.cw/2,b-d.cw]:[a,b-d.cw];
  const fl=d.apoyo==='flota',hc=fl?Math.min(yt-.05,.13*d.cn+.02):yt;
  pos.forEach(x=>{const F=[];for(let i=0;i<d.cn;i++)F.push({h:1,t:'cajon'});cuerpo('Cajonera',x,yt-hc,d.cw,hc,d.prof-.03,1,F,{zoc:fl?0:.06});ap.push([x,x+d.cw]);});
  const lado=(x,der)=>{if(d.apoyo==='placa')p('Pata placa',der?x-E:x,0,0,E,yt,d.prof-.03,'cuerpo',[yt,d.prof-.03,E]);
@@ -1997,19 +2015,31 @@ function piezas(d){d=normal(d);const P=[],Z=[],U=HUECO-d.t,x0=r3(U-d.ancho),A=[]
  // columnas donde está la cocinita
  const escr=P.length;mod='coc';
  for(let i=0;i<d.coc;i++){cuerpo('Columna de la cocinita',i*d.ow,0,d.ow,d.oh,d.op,1,filasCol(d.oh,d.on,d.ot,d.og,i),{zoc:.07,gk:'og',r0:d.on,j:(d.og||'+')[0]==='+'});H.col++;}
+ // en la pared del fondo la ventana queda a la izquierda: se espeja todo
+ let ai=a,bi=b,xi=x0;if(esF(d)){const m=q=>{q.x=U-q.x-q.w;};P.forEach(q=>{m(q);if(q.mov===2)q.mov=3;});[A,Z,pies].forEach(l=>l.forEach(m));ai=r3(U-b);bi=r3(U-a);xi=r3(U-x0-d.ancho);}
  P.concat(A).forEach(b=>['x','y','z','w','h','d'].forEach(k=>b[k]=r3(b[k])));
- return {d,P,A,C,H,Z,U,x0,a,b,S,pies,piesL,yt};}
+ return {d,P,A,C,H,Z,U,x0:xi,x1:r3(xi+d.ancho),a:ai,b:bi,S,pies,piesL,yt};}
 
 function controles(R){const d=R.d,L=[];const ok=t=>L.push(['ok',t]),ojo=t=>L.push(['ojo',t]),nota=t=>L.push(['nota',t]),no=t=>L.push(['no',t]);
  const sobra=r3(R.U-d.ancho);
- ok('Entra en la pared: '+f(d.ancho)+' m en '+f(R.U)+' m útiles ('+f(HUECO)+' hasta el hueco − '+f(d.t)+' de contramarco). Sobran '+f(sobra)+' m.');
+ if(!esF(d))ok('Entra en la pared: '+f(d.ancho)+' m en '+f(R.U)+' m útiles ('+f(HUECO)+' hasta el hueco − '+f(d.t)+' de contramarco). Sobran '+f(sobra)+' m.');
+
+ if(esF(d)){ok('Entra en la pared del fondo: '+f(d.ancho)+' m en 3,44 m, de la ventana al placard.');
+  (sobra>=.55?ok:ojo)('Quedan '+f(sobra)+' m hasta el placard.'+(sobra<.55?' Los estantes abiertos de esa punta miden 0,52 m y quedan detrás del escritorio: conviene dejar 0,55 m o más.':' Se llega bien a los estantes abiertos.'));
+  const c=camaR(d),fr=r3(FONDO+.578-d.prof-c.z1);
+  if(d.cam==='largo'){const u=HUECO-d.t;if(d.cl>HUECO)no('La cama mide '+f(d.cl)+' m y hasta el hueco de la puerta hay '+f(HUECO)+': tapa '+f(d.cl-HUECO)+' m de la puerta y no se puede cerrar. A lo largo entra una de '+f(HUECO)+' m como máximo.');
+    else if(d.cl>u)ojo('La cama de '+f(d.cl)+' m entra justo, pero tapa el contramarco y la tecla de luz. Hay que despegarla de la pared lo que sobresale el marco y pasar la tecla.');else ok('La cama entra a lo largo sin tapar el contramarco ('+f(u)+' m).');
+    if(d.cl<1.96)nota('La cama de hoy mide 2,00 m: con '+f(d.cl)+' es otra cama o hay que recortarla.');}
+  else{const ta=r3(Math.max(0,d.cl-VENT));if(ta>.02)ojo('La cama entra, pero tapa '+f(ta)+' m de los 1,321 de la ventana. La cama de arriba queda al lado del vidrio: necesita reja o traba.');else ok('La cama entra sin tapar la ventana.');
+    ok('De la cama a la puerta quedan '+f(r3(HUECO-c.x1))+' m: abre y se entra bien.');}
+  (fr>=1.1?ok:fr>=.8?ojo:no)('Entre la cama y el escritorio quedan '+f(fr)+' m para las sillas y pasar.');}
  const g=R.pies.map(q=>q.w).sort((a,b)=>b-a),segundo=d.ele?R.piesL:g[1];
  const uno=d.ele?r3(Math.max(0,(g[0]||0)-d.lp)):(g[0]||0);
- if(!d.ele&&uno>=1.10)(uno/2>=.60?ok:ojo)('Lugar para las piernas: un hueco de '+f(uno)+' m para las dos, '+f(uno/2)+' m cada una.');
+ if(!d.ele&&uno>=1.10&&!(segundo>=.55))(uno/2>=.60?ok:ojo)('Lugar para las piernas: un hueco de '+f(uno)+' m para las dos, '+f(uno/2)+' m cada una.');
  else if(segundo){const m=Math.min(uno,segundo);(m>=.55?ok:m>=.48?ojo:no)('Lugar para las piernas: '+f(uno)+' m y '+f(segundo)+' m.'+(m<.55?' Conviene llegar a 0,55 m: achicá la cajonera o la columna.':''));}
  else no('Queda un solo lugar para sentarse ('+f(uno)+' m). Para las dos hacen falta dos huecos de 0,55 m.');
- if((d.col==='puerta'||d.col==='ambas')&&R.x0<.15)no('La columna del lado de la puerta tapa la tecla de luz, que está pegada al contramarco. Pasala al lado de la ventana o hay que mover la tecla.');
- if(d.arr!=='no'){if(d.ay<1.28)ojo('Lo de arriba arranca a '+f(d.ay)+' m y pisa la tecla de luz (está a 1,15 a 1,27 m, estimado por foto).');
+ if(!esF(d)&&(d.col==='puerta'||d.col==='ambas')&&R.x0<.15)no('La columna del lado de la puerta tapa la tecla de luz, que está pegada al contramarco. Pasala al lado de la ventana o hay que mover la tecla.');
+ if(d.arr!=='no'){if(d.ay<1.28&&!esF(d))ojo('Lo de arriba arranca a '+f(d.ay)+' m y pisa la tecla de luz (está a 1,15 a 1,27 m, estimado por foto).');
   const l=r3(d.ay-d.alto);(l>=.45?ok:ojo)('Entre la tapa y lo de arriba quedan '+f(l)+' m.'+(l<.45?' Para una lámpara o una pantalla conviene 0,45 o más.':''));
   if(d.ap>.35)ojo('Lo de arriba tiene '+f(d.ap)+' m de fondo: a más de 0,35 molesta la cabeza al sentarse.');}
  const luz=Math.max(0,...R.pies.map(q=>q.w));
@@ -2017,10 +2047,10 @@ function controles(R){const d=R.d,L=[];const ok=t=>L.push(['ok',t]),ojo=t=>L.pus
  if(d.arr==='estantes'&&R.S>.90)nota('Repisas de '+f(R.S)+' m: llevan ménsulas cada 0,60 m como máximo para que no se venzan con los libros.');
  const alt=Math.max(d.col!=='no'?d.kh:0,d.arr==='no'?0:d.arr==='estantes'?d.ay+(d.an-1)*.32+.025:d.ay+d.ah);
  if(alt>2.38)ojo('Llega a '+f(alt)+' m y toca la moldura de la pared, que está a 2,38 m (estimado por foto).');
- if(d.ele){if(d.lz>1.0)ojo('El brazo en L llega a '+f(d.lz)+' m: no tapa la ventana (arranca a 1,374) pero la cortina de ese lado ya no baja hasta el piso.');if(d.caj==='ventana'||d.caj==='puntas')ojo('Con la L, una cajonera en la esquina queda tapada por el brazo y no abre.');}
+ if(d.ele){if(d.lz>1.0)ojo('El brazo en L llega a '+f(d.lz)+' m: no tapa la ventana (arranca a '+f(esF(d)?VENTF:VENT)+') pero la cortina de ese lado ya no baja hasta el piso.');if(d.caj==='ventana'||d.caj==='puntas')ojo('Con la L, una cajonera en la esquina queda tapada por el brazo y no abre.');}
  if(d.coc){const w=r3(d.coc*d.ow),q=r3(LIBRE_COC-.02-w);(q>=.48?ok:q>=.30?ojo:no)('Donde está la cocinita: '+f(w)+' m de los 1,44 libres. Quedan '+f(q)+' m hasta el placard'+(q<.48?', justo para llegar a sus estantes.':'.'));}
- const Z=[['el escritorio',{x0:.01,x1:.01+d.ancho,z0:0,z1:d.prof}],['la cucheta',{x0:0,x1:2,z0:3.018,z1:4.018}],['el placard',{x0:3.45,x1:4.053,z0:0,z1:4.018}],['el paso de la puerta',{x0:1.92,x1:2.64,z0:0,z1:.72}]];
- if(d.ele)Z.push(['el brazo del escritorio',{x0:0,x1:d.lp+.01,z0:0,z1:d.lz}]);if(d.coc)Z.push([d.coc>1?'las columnas de la cocinita':'la columna de la cocinita',{x0:2.02,x1:2.02+d.coc*d.ow,z0:4.018-d.op,z1:4.018}]);else Z.push(['la cocinita',{x0:2.06,x1:3.30,z0:3.618,z1:4.018}]);
+ const pz=(x0,x1,z)=>esF(d)?{x0,x1,z0:4.018-z,z1:4.018}:{x0,x1,z0:0,z1:z},Z=[['el escritorio',pz(.01,.01+d.ancho,d.prof)],['la cama',camaR(d)],['el placard',{x0:3.45,x1:4.053,z0:0,z1:4.018}],['el paso de la puerta',{x0:1.92,x1:2.64,z0:0,z1:.72}]];
+ if(d.ele)Z.push(['el brazo del escritorio',pz(0,d.lp+.01,d.lz)]);if(d.coc)Z.push([d.coc>1?'las columnas de la cocinita':'la columna de la cocinita',{x0:2.02,x1:2.02+d.coc*d.ow,z0:4.018-d.op,z1:4.018}]);else if(!esF(d))Z.push(['la cocinita',{x0:2.06,x1:3.30,z0:3.618,z1:4.018}]);
  const pisa=(a,b)=>a.x0<b.x1-.01&&a.x1>b.x0+.01&&a.z0<b.z1-.01&&a.z1>b.z0+.01;
  const hay=['casita','sillon'].filter(q=>d[q==='casita'?'ca':'si']);hay.forEach(q=>{const h=huella(d,q);Z.forEach(z=>{if(pisa(h,z[1]))ojo(JUEGO[q].n+' queda encima de '+z[0]+'. Arrastrala a otro lugar.'.replace('Arrastrala',q==='casita'?'Arrastrala':'Arrastralo'));});
   if(d.coc&&d.on&&pisa(h,{x0:2.02,x1:2.02+d.coc*d.ow,z0:4.018-d.op-.35,z1:4.018-d.op}))ojo(JUEGO[q].n+' no deja abrir los cajones de '+(d.coc>1?'las columnas':'la columna')+' de la cocinita.');});
@@ -2036,21 +2066,21 @@ const hex=(k,d)=>k==='cuerpo'?COL[d.cu][1]:k==='tapa'?COL[d.ta][1]:k==='int'?'#e
 const cotaH=(x1,x2,y,t,s,c)=>`<g stroke="${c||'#6E1E2E'}" stroke-width="${s*.9}" fill="none"><path d="M${x1} ${y}H${x2}M${x1} ${y-5*s}V${y+5*s}M${x2} ${y-5*s}V${y+5*s}"/></g><text x="${(x1+x2)/2}" y="${y-5*s}" text-anchor="middle" font-size="${12*s}" fill="${c||'#6E1E2E'}">${t}</text>`;
 const cotaV=(x,y1,y2,t,s)=>`<g stroke="#6E1E2E" stroke-width="${s*.9}" fill="none"><path d="M${x} ${y1}V${y2}M${x-5*s} ${y1}H${x+5*s}M${x-5*s} ${y2}H${x+5*s}"/></g><text transform="translate(${x-5*s} ${(y1+y2)/2}) rotate(-90)" text-anchor="middle" font-size="${12*s}" fill="#6E1E2E">${t}</text>`;
 // vista de frente
-function frenteSVG(R,mod,mini){const d=R.d,K=230,coc=mod==='coc',an=coc?LIBRE_COC:HUECO,top=2.55,mx=mini?.04:.42,my=mini?.04:.42;
- const X=v=>(v+mx)*K,Y=v=>(top+.05-v)*K,W=(an+mx+(mini?.04:.28))*K,Hh=(top+.05+my)*K,of=coc?.02:d.t;let o='';
- o+=`<rect x="${X(0)}" y="${Y(top)}" width="${an*K}" height="${top*K}" fill="${coc?'#d9efe6':'#f3f1ea'}"/>`;
- if(!coc){o+=`<rect x="${X(0)}" y="${Y(top)}" width="${d.t*K}" height="${top*K}" fill="#fff" stroke="#bbb"/><path d="M${X(d.t)} ${Y(2.38)}H${X(an)}" stroke="#c9c4b6" stroke-width="3"/>`;
+function frenteSVG(R,mod,mini){const d=R.d,K=230,coc=mod==='coc',fo=esF(d),an=coc?LIBRE_COC:fo?FONDO:HUECO,top=2.55,mx=mini?.04:.42,my=mini?.04:.42;
+ const X=v=>(v+mx)*K,Y=v=>(top+.05-v)*K,W=(an+mx+(mini?.04:.28))*K,Hh=(top+.05+my)*K,of=coc?.02:fo?0:d.t;let o='';
+ o+=`<rect x="${X(0)}" y="${Y(top)}" width="${an*K}" height="${top*K}" fill="${coc||fo?'#d9efe6':'#f3f1ea'}"/>`;if(fo)o+=`<path d="M${X(0)} ${Y(2.38)}H${X(an)}" stroke="#c9c4b6" stroke-width="3"/>`;
+ if(!coc&&!fo){o+=`<rect x="${X(0)}" y="${Y(top)}" width="${d.t*K}" height="${top*K}" fill="#fff" stroke="#bbb"/><path d="M${X(d.t)} ${Y(2.38)}H${X(an)}" stroke="#c9c4b6" stroke-width="3"/>`;
   o+=`<rect x="${X(d.t+.05)}" y="${Y(1.27)}" width="${.08*K}" height="${.12*K}" fill="#fff" stroke="#888"/>`;}
  R.P.filter(b=>b.mod===mod).map(b=>b).sort((a,b)=>(a.z+a.d)-(b.z+b.d)).forEach(b=>{if(b.m==='int')return;o+=`<rect x="${X(b.x+of).toFixed(1)}" y="${Y(b.y+b.h).toFixed(1)}" width="${(b.w*K).toFixed(1)}" height="${(b.h*K).toFixed(1)}" fill="${hex(b.m,d)}" stroke="#5b5f60" stroke-width="${mini?1.6:.8}"/>`;});
  o+=`<path d="M${X(-.05)} ${Y(0)}H${X(an+.05)}" stroke="#444" stroke-width="2"/>`;
  if(!mini){const s=1.15,y1=Y(-.10),y2=Y(-.34);
-  if(!coc){o+=cotaH(X(0),X(an),y2,'Pared '+f(HUECO)+' (hasta el hueco)',s,'#666')+cotaH(X(0),X(d.t),y1,f(d.t),s,'#666')+cotaH(X(R.x0+d.t),X(R.x0+d.t+d.ancho),Y(-.22),'Mueble '+f(d.ancho),s);
-   const seg=[];if(R.a>R.x0+.01)seg.push([R.x0,R.a]);seg.push([R.a,R.b]);if(R.b<R.U-.01)seg.push([R.b,R.U]);if(seg.length>1)seg.forEach(q=>o+=cotaH(X(q[0]+of),X(q[1]+of),y1,f(q[1]-q[0]),s));
+  if(!coc){o+=(fo?cotaH(X(0),X(an),y2,'Pared '+f(FONDO)+', de la ventana al placard',s,'#666')+(R.x1<an-.03?cotaH(X(R.x1),X(an),y1,f(an-R.x1),s,'#157a6e'):''):cotaH(X(0),X(an),y2,'Pared '+f(HUECO)+' (hasta el hueco)',s,'#666')+cotaH(X(0),X(d.t),y1,f(d.t),s,'#666'))+cotaH(X(R.x0+of),X(R.x1+of),Y(-.22),'Mueble '+f(d.ancho),s);
+   const seg=[];if(R.a>R.x0+.01)seg.push([R.x0,R.a]);seg.push([R.a,R.b]);if(R.b<R.x1-.01)seg.push([R.b,R.x1]);if(seg.length>1)seg.forEach(q=>o+=cotaH(X(q[0]+of),X(q[1]+of),y1,f(q[1]-q[0]),s));
    R.pies.forEach(q=>o+=cotaH(X(q.x+of),X(q.x+q.w+of),Y(.30),f(q.w),s,'#157a6e'));
    o+=cotaV(X(-.06),Y(d.alto),Y(0),f(d.alto),s);
    let xs=an+.10;if(d.arr!=='no'){const h=d.arr==='estantes'?(d.an-1)*.32+.025:d.ah;o+=cotaV(X(xs),Y(d.ay),Y(d.alto),f(d.ay-d.alto),s)+cotaV(X(xs),Y(d.ay+h),Y(d.ay),f(h),s);xs+=.11;}
    if(d.col!=='no')o+=cotaV(X(xs),Y(d.kh),Y(0),f(d.kh),s);
-   o+=`<text x="${X(0)}" y="${Y(top)-4}" font-size="13" fill="#666">Puerta</text><text x="${X(an)}" y="${Y(top)-4}" text-anchor="end" font-size="13" fill="#666">Ventana</text>`;
+   o+=`<text x="${X(0)}" y="${Y(top)-4}" font-size="13" fill="#666">${fo?'Ventana':'Puerta'}</text><text x="${X(an)}" y="${Y(top)-4}" text-anchor="end" font-size="13" fill="#666">${fo?'Placard':'Ventana'}</text>`;
   }else{o+=cotaH(X(0),X(an),y2,'Libre '+f(LIBRE_COC)+', con 0,02 de luz a la cucheta',s,'#666');for(let i=0;i<d.coc;i++)o+=cotaH(X(of+i*d.ow),X(of+(i+1)*d.ow),y1,f(d.ow),s);o+=cotaH(X(of+d.coc*d.ow),X(an),y1,f(an-of-d.coc*d.ow),s,'#157a6e')+cotaV(X(-.06),Y(d.oh),Y(0),f(d.oh),s);
    o+=`<text x="${X(0)}" y="${Y(top)-4}" font-size="13" fill="#666">Cucheta</text><text x="${X(an)}" y="${Y(top)-4}" text-anchor="end" font-size="13" fill="#666">Placard</text>`;}
  }
@@ -2087,17 +2117,17 @@ function corteSVG(R){const d=R.d,K=230,s=1.15,top=2.55,X=v=>(v+.32)*K,Y=v=>(top+
 function plantaSVG(R,full){const d=R.d,K=150,m=full?.66:.42,A=3.44+.613,Lg=4.018;
  // croquis: ventana a la izquierda, puerta abajo. sx = distancia a la pared de la ventana, sz = distancia a la pared de la puerta
  const X=v=>(v+m)*K,Y=v=>(Lg-v+(full?.26:.16))*K,q=(sx,sz,w,h,fi,st)=>`<rect x="${X(sx).toFixed(1)}" y="${Y(sz+h).toFixed(1)}" width="${(w*K).toFixed(1)}" height="${(h*K).toFixed(1)}" fill="${fi}" stroke="${st||'#5b5f60'}" stroke-width="1"/>`;
- let o=q(0,0,A,Lg,'#fbf7ef','#333')+q(3.44,0,.613,Lg,'#e9ecea')+q(0,Lg-1,2,1,'#ead6ae');
+ let o=q(0,0,A,Lg,'#fbf7ef','#333')+q(3.44,0,.613,Lg,'#e9ecea')+(c=>q(c.x0,c.z0,c.x1-c.x0,c.z1-c.z0,'#ead6ae'))(camaR(d));const fo=esF(d),cR=camaR(d);
  o+=`<path d="M${X(0)} ${Y(VENT)}V${Y(VENT+1.321)}" stroke="#58b7c9" stroke-width="7"/><path d="M${X(1.92)} ${Y(0)}H${X(2.64)}" stroke="#fff" stroke-width="7"/><path d="M${X(2.64)} ${Y(0)}V${Y(.72)}A${.72*K} ${.72*K} 0 0 0 ${X(1.92)} ${Y(0)}" fill="none" stroke="#999" stroke-dasharray="4 4"/>`;
  o+=q(1.92-d.t,0,d.t,.03,'#bbb');
  const bs=R.P.slice().sort((a,b)=>(a.y+a.h)-(b.y+b.h));
- bs.forEach(b=>{if(b.m==='int')return;if(b.mod==='escr')o+=q(R.U-b.x-b.w,b.z,b.w,b.d,hex(b.m,d));else o+=q(2.02+b.x,Lg-b.z-b.d,b.w,b.d,hex(b.m,d));});
+ bs.forEach(b=>{if(b.m==='int')return;if(b.mod==='escr'&&fo)o+=q(b.x,Lg-b.z-b.d,b.w,b.d,hex(b.m,d));else if(b.mod==='escr')o+=q(R.U-b.x-b.w,b.z,b.w,b.d,hex(b.m,d));else o+=q(2.02+b.x,Lg-b.z-b.d,b.w,b.d,hex(b.m,d));});
  if(d.ca){const h=huella(d,'casita');o+=q(h.x0,h.z0,h.x1-h.x0,h.z1-h.z0,'#f2bcc6');}if(d.si){const h=huella(d,'sillon');o+=q(h.x0,h.z0,h.x1-h.x0,h.z1-h.z0,'#a78fc0');}
  const T=(sx,sz,t)=>`<text x="${X(sx)}" y="${Y(sz)}" text-anchor="middle" font-size="19" fill="#444">${t}</text>`;
- o+=T(1,Lg-.5,'Cucheta')+T(3.75,2,'Placard')+`<text transform="translate(${X(-.09)} ${Y(VENT+.66)}) rotate(-90)" text-anchor="middle" font-size="19" fill="#2c8496">Ventana</text>`+T(2.28,.42,'Puerta')+(d.ca?T(d.cx+(d.cr%2?.42:0),d.cz-(d.cr%2?.02:.30),'Casita'):'')+(d.si?T(d.sx,d.sz-.04,'Sillón'):'');
- o+=cotaH(X(R.U-R.x0-d.ancho),X(R.U-R.x0),Y(-.17),f(d.ancho),1.5)+cotaV(X(-.24),Y(d.ele?d.lz:d.prof),Y(0),f(d.ele?d.lz:d.prof),1.5);
- if(full){const V=(a,b,t)=>cotaV(X(-.46),Y(b),Y(a),t,1.4),Hh=(a,b,t)=>cotaH(X(a),X(b),Y(-.36),t,1.4,'#555');o+=V(0,VENT,f(VENT))+V(VENT,VENT+1.321,'1,321')+V(VENT+1.321,Lg,'1,313')+Hh(0,HUECO,f(HUECO))+Hh(HUECO,2.64,'0,72')+Hh(2.64,3.44,'0,80')+Hh(3.44,A,'0,613')+cotaV(X(A+.24),Y(Lg),Y(0),'4,018',1.4)+cotaH(X(0),X(2),Y(Lg+.07),'2,00',1.4)+cotaH(X(2),X(3.44),Y(Lg+.07),f(LIBRE_COC),1.4);}
- const fr=d.ele?d.prof:Math.max(d.prof,d.col!=='no'?d.kp:0);o+=cotaV(X(1.3),Y(Lg-1),Y(fr),f(Lg-1-fr)+' libres',1.5);
+ o+=T((cR.x0+cR.x1)/2,(cR.z0+cR.z1)/2,fo?'Cama':'Cucheta')+T(3.75,2,'Placard')+`<text transform="translate(${X(-.09)} ${Y(VENT+.66)}) rotate(-90)" text-anchor="middle" font-size="19" fill="#2c8496">Ventana</text>`+T(2.28,.42,'Puerta')+(fo?T(R.x1/2,Lg-.36,'Escritorio'):'')+(d.ca?T(d.cx+(d.cr%2?.42:0),d.cz-(d.cr%2?.02:.30),'Casita'):'')+(d.si?T(d.sx,d.sz-.04,'Sillón'):'');
+ o+=fo?cotaH(X(R.x0),X(R.x1),Y(Lg+.05)-6,f(d.ancho),1.5)+cotaV(X(-.24),Y(Lg),Y(Lg-(d.ele?d.lz:d.prof)),f(d.ele?d.lz:d.prof),1.5):cotaH(X(R.U-R.x0-d.ancho),X(R.U-R.x0),Y(-.17),f(d.ancho),1.5)+cotaV(X(-.24),Y(d.ele?d.lz:d.prof),Y(0),f(d.ele?d.lz:d.prof),1.5);
+ if(full){const V=(a,b,t)=>cotaV(X(-.46),Y(b),Y(a),t,1.4),Hh=(a,b,t)=>cotaH(X(a),X(b),Y(-.36),t,1.4,'#555');o+=V(0,VENT,f(VENT))+V(VENT,VENT+1.321,'1,321')+V(VENT+1.321,Lg,'1,313')+Hh(0,HUECO,f(HUECO))+Hh(HUECO,2.64,'0,72')+Hh(2.64,3.44,'0,80')+Hh(3.44,A,'0,613')+cotaV(X(A+.24),Y(Lg),Y(0),'4,018',1.4)+(fo?'':cotaH(X(0),X(2),Y(Lg+.07),'2,00',1.4)+cotaH(X(2),X(3.44),Y(Lg+.07),f(LIBRE_COC),1.4));}
+ const fr=d.ele?d.prof:Math.max(d.prof,d.col!=='no'?d.kp:0);o+=fo?cotaV(X(d.cam==='largo'?1.3:1.13),Y(Lg-fr),Y(cR.z1),f(Lg-fr-cR.z1)+' libres',1.5):cotaV(X(1.3),Y(Lg-1),Y(fr),f(Lg-1-fr)+' libres',1.5);
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${((A+m+(full?.32:.1))*K).toFixed(0)} ${((Lg+(full?.26+.52:.16+.36))*K).toFixed(0)}" role="img" aria-label="Planta del cuarto" font-family="Nunito,system-ui,sans-serif" font-weight="600">${o}</svg>`;}
 if(typeof module!=='undefined')module.exports={MODELOS,piezas,controles,despiece,frenteSVG,plantaSVG,BASE,mix,f,cuerpoSVG,corteSVG};
 
@@ -2121,17 +2151,18 @@ async function armaPDF({R,titulo,autor,comentario,fotos,link}){
  if(fotos.principal){img(fotos.principal,M,y,U,U*.66);y+=U*.66+8;}else{const q=await dib(frenteSVG(R,'escr'),-1,y,20,230);y+=q.h+6;}
  const num=[[f(R.d.ancho)+' m','largo en la pared'],[String(R.H.caj),'cajones'],[f(r3(R.H.est))+' m','de estantes'],[String(R.H.pta),'puertas']].filter(q=>q[0]!=='0'),col=[C.cor,C.teal,C.teal,C.ros];num.forEach((q,i)=>{const X=M+i*(U/4);doc.setFillColor(col[i]);doc.roundedRect(X,y,U/4-3,17,2.5,2.5,'F');txt(q[0],X+4,y+8,{s:15,b:1,c:'#ffffff'});txt(q[1],X+4,y+13.5,{s:9,c:'#ffffff'});});y+=26;
  sub('Qué hay que hacer');const D_=[];
- D_.push('Escritorio para dos en la pared de la puerta: '+f(R.S)+' m de tapa, '+f(d.prof)+' de profundidad y '+f(d.alto)+' de alto. Tapa de '+f(d.esp)+' m.');
- if(d.ele)D_.push('Brazo en L contra la ventana: llega a '+f(d.lz)+' m desde la pared de la puerta, con '+f(d.lp)+' de profundidad.');
- if(d.caj!=='no')D_.push((d.caj==='puntas'?'Dos cajoneras':'Una cajonera')+' de '+f(d.cw)+' m de ancho con '+d.cn+' cajones'+(d.caj==='puntas'?' cada una':'')+'.');
+ D_.push('Escritorio para dos en la pared '+(esF(d)?'del fondo':'de la puerta')+': '+f(R.S)+' m de tapa, '+f(d.prof)+' de profundidad y '+f(d.alto)+' de alto. Tapa de '+f(d.esp)+' m.');
+ if(d.ele)D_.push('Brazo en L contra la ventana: llega a '+f(d.lz)+' m desde la pared '+(esF(d)?'del fondo':'de la puerta')+', con '+f(d.lp)+' de profundidad.');
+ if(d.caj!=='no')D_.push((d.caj==='puntas'?'Dos cajoneras':d.caj==='tres'?'Tres cajoneras':'Una cajonera')+' de '+f(d.cw)+' m de ancho con '+d.cn+' cajones'+(d.caj==='puntas'||d.caj==='tres'?' cada una':'')+'.');
  if(d.col!=='no')D_.push((d.col==='ambas'?'Dos columnas':'Una columna')+' al lado del escritorio: '+f(d.kw)+' × '+f(d.kp)+' × '+f(d.kh)+' m'+(d.kg?', con '+grTxt(grLee(d.kg)):'')+'.');
  if(d.arr!=='no')D_.push(({estantes:'Repisas',biblio:'Biblioteca abierta',mixto:'Puente con estantes y puertas',puertas:'Mueble alto con puertas'})[d.arr]+' arriba del escritorio, desde '+f(d.ay)+' m del piso'+(d.ag?' ('+grTxt(grLee(d.ag))+')':'')+'.');
  if(d.coc)D_.push((d.coc>1?'Dos columnas':'Una columna')+' en la pared de enfrente, donde hoy está la cocinita: '+f(d.ow)+' × '+f(d.op)+' × '+f(d.oh)+' m'+(d.coc>1?' cada una':'')+(d.og?', con '+grTxt(grLee(d.og,d.coc)):'')+'.');
+ if(esF(d))D_.push('La cama pasa a la pared de la puerta, '+(d.cam==='largo'?'a lo largo':'de punta')+'. Sale el mueble blanco de cubos.');
  D_.push('Colores: mueble '+COL[d.cu][0].toLowerCase()+', tapa '+COL[d.ta][0].toLowerCase()+', frentes '+(d.fr==='mix'?'combinados ('+MIX.map(q=>COL[q][0].toLowerCase()).join(', ')+')':COL[d.fr][0].toLowerCase())+'.');D_.forEach(t=>li(t));if(comentario)par('Comentario: '+comentario,M,U,{s:10,c:C.sua});
  // 2. vistas
  const V=fotos.vistas||[];if(V.length){hoja('Cómo tiene que quedar',C.ros);const h=U*.60;for(const v of V){if(y+h>282){hoja();}img(v[1],M,y,U,h,v[0]);y+=h+11;}}
  // 3. planos
- hoja('Frente · pared de la puerta',C.teal);txt('Escala 1:15 imprimiendo en A4 al 100 %. Medidas en metros.',M,y,{s:10,c:C.sua});y+=5;let t=await dib(frenteSVG(R,'escr'),-1,y,15,230);y+=t.h+4;par('En verde, el lugar libre para las piernas. La tecla de luz y la moldura están ubicadas por foto: confirmarlas en obra.',M,U,{s:9.5,c:C.sua});
+ hoja('Frente · pared '+(esF(d)?'del fondo':'de la puerta'),C.teal);txt('Escala 1:'+(esF(d)?20:15)+' imprimiendo en A4 al 100 %. Medidas en metros.',M,y,{s:10,c:C.sua});y+=5;let t=await dib(frenteSVG(R,'escr'),-1,y,esF(d)?20:15,230);y+=t.h+4;par(esF(d)?'En verde, el lugar libre para las piernas y lo que queda hasta el placard. La moldura está ubicada por foto: confirmarla en obra.':'En verde, el lugar libre para las piernas. La tecla de luz y la moldura están ubicadas por foto: confirmarlas en obra.',M,U,{s:9.5,c:C.sua});
  hoja('Corte de costado',C.teal);txt('Escala 1:15 imprimiendo en A4 al 100 %. La silla es de referencia.',M,y,{s:10,c:C.sua});y+=5;t=await dib(corteSVG(R),-1,y,15,230);y+=t.h;
  if(d.coc){hoja('Frente · donde está la cocinita',C.teal);txt('Escala 1:15 imprimiendo en A4 al 100 %. Medidas en metros.',M,y,{s:10,c:C.sua});y+=5;t=await dib(frenteSVG(R,'coc'),-1,y,15,230);y+=t.h;}
  // 4. cada cuerpo
@@ -2140,9 +2171,9 @@ async function armaPDF({R,titulo,autor,comentario,fotos,link}){
   for(const {c,n} of G.values()){const s=cuerpoSVG(c,d);let e=10;while(e<30&&(tam(s,e,230).w>U||tam(s,e,230).h>(c.h>1.3?232:118)))e+=e<20?2.5:5;const q=tam(s,e,230);if(y+q.h+14>284)hoja();y+=3;txt(c.nom+(n>1?' · hacer '+n+' iguales':''),M,y,{s:12.5,b:1,c:C.teal});txt('Escala 1:'+String(e).replace('.',','),AN-M,y,{s:9.5,c:C.sua,a:'right'});y+=3;await dib(s,-1,y,e,230);y+=q.h+5;}}
  // 5. cuarto
  hoja('El cuarto',C.ver);txt('Escala 1:30 imprimiendo en A4 al 100 %. La ventana queda a la izquierda y la puerta abajo.',M,y,{s:10,c:C.sua});y+=4;t=await dib(plantaSVG(R,1),-1,y,30,150);y+=t.h+5;
- sub('Medidas del lugar',C.ver);tabla(['Qué','Medida (m)','Cómo se tomó'],[['Pared de la puerta, de la esquina de la ventana al hueco',f(HUECO),'Medida'],['Contramarco de la puerta',f(d.t),d.t===BASE.t?'Por foto: medir':'Cargado en la página'],['Útil para el mueble',f(R.U),'Cuenta'],['Pared de la ventana hasta la ventana',f(VENT),'Medida'],['Entre la cucheta y el placard (3,44 - 2,00)',f(LIBRE_COC),'Cuenta'],['Moldura de la pared, desde el piso','2,38','Por foto: medir'],['Techo','3,24','Por foto: medir'],['Tecla de luz, al lado del contramarco','1,15 a 1,27','Por foto: medir']],[98,-32,52],{c:'#d9efdc'});
+ sub('Medidas del lugar',C.ver);tabla(['Qué','Medida (m)','Cómo se tomó'],(esF(d)?[['Pared del fondo, de la ventana al placard','3,44','Medida'],['Pared de la ventana, del fondo a la ventana',f(VENTF),'Medida']]:[]).concat([['Pared de la puerta, de la esquina de la ventana al hueco',f(HUECO),'Medida'],['Contramarco de la puerta',f(d.t),d.t===BASE.t?'Por foto: medir':'Cargado en la página'],['Útil para el mueble',f(R.U),'Cuenta'],['Pared de la ventana hasta la ventana',f(VENT),'Medida'],['Entre la cucheta y el placard (3,44 - 2,00)',f(LIBRE_COC),'Cuenta'],['Moldura de la pared, desde el piso','2,38','Por foto: medir'],['Techo','3,24','Por foto: medir'],['Tecla de luz, al lado del contramarco','1,15 a 1,27','Por foto: medir']]),[98,-32,52],{c:'#d9efdc'});
  // 6. fotos
- const F=[['pared','La pared del escritorio, hoy'],['rincon','Rincón con la ventana'],['puerta','Puerta, contramarco y tecla de luz']].concat(d.coc?[['cocinita','Donde está la cocinita, hoy']]:[]);hoja('Fotos del lugar',C.cor);
+ const F=esF(d)?[['cocinita','La pared del fondo, hoy'],['rincon','Rincón con la ventana'],['pared','La pared de la puerta, donde va la cama'],['puerta','La puerta']]:[['pared','La pared del escritorio, hoy'],['rincon','Rincón con la ventana'],['puerta','Puerta, contramarco y tecla de luz']].concat(d.coc?[['cocinita','Donde está la cocinita, hoy']]:[]);hoja('Fotos del lugar',C.cor);
  {const w=(U-6)/2;let fy=y,alto=0;F.forEach((q,i)=>{const p=FOTOS[q[0]];let ww=w,h=w*p[2]/p[1];if(h>112){h=112;ww=h*p[1]/p[2];}if(i%2===0&&i){fy+=alto+11;alto=0;}img(p[0],M+(i%2)*(w+6),fy,ww,h,q[1]);alto=Math.max(alto,h);});y=fy+alto+12;}
  // 7. despiece
  hoja('Lista de piezas',C.teal);par('Medidas en metros, terminadas. Las tapas y repisas van en '+COL[d.ta][0].toLowerCase()+'.',M,U,{s:9.5,c:C.sua});
@@ -2151,9 +2182,9 @@ async function armaPDF({R,titulo,autor,comentario,fotos,link}){
  // 8. materiales, armado y control
  hoja('Materiales y armado',C.cor);sub('Materiales, aproximado');
  li('Placa de 0,018 m: '+f(r3(x.a18))+' m², '+x.placas+(x.placas===1?' placa':' placas')+' de 2,60 × 1,83 con 15 % de desperdicio.');li('Tapa y repisas: '+f(r3(x.at))+' m².');if(x.a15)li('Cajones por dentro, placa de 0,015 m: '+f(r3(x.a15))+' m².');if(x.a3)li('Fondos de 0,003 m: '+f(r3(x.a3))+' m².');
- const cor=new Map();x.L.filter(p=>p.n==='Cajón · lateral'||/^Cajón · lateral/.test(p.n)).forEach(p=>cor.set(p.c[0],(cor.get(p.c[0])||0)+p.q/2));[...cor].forEach(q=>li(q[1]+(q[1]===1?' par':' pares')+' de correderas telescópicas de '+f(q[0])+' m.'));if(R.H.bis)li(R.H.bis+' bisagras de cazoleta para '+R.H.pta+(R.H.pta===1?' puerta.':' puertas.'));if(d.arr==='estantes')li('Ménsulas o herrajes ocultos para '+d.an+(d.an===1?' repisa':' repisas')+' de '+f(R.S)+' m, cada 0,60 m como máximo.');li('Tiradores: a definir. En el dibujo es un uñero de 0,11 m.');
+ const cor=new Map();x.L.filter(p=>p.n==='Cajón · lateral'||/^Cajón · lateral/.test(p.n)).forEach(p=>cor.set(p.c[0],(cor.get(p.c[0])||0)+p.q/2));[...cor].forEach(q=>li(q[1]+(q[1]===1?' par':' pares')+' de correderas telescópicas de '+f(q[0])+' m.'));if(R.H.bis)li(R.H.bis+' bisagras de cazoleta para '+R.H.pta+(R.H.pta===1?' puerta.':' puertas.'));if(esF(d)&&R.S>2.55)li('Tapa de '+f(R.S)+' m: la placa mide 2,60 m, así que va en dos tramos con la unión sobre una cajonera, o en una placa más larga.');if(d.arr==='estantes')li('Ménsulas o herrajes ocultos para '+d.an+(d.an===1?' repisa':' repisas')+' de '+f(R.S)+' m, cada 0,60 m como máximo.');li('Tiradores: a definir. En el dibujo es un uñero de 0,11 m.');
  sub('Armado',C.teal);['Luces usadas en el dibujo: 0,003 m entre frentes y 0,013 m por lado para las correderas. Ajustarlas a las correderas que se compren.','Frentes de cajones y puertas por delante del cuerpo.','Columnas y muebles altos, siempre amurados a la pared.','Cantos redondeados o biselados en la tapa y en los frentes: sin aristas a la altura de las chicas.'].concat(d.apoyo==='flota'?['Escritorio flotante: bastidor amurado en todo el largo. Definir los anclajes según la pared.']:[]).forEach(q=>li(q,{p:C.teal}));
- sub('Medir en el cuarto antes de cortar',C.ver);['Contramarco de la puerta: ancho y cuánto sobresale de la pared.','Pared de la puerta a tres alturas, y si la esquina está a escuadra.','Zócalo: alto y espesor, para calar los laterales.','Tecla de luz y tomas: posición exacta.','Altura de la moldura y desnivel del piso.','Paso por la puerta y la escalera para subir los cuerpos armados.'].concat(d.coc?['Pared de la cocinita: el espacio entre la cucheta y el placard.']:[]).forEach(q=>li(q,{casilla:1}));
+ sub('Medir en el cuarto antes de cortar',C.ver);(esF(d)?['Pared del fondo a tres alturas, y si la esquina está a escuadra.','Profundidad del split y de la cortina en la esquina de la ventana.']:['Contramarco de la puerta: ancho y cuánto sobresale de la pared.','Pared de la puerta a tres alturas, y si la esquina está a escuadra.']).concat(['Zócalo: alto y espesor, para calar los laterales.','Tecla de luz y tomas: posición exacta.','Altura de la moldura y desnivel del piso.','Paso por la puerta y la escalera para subir los cuerpos armados.']).concat(d.coc?['Pared de la cocinita: el espacio entre la cucheta y el placard.']:[]).forEach(q=>li(q,{casilla:1}));
  const av=controles(R).filter(q=>q[0]==='ojo'||q[0]==='no');if(av.length){sub('Para tener en cuenta',C.cor);av.forEach(q=>li(q[1]));}
  if(y>232)hoja();sub('Para completar por el carpintero',C.ros);['Material y terminación','Herrajes','Precio','Plazo'].forEach(q=>{txt(q,M,y+2,{s:10,b:1});doc.setDrawColor('#9aa8a4');doc.setLineWidth(.25);doc.line(M+45,y+3,AN-M,y+3);y+=10;});
  y+=2;if(link){if(y>280)hoja();doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(C.teal);doc.textWithLink('Ver este escritorio en 3D',M,y+2,{url:link});}
@@ -2173,11 +2204,11 @@ const cod=d=>btoa(JSON.stringify(dif(d))).replace(/\+/g,'-').replace(/\//g,'_').
 const dec=h=>{try{return limpia(JSON.parse(atob(h.replace(/-/g,'+').replace(/_/g,'/'))));}catch(e){return null;}};
 const J=(k,def)=>{try{return JSON.parse(ls.g(k))||def}catch(e){return def}};
 // clave: [mín, máx, paso]
-const RANGO={t:[0,.20,.005],ancho:[1.10,1.91,.01],alto:[.60,.80,.01],prof:[.45,.80,.01],cw:[.28,.60,.01],cn:[2,6,1],kw:[.28,.60,.01],kh:[1.20,2.60,.01],kp:[.25,.60,.01],kn:[0,5,1],
+const RANGO={t:[0,.20,.005],ancho:[1.10,3.42,.01],cl:[1.60,2.10,.01],alto:[.60,.80,.01],prof:[.45,.80,.01],cw:[.28,.60,.01],cn:[2,6,1],kw:[.28,.60,.01],kh:[1.20,2.60,.01],kp:[.25,.60,.01],kn:[0,5,1],
  ay:[1.10,1.70,.01],ah:[.30,1.30,.01],ap:[.18,.40,.01],an:[1,3,1],lz:[.90,1.37,.01],lp:[.40,.60,.01],ow:[.30,.70,.01],oh:[1.00,2.60,.01],op:[.25,.50,.01],on:[0,5,1]};
 Object.assign(RANGO,{cx:[.15,3.30,.05],cz:[.15,3.87,.05],cr:[0,3,1],sx:[.37,3.07,.05],sz:[.37,3.65,.05],sr:[0,3,1],sa:[0,1,1],cm:[0,1,1]});
-const OPC={ca:[[1,'En el cuarto'],[0,'Sacarla']],si:[[1,'En el cuarto'],[0,'Sacarlo']],tope:[[1,'Toda la pared'],[0,'A medida']],esp:[[.018,'0,018'],[.025,'0,025'],[.036,'0,036']],apoyo:[['placa','Placa'],['metal','Metálicas'],['flota','Flotante']],
- caj:[['no','Sin'],['centro','Al medio'],['puerta','Lado puerta'],['ventana','Lado ventana'],['puntas','Una en cada punta']],
+const OPC={pa:[['puerta','Pared de la puerta'],['fondo','Pared del fondo']],cam:[['punta','De punta, al lado de la ventana'],['largo','A lo largo']],ca:[[1,'En el cuarto'],[0,'Sacarla']],si:[[1,'En el cuarto'],[0,'Sacarlo']],tope:[[1,'Toda la pared'],[0,'A medida']],esp:[[.018,'0,018'],[.025,'0,025'],[.036,'0,036']],apoyo:[['placa','Placa'],['metal','Metálicas'],['flota','Flotante']],
+ caj:[['no','Sin'],['centro','Al medio'],['puerta','Lado puerta'],['ventana','Lado ventana'],['puntas','Una en cada punta'],['tres','Puntas y medio']],
  col:[['no','Sin'],['ventana','Lado ventana'],['puerta','Lado puerta'],['ambas','Las dos']],kt:[['abierto','Estantes'],['mixto','Estantes y puertas'],['puertas','Todo con puerta']],
  arr:[['no','Nada'],['estantes','Repisas'],['biblio','Biblioteca'],['mixto','Estantes y puertas'],['puertas','Todo con puertas']],fondo:[['no','Nada'],['perforado','Perforado'],['corcho','Corcho']],
  ele:[[0,'Recto'],[1,'En L']],lc:[[0,'Sin cajonera'],[1,'Con cajonera']],coc:[[0,'Queda'],[1,'Una columna'],[2,'Dos columnas']],ot:[['abierto','Estantes'],['mixto','Estantes y puertas'],['puertas','Todo con puerta']],sillas:[[1,'Sí'],[0,'No']]};
@@ -2191,13 +2222,16 @@ function versiones(){const q=cola(),fuera=new Set(q.filter(o=>o.accion==='borrar
   const t=String(o.t||''),m=t.match(MARCA),r=t.replace(MARCA,'').trim().split('\n'),d=m&&(m[1]?dec(m[1]):limpia({}));return d?{id:o.id,q:o.q,f:o.f,pend:o.pend,n:r[0]||'Sin nombre',c:r.slice(1).join('\n').trim(),d,k:cod(d)}:null;}).filter(Boolean);}
 const ver_=id=>versiones().find(v=>v.id===id);
 const guardaHist=()=>ls.s('hist',JSON.stringify(hist)),anota=(x,d,n)=>{hist.push({a:x,d:dif(d),n:n||''});if(hist.length>80)hist.shift();guardaHist();};
+const paredF=/pared=fondo/.test(location.hash);if(paredF)history.replaceState(null,'',location.pathname);
 const enl=(location.hash.match(/d=([\w-]+)/)||[])[1],prev=J('borrador',null),dEnl=enl&&dec(enl);
 function carga(id){const v=id==='b'?null:ver_(id);act=v?id:'b';D=v?(cambios[id]?limpia(cambios[id]):v.d):J('borrador',null)?limpia(J('borrador',null)):MODELOS[0].d;}
 if(dEnl){if(prev&&cod(limpia(prev))!==cod(dEnl))anota('b',limpia(prev),nombre);act='b';D=dEnl;nombre='';history.replaceState(null,'',location.pathname+location.search);}
 else{carga(act);if(!prev&&act==='b')nombre=MODELOS[0].n;}
 let ultimo=0,ultK='';
 function cambia(nd,k){const now=Date.now();if(!(k&&k===ultK&&now-ultimo<900))anota(act,D,nombre);ultimo=now;ultK=k||'';D=limpia(nd);pinta();}
-function set(k,v){const n=Object.assign({},D);if(k==='tope'&&!v&&D.tope)n.ancho=Math.floor(anchoMax(D)*100)/100;if(/^[sc][xzr]$/.test(k)){['x','z','r'].forEach(q=>n[k[0]+q]=R.d[k[0]+q]);n[k[0]==='s'?'sa':'cm']=1;}n[k]=v;{const g={arr:'ag',kt:'kg',ot:'og'}[k];if(g){if(v===D[k])return;n[g]='';}}if(act==='b')nombre='';cambia(n,k);}
+// cambiar de pared: cada una guarda su último diseño, así se puede ir y volver sin perder nada
+function otraPared(v){if(v===D.pa)return;ls.s('pared_'+D.pa,JSON.stringify([dif(D),nombre]));const g=J('pared_'+v,null),m=v==='fondo'?MODF[0]:MODELOS[0];let d;if(g)d=limpia(g[0]);else{d=Object.assign({},m.d);['t','ca','si','cu','ta','fr','sillas'].forEach(k=>d[k]=D[k]);}alBorrador(d,g?g[1]:m.n);ver('frente');}
+function set(k,v){if(k==='pa')return otraPared(v);const n=Object.assign({},D);if(k==='tope'&&!v&&D.tope)n.ancho=Math.floor(anchoMax(D)*100)/100;if(/^[sc][xzr]$/.test(k)){['x','z','r'].forEach(q=>n[k[0]+q]=R.d[k[0]+q]);n[k[0]==='s'?'sa':'cm']=1;}n[k]=v;{const g={arr:'ag',kt:'kg',ot:'og'}[k];if(g){if(v===D[k])return;n[g]='';}}if(act==='b')nombre='';cambia(n,k);}
 function alBorrador(d,n){const b=J('borrador',null);if(act!=='b'&&b)anota('b',limpia(b),nombre);else if(act==='b')anota('b',D,nombre);act='b';ultK='';nombre=n;D=limpia(d);pinta();}
 function ir(id){if(id===act)return;carga(id);ultK='';pinta();}
 const sucia=id=>{const v=ver_(id);return !!(v&&cambios[id]&&cod(limpia(cambios[id]))!==v.k);};
@@ -2245,8 +2279,9 @@ function tocar(busca,suelta){let t=null,id=0,ult=0;const corta=()=>{clearTimeout
 // ---- 3D ----
 const G={};['fijo','mueble','coc','sillas','casita','sillon'].forEach(k=>{G[k]=new THREE.Group();furn.add(G[k]);});
 (function(){const c=(m,x,z,rot,o,col,p)=>{const g=new THREE.Group();MAKE[m](g,m==='cucheta'?madera(col,.55):mat(col,.6),o);g.position.set(x,0,z);g.rotation.y=rot*Math.PI/2;p.add(g);};
- c('cucheta',W-1,L-.5,2,{w:2,d:1,h:2.30},'#d6ad72',G.fijo);
  c('cubos',W-2.06-.375,L-.175,2,{w:.75,d:.35,h:.90},'#f6f3ee',G.coc);c('gabinete',W-2.06-.75-.04-.225,L-.20,2,{w:.45,d:.40,h:.90},'#f6f3ee',G.coc);})();
+let kCam='';function ponCama(){const d=R.d,k=[d.pa,d.cam,d.cl].join();if(k===kCam)return;kCam=k;G.fijo.traverse(o=>o.geometry&&o.geometry.dispose());G.fijo.clear();const c=camaR(d),l=esF(d)?d.cl:2,g=new THREE.Group();MAKE.cucheta(g,madera('#d6ad72',.55),{w:l,d:1,h:2.30});
+ g.position.set(W-(c.x0+c.x1)/2,0,(c.z0+c.z1)/2);g.rotation.y=!esF(d)?Math.PI:d.cam==='largo'?0:-Math.PI/2;G.fijo.add(g);}
 (function(){MAKE.casita(G.casita,mat('#f6f3ee',.7),JUEGO.casita);MAKE.sillon(G.sillon,mat(new THREE.Color('#5a3b69'),.9),JUEGO.sillon);['casita','sillon'].forEach(k=>G[k].traverse(o=>{if(o.isMesh)o.userData.sec='juegos';}));})();
 function ponJuegos(){[['casita','c'],['sillon','s']].forEach(([g,k])=>{const d=R.d;G[g].position.set(W-d[k+'x'],0,d[k+'z']);G[g].rotation.y=d[k+'r']*Math.PI/2;});}
 let abierto=false,mats={};const lin=new THREE.LineBasicMaterial({color:0x39413f,transparent:true,opacity:.28});
@@ -2258,13 +2293,13 @@ const TEJ=['#f3d9b8','#f3b9b0','#b9ddd0','#cdbfe6'].map(c=>tejido(c));
 const LIB=['#ef7f74','#5bbfae','#b79be0','#f3a9bd','#7dbb6c','#f7f3ea','#f2a65e'].map(c=>mat(new THREE.Color(c),.55));
 const parte=b=>b.mod==='coc'?'cocinita':/brazo/.test(b.g+b.n)?'ele':b.g==='Columna'?'columna':b.g==='Cajonera'?'cajones':/^(Mueble alto|Puente|Biblioteca)/.test(b.g)||/^(Repisa|Panel)/.test(b.n)?'arriba':'pared';
 G.coc.traverse(o=>{if(o.isMesh)o.userData.sec='cocinita';});
-function arma(){['mueble','sillas'].forEach(k=>{G[k].traverse(o=>o.geometry&&o.geometry.dispose());G[k].clear();});
- const gm=new THREE.Group(),gc=new THREE.Group();G.gm=gm;G.gc=gc;gm.position.set(DX1+D.t,0,0);gc.position.set(W-2.02,0,L);gc.rotation.y=Math.PI;G.mueble.add(gm,gc);
+function arma(){ponCama();['mueble','sillas'].forEach(k=>{G[k].traverse(o=>o.geometry&&o.geometry.dispose());G[k].clear();});
+ const gm=new THREE.Group(),gc=new THREE.Group();G.gm=gm;G.gc=gc;const fo=esF(R.d);if(fo){gm.position.set(W,0,L);gm.rotation.y=Math.PI;}else gm.position.set(DX1+D.t,0,0);gc.position.set(W-2.02,0,L);gc.rotation.y=Math.PI;G.mueble.add(gm,gc);
  R.P.forEach(b=>{const p=b.mod==='coc'?gc:gm;let cx=b.x+b.w/2,cz=b.z+b.d/2,ho=p;
-  if(abierto&&b.mov===1)cz+=.28;if(abierto&&b.mov===2)cx-=.28;
+  if(abierto&&b.mov===1)cz+=.28;if(abierto&&b.mov===2)cx-=.28;if(abierto&&b.mov===3)cx+=.28;
   if(b.pta){ho=new THREE.Group();ho.position.set(b.x,0,b.z);if(abierto)ho.rotation.y=-1.75;p.add(ho);cx=b.w/2;cz=b.d/2;}
   const m=B(b.w,b.h,b.d,mt(b.m),cx,b.y+b.h/2,cz,ho);m.userData.sec=parte(b);m.userData.b=b;
-  if(b.n==='Cajón · frente'||b.pta){const pl=b.pta;const tir=b.mov===2?[.016,.011,.11,cx-b.w/2-.007,b.y+b.h-.030,cz]:[pl?.011:.11,pl?.11:.011,.016,pl?b.w-.03:cx,pl?b.y+(b.y>1?.09:b.h-.12):b.y+b.h-.030,cz+b.d/2+.007];mesh(rcaja(THREE,tir[0],tir[1],tir[2],.005,3),M.laton,tir[3],tir[4],tir[5],ho);}});
+  if(b.n==='Cajón · frente'||b.pta){const pl=b.pta;const tir=b.mov===2||b.mov===3?[.016,.011,.11,cx+(b.mov===3?1:-1)*(b.w/2+.007),b.y+b.h-.030,cz]:[pl?.011:.11,pl?.11:.011,.016,pl?b.w-.03:cx,pl?b.y+(b.y>1?.09:b.h-.12):b.y+b.h-.030,cz+b.d/2+.007];mesh(rcaja(THREE,tir[0],tir[1],tir[2],.005,3),M.laton,tir[3],tir[4],tir[5],ho);}});
  // libros, canastos y plantas en los estantes, para ver la escala
  const dg=new THREE.Group(),dc=new THREE.Group();gm.add(dg);gc.add(dc);if(K3){
  R.A.forEach((a,i)=>{if(a.ad&&!abierto)return;const p=a.mod==='coc'?dc:dg;let x=a.x+.02,n=0;const fin=a.x+a.w*(.42+rnd(i*5+2)*.25),ult=[];while(x<fin&&n<26){const w=.017+rnd(i*13+n)*.021,h=Math.min(a.h-.03,.165+rnd(i*7+n*3)*.085),d=Math.min(a.d-.03,.14+rnd(i*3+n*5)*.04);K3.libro(w,h,d,LIB[Math.floor(rnd(i*3+n*11)*7)],x+w/2,a.y,d/2+.012+rnd(n+i)*.012,p);x+=w+.0015;n++;}
@@ -2272,25 +2307,32 @@ function arma(){['mueble','sillas'].forEach(k=>{G[k].traverse(o=>o.geometry&&o.g
  // lámpara, lapicero, plantita y cuadernos sobre la tapa
  const y0=D.alto,lx=R.a+R.S/2;K3.torno([[0,0],[.062,0],[.066,.006],[.062,.014],[.012,.018],[0,.018]],LIB[1],lx,y0,.15,dg);K3.palo([lx,y0+.012,.15],[lx,y0+.31,.15],.006,.006,M.laton,dg);
  const pan=new THREE.MeshStandardMaterial({color:'#fff3df',emissive:'#ffcf95',emissiveIntensity:.7,roughness:.9,side:THREE.DoubleSide});K3.torno([[.095,.245],[.052,.375]],pan,lx,y0,.15,dg);K3.M(new THREE.SphereGeometry(.024,18,14),new THREE.MeshStandardMaterial({color:'#fff',emissive:'#ffe2b5',emissiveIntensity:2.4}),lx,y0+.295,.15,dg);
- p1.position.set(DX1+D.t+lx,y0+.27,.17);p1.intensity=1.3;
+ gm.updateMatrix();p1.position.set(lx,y0+.27,.17).applyMatrix4(gm.matrix);p1.intensity=1.3;
  [.24,.76].forEach((q,i)=>{const g=new THREE.Group();g.position.set(R.a+R.S*q,y0,Math.min(D.prof-.18,.36));g.rotation.y=i?-.12:.1;dg.add(g);K3.caja(.21,.012,.28,LIB[i?2:0],0,.006,0,g,.003);K3.caja(.204,.008,.274,M.hoja,.004,.0065,0,g,.001);K3.palo([.02,.017,.07],[.10,.017,-.05],.0038,.0038,LIB[i?1:6],g);});
  K3.lapicero(lx+.17,y0,.12,dg,[LIB[0],LIB[1],LIB[2],LIB[6]]);K3.planta(lx-.18,y0,.13,1,dg);une(THREE,dg);une(THREE,dc);}
  // contramarco del lado del escritorio, con la medida cargada
- if(D.t>.004){B(D.t,DH+.10,.03,M.trim,-D.t/2,(DH+.10)/2,.015,gm);}
- if(D.sillas){const S=(x,z,rot,c)=>{const g=new THREE.Group();MAKE.silla(g,mat(new THREE.Color(c),.7),{w:.42,d:.42,h:.84});g.position.set(DX1+D.t+x,0,z);g.rotation.y=rot*Math.PI/2;G.sillas.add(g);};
+ if(D.t>.004){B(D.t,DH+.10,.03,M.trim,-D.t/2,(DH+.10)/2,.015,fo?(()=>{const g=new THREE.Group();g.position.set(DX1+D.t,0,0);g.userData.side='z0';g.visible=!(vi(vista).hide||[]).includes('z0');G.mueble.add(g);return g;})():gm);}
+ G.sillas.position.copy(gm.position);G.sillas.rotation.copy(gm.rotation);
+ if(D.sillas){const S=(x,z,rot,c)=>{const g=new THREE.Group();MAKE.silla(g,mat(new THREE.Color(c),.7),{w:.42,d:.42,h:.84});g.position.set(x,0,z);g.rotation.y=rot*Math.PI/2;G.sillas.add(g);};
   const ps=R.pies.slice().sort((a,b)=>b.w-a.w),z=D.prof+.10;
-  if(D.ele){const q=ps[0];if(q){S(q.x+(q.w-D.lp)/2,z,2,'#f3a9bd');}S(R.U-D.lp-.10,Math.min(D.lz-(D.lc?.36:0)-.26,.30+R.piesL/2+.1),1,'#a9dccd');}
-  else if(ps[0]&&ps[0].w>=1.0){S(ps[0].x+ps[0].w*.25,z,2,'#f3a9bd');S(ps[0].x+ps[0].w*.75,z,2,'#a9dccd');}else ps.slice(0,2).forEach((q,i)=>S(q.x+q.w/2,z,2,i?'#a9dccd':'#f3a9bd'));}
+  if(D.ele){const q=ps[0];if(q){S(fo?q.x+(q.w+D.lp)/2:q.x+(q.w-D.lp)/2,z,2,'#f3a9bd');}S(fo?D.lp+.10:R.U-D.lp-.10,Math.min(D.lz-(D.lc?.36:0)-.26,.30+R.piesL/2+.1),fo?3:1,'#a9dccd');}
+  else if(ps[0]&&ps[0].w>=1.0&&!(fo&&ps[1]&&ps[1].w>=.5)){S(ps[0].x+ps[0].w*.25,z,2,'#f3a9bd');S(ps[0].x+ps[0].w*.75,z,2,'#a9dccd');}else ps.slice(0,2).forEach((q,i)=>S(q.x+q.w/2,z,2,i?'#a9dccd':'#f3a9bd'));}
  ponJuegos();visibles();F.mate();}
-function visibles(){const o=(VI[vista]||{}).sin||[];G.fijo.visible=!o.includes('fijo');G.coc.visible=!D.coc&&!o.includes('coc');if(G.gm){G.gm.visible=!o.includes('escr');G.gc.visible=!o.includes('coc');}G.sillas.visible=!o.includes('escr');G.casita.visible=!!D.ca&&!o.includes('casita');G.sillon.visible=!!D.si&&!o.includes('sillon');}
+function visibles(){const o=(vi(vista)||{}).sin||[];G.fijo.visible=!o.includes('fijo');G.coc.visible=!D.coc&&!esF(D)&&!o.includes('coc');if(G.gm){G.gm.visible=!o.includes('escr');G.gc.visible=!o.includes('coc');}G.sillas.visible=!o.includes('escr');G.casita.visible=!!D.ca&&!o.includes('casita');G.sillon.visible=!!D.si&&!o.includes('sillon');}
 // fit: medio ancho y medio alto (m) que tienen que entrar en pantalla, sea cual sea su forma
 const VI={frente:{p:[(DX1+W)/2-.30,1.45,L+.95],t:[(DX1+W)/2-.06,1.02,0],fit:[1.20,1.42],hide:['zL'],sin:['fijo','coc','sillon','casita']},
  cocinita:{p:[W-2.62,1.50,-1.15],t:[W-2.62,1.02,L],fit:[1.45,1.42],hide:['z0'],sin:['escr','sillon']},
  todo:{p:[PD-.6,6.3,L/2],t:[W-1.35,.55,L/2],fit:[2.65,1.95],hide:['ceil','x0','z0','sky']},
  costado:{p:[PD+.45,1.65,2.75],t:[W-.75,.85,.25],fov:64},
  planta:{p:[W/2,9.5,L/2+.01],t:[W/2,0,L/2],fit:[2.2,2.75],hide:['ceil','sky']}};
+// las mismas vistas cuando el escritorio va en la pared del fondo
+const VF={frente:{p:[W-1.52,1.45,-1.05],t:[W-1.60,1.06,L],fit:[1.86,1.36],hide:['z0'],sin:['fijo','sillon','casita']},
+ cocinita:{p:[PD+.22,1.64,3.30],t:[W-1.15,.95,.45],fov:70},
+ costado:{p:[PD+.30,1.68,1.05],t:[W-1.35,.90,L-.15],fov:66},
+ esquina:{p:[PD+.35,1.62,.55],t:[W-1.55,1.0,L],fit:[1.95,1.30],hide:[],sin:['fijo','coc','casita','sillon']}};
+const vi=k=>esF(D)&&VF[k]||VI[k];
 let vista='frente';
-function ver(k,ya){const vAnt=vista;vista=k;cierraGlobo();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));const v=VI[k],h=v.hide||[];
+function ver(k,ya){const vAnt=vista;vista=k;cierraGlobo();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));const v=vi(k),h=v.hide||[];
  scene.traverse(o=>{if(o.userData.side!==undefined)o.visible=!h.includes(o.userData.side);});visibles();
  const p0=persp.position.clone(),t0=controls.target.clone(),f0=persp.fov,p1=mir(v.p),t1=mir(v.t),as=canvas.clientWidth/Math.max(1,canvas.clientHeight);
  const f1=v.fit?2*Math.atan(Math.max(v.fit[1],v.fit[0]/as)/p1.distanceTo(t1))*180/Math.PI:(as<1?70:v.fov);
@@ -2308,9 +2350,9 @@ canvas.addEventListener('pointermove',e=>{const l=lleva;if(!l||e.pointerId!==l.i
 const suelta=e=>{const l=lleva;if(!l)return;lleva=null;controls.enabled=true;if(!l.m)return;if(e.type==='pointercancel'){ponJuegos();sucio=2;return;}const n=Object.assign({},D);n[l.k+'x']=l.nx;n[l.k+'z']=l.nz;n[l.k+'r']=R.d[l.k+'r'];n[l.k==='s'?'sa':'cm']=1;if(act==='b')nombre='';cambia(n);};
 canvas.addEventListener('pointerup',suelta);canvas.addEventListener('pointercancel',suelta);
 // qué parte del mueble hay en ese punto de la pantalla
-const NOM={pared:'la mesa',cajones:'la cajonera',columna:'la columna',arriba:'lo de arriba',ele:'el brazo en L',cocinita:'las columnas',juegos:'la casita y el sillón',colores:'los colores'};
+const NOM={pared:'la mesa',cajones:'la cajonera',columna:'la columna',arriba:'lo de arriba',ele:'la forma',cocinita:'las columnas',juegos:'la casita y el sillón',colores:'los colores'};
 function busca(x,y){apunta({clientX:x,clientY:y});const h=rayo.intersectObjects([G.mueble,G.sillas,G.coc,G.casita,G.sillon,G.fijo],true).find(q=>q.object.isMesh&&seVe(q.object));if(!h)return null;const u=h.object.userData;let o=h.object;
- for(let q=o;q;q=q.parent){if(q===G.sillas)return {sec:'colores',t:'las sillas',foco:'[data-k="sillas"]'};if(q===G.fijo)return null;if(q===G.casita)return {sec:'juegos',t:'la casita',foco:'[data-k="ca"]'};if(q===G.sillon)return {sec:'juegos',t:'el sillón',foco:'[data-k="si"]'};if(q===G.coc)return {sec:'cocinita',t:'lo que va en la cocinita',foco:'[data-k="coc"]'};if(q===G.gm||q===G.gc)o=q;}
+ for(let q=o;q;q=q.parent){if(q===G.sillas)return {sec:'colores',t:'las sillas',foco:'[data-k="sillas"]'};if(q===G.fijo)return {sec:'pared',t:'dónde va la cama',foco:esF(D)?'[data-k="cam"]':'[data-k="pa"]'};if(q===G.casita)return {sec:'juegos',t:'la casita',foco:'[data-k="ca"]'};if(q===G.sillon)return {sec:'juegos',t:'el sillón',foco:'[data-k="si"]'};if(q===G.coc)return {sec:'cocinita',t:'lo que va en la cocinita',foco:'[data-k="coc"]'};if(q===G.gm||q===G.gc)o=q;}
  const mod=o===G.gc?'coc':'escr',b=u.b;let v=o.worldToLocal(h.point.clone());if(b&&b.pta)v=new THREE.Vector3(b.x+b.w/2,h.point.y,b.z);
  const caj=b&&/^Cajón/.test(b.n),z=!caj&&!(b&&/lateral|techo|zócalo/.test(b.n))&&R.Z.find(z=>z.mod===mod&&v.x>=z.x-.01&&v.x<=z.x+z.w+.01&&v.y>=z.y[0]-.005&&v.y<=z.y[z.y.length-1]+.01);
  if(z){const fi=Math.max(0,z.y.findIndex((q,i)=>i&&v.y<=q)-1),k=z.k;return {sec:{ag:'arriba',kg:'columna',og:'cocinita'}[k],t:b&&b.pta?'esta puerta':'estos estantes',foco:`[data-gk="${k}"]`,antes(){const n=grDe(k).F.length;grSel[k]=Math.min(n-1,z.y.length-1===n?fi:n-1);}};}
@@ -2325,7 +2367,7 @@ new ResizeObserver(resize).observe(canvas);
 Promise.all(cargas).then(()=>{sucio=3;});
 
 // ---- panel ----
-const seg=(k,rot)=>`<div class="fila"><span class="rot">${rot}</span><div class="seg" role="group" aria-label="${rot}">${OPC[k].map((o,i)=>`<button type="button" data-k="${k}" data-i="${i}" aria-pressed="${D[k]===o[0]}">${o[1]}</button>`).join('')}</div></div>`;
+const seg=(k,rot)=>`<div class="fila"><span class="rot">${rot}</span><div class="seg" role="group" aria-label="${rot}">${OPC[k].map((o,i)=>`<button type="button" data-k="${k}" data-i="${i}" aria-pressed="${D[k]===o[0]}">${esF(D)&&k!=='pa'?o[1].replace('Lado puerta','Lado placard'):o[1]}</button>`).join('')}</div></div>`;
 const num=(k,rot,u)=>{const n=RANGO[k][2]===1,v=R.d[k]!==undefined?R.d[k]:D[k];return `<div class="fila"><label class="rot" for="n-${k}">${rot}</label><div class="paso"><button type="button" data-s="${k}" data-q="-1" aria-label="Menos">−</button><input id="n-${k}" data-n="${k}" inputmode="decimal" value="${n?v:f(v)}"><i>${u===undefined?(n?'':'m'):u}</i><button type="button" data-s="${k}" data-q="1" aria-label="Más">+</button></div></div>`;};
 const pal=(k,rot,L)=>`<div class="fila col"><span class="rot">${rot}: <b>${COL[D[k]][0]}</b></span><div class="pal">${L.map(c=>`<button type="button" data-c="${k}" data-v2="${c}" aria-pressed="${D[k]===c}" aria-label="${COL[c][0]}" title="${COL[c][0]}" style="background:${c==='mix'?'conic-gradient(#f2bcc6 0 25%,#a9dccd 0 50%,#c9b6e4 0 75%,#f8cfa9 0)':COL[c][1]}"></button>`).join('')}</div></div>`;
 const giro=(k,n)=>`<div class="bs"><button type="button" class="gr g2" data-g="${k}">Girar ${n}</button><button type="button" class="gr g2" data-l="${k[0]}">Volver a su lugar</button></div>`;
@@ -2336,12 +2378,12 @@ const GR=k=>{const z=R.Z.find(q=>q.k===k);if(!z)return null;const d=R.d,H=z.y[z.
 let grAh=0;function grGuarda(n,k,g){const t=g.F.map(q=>q.c.join('')).join(''),q=!t.includes('p')?0:!t.includes('a')?2:1;if(k==='ag'){n.arr=['biblio','mixto','puertas'][q];if(grAh)n.ah=grAh;grAh=0;}else n[k==='kg'?'kt':'ot']=['abierto','mixto','puertas'][q];}
 const LC=Object.keys(COL).filter(c=>c!=='mix');
 const SEC=[
- ['pared','La pared y la mesa',()=>num('t','Contramarco de la puerta')+`<p class="nota">1,92 − ${f(D.t)} = <b>${f(R.U)} m</b> útiles. El contramarco está calculado por foto: medilo y cargalo acá.</p>`+seg('tope','Largo')+(D.tope?'':num('ancho','Largo del mueble'))+num('alto','Altura de la tapa')+num('prof','Profundidad')+seg('esp','Espesor de la tapa (m)')+seg('apoyo','Patas')],
+ ['pared','La pared y la mesa',()=>seg('pa','El escritorio va en')+(esF(D)?seg('cam','La cama, en la pared de la puerta')+num('cl','Largo de la cama')+`<p class="nota">${D.cam==='largo'?'A lo largo hay 1,92 m hasta el hueco de la puerta. La cama de hoy mide 2,00 × 1,00 m.':'Con la cabecera contra la pared de la puerta y separada 0,15 m de la ventana, por la cortina. Mide 2,00 × 1,00 m.'}</p><p class="nota">La pared del fondo tiene <b>3,44 m</b>, de la ventana al placard.</p>`:'')+(esF(D)?'':num('t','Contramarco de la puerta')+`<p class="nota">1,92 − ${f(D.t)} = <b>${f(R.U)} m</b> útiles. El contramarco está calculado por foto: medilo y cargalo acá.</p>`)+seg('tope','Largo')+(D.tope?'':num('ancho','Largo del mueble'))+num('alto','Altura de la tapa')+num('prof','Profundidad')+seg('esp','Espesor de la tapa (m)')+seg('apoyo','Patas')],
  ['cajones','Cajonera abajo',()=>seg('caj','Dónde')+(D.caj==='no'?'':num('cw','Ancho')+num('cn','Cajones'))],
  ['columna','Columna al lado del escritorio',()=>(D.ele?'<p class="nota">Con el escritorio en L no hay lugar para la columna del lado de la ventana.</p>':'')+seg('col','Dónde')+(D.col==='no'?'':num('kw','Ancho')+num('kh','Altura')+num('kp','Profundidad')+num('kn','Cajones')+seg('kt','Arriba de los cajones')+grUI('kg'))],
  ['arriba','Arriba del escritorio',()=>seg('arr','Qué va')+(D.arr==='no'?'':num('ay','Arranca a')+(D.arr==='estantes'?num('an','Repisas'):grUI('ag')+num('ah','Altura del mueble'))+num('ap','Profundidad'))+seg('fondo','Panel en la pared')],
  ['ele','Forma',()=>seg('ele','Escritorio')+(D.ele?num('lz','Largo contra la ventana')+num('lp','Profundidad del brazo')+seg('lc','Cajonera del brazo'):'')],
- ['cocinita','Donde está la cocinita',()=>seg('coc','Qué va')+(D.coc?num('ow','Ancho de cada una')+num('oh','Altura')+num('op','Profundidad')+num('on','Cajones en cada una')+seg('ot','Arriba de los cajones')+grUI('og'):'<p class="nota">Hay 1,44 m entre la cucheta y el placard.</p>')],
+ ['cocinita','Donde está la cocinita',()=>esF(D)?'<p class="nota">Con el escritorio en la pared del fondo, la cocinita sale y ese lugar lo ocupa la mesa. Para sumar guardado, poné columnas en «Columna».</p>':seg('coc','Qué va')+(D.coc?num('ow','Ancho de cada una')+num('oh','Altura')+num('op','Profundidad')+num('on','Cajones en cada una')+seg('ot','Arriba de los cajones')+grUI('og'):'<p class="nota">Hay 1,44 m entre la cucheta y el placard.</p>')],
  ['juegos','Casita y sillón',()=>'<p class="nota">Se arrastran con el dedo en la imagen.</p>'+seg('ca','Casita de muñecas')+(D.ca?num('cx','Casita a la pared de la ventana')+num('cz','Casita a la pared de la puerta')+giro('cr','casita'):'')+seg('si','Sillón violeta')+(D.si?num('sx','Sillón a la pared de la ventana')+num('sz','Sillón a la pared de la puerta')+giro('sr','sillón'):'')+'<p class="nota">Las distancias van hasta el centro de cada uno. Los tamaños están calculados por foto: casita 0,65 × 0,32 × 1,15 m y sillón 0,75 × 0,80 × 0,80 m.</p>'],
  ['colores','Colores',()=>pal('cu','Mueble',LC)+pal('ta','Tapa y repisas',LC)+pal('fr','Frentes',LC.concat('mix'))+seg('sillas','Mostrar sillas')]];
 const COR={pared:'Mesa',cajones:'Cajones',columna:'Columna',arriba:'Arriba',ele:'Forma',cocinita:'Cocinita',juegos:'Juegos',colores:'Colores'},VSEC={juegos:'todo',cocinita:'cocinita',ele:'costado',pared:'frente',cajones:'frente',columna:'frente',arriba:'frente'};
@@ -2361,12 +2403,15 @@ $('#secs').addEventListener('change',e=>{const kg=e.target.dataset.gn;if(kg){let
  const w=r3(Math.min(g[1],Math.max(g[0],v)));if(w!==r3(v))aviso('Esa medida va de '+(g[2]===1?g[0]:f(g[0])+' m')+' a '+(g[2]===1?g[1]:f(g[1])+' m'));set(k,w);});
 function aviso(t){const a=$('#aviso');a.textContent=t;a.classList.add('on');clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.classList.remove('on'),2800);}
 
-const gal=$('#gal');gal.innerHTML=MODELOS.map((m,i)=>{const r=piezas(m.d);return `<button type="button" class="op c${i%6}" data-m="${i}"><span class="dib"><span class="a">${frenteSVG(r,'escr',1)}</span>${m.d.coc?`<span class="b">${frenteSVG(r,'coc',1)}<em>cocinita</em></span>`:''}</span><b>${i+1}. ${m.n}</b><span class="tx">${m.t}</span><span class="da">${r.H.caj} cajones · ${f(r3(r.H.est))} m de estantes${r.H.pta?' · '+r.H.pta+' puertas':''}</span></button>`;}).join('');
-gal.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=MODELOS[+b.dataset.m];alBorrador(Object.assign({},m.d,['t','ca','si','cm','cx','cz','cr','sa','sx','sz','sr'].reduce((o,k)=>(o[k]=D[k],o),{})),m.n);ver('frente');};
+const MOD=()=>esF(D)?MODF:MODELOS;
+const gal=$('#gal');let galPa='';function galeria(){if(galPa===D.pa)return;galPa=D.pa;$('#donde').innerHTML=OPC.pa.map((o,i)=>`<button type="button" data-pa="${o[0]}" aria-pressed="${D.pa===o[0]}">${o[1]}</button>`).join('');
+ gal.innerHTML=MOD().map((m,i)=>{const r=piezas(m.d);return `<button type="button" class="op c${i%6}${esF(m.d)?' an':''}" data-m="${i}"><span class="dib"><span class="a">${frenteSVG(r,'escr',1)}</span>${m.d.coc?`<span class="b">${frenteSVG(r,'coc',1)}<em>cocinita</em></span>`:''}</span><b>${i+1}. ${m.n}</b><span class="tx">${m.t}</span><span class="da">${r.H.caj} cajones · ${f(r3(r.H.est))} m de estantes${r.H.pta?' · '+r.H.pta+' puertas':''}</span></button>`;}).join('');gal.scrollLeft=0;}
+$('#donde').onclick=e=>{const b=e.target.closest('[data-pa]');if(b)otraPared(b.dataset.pa);};
+gal.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=MOD()[+b.dataset.m];alBorrador(Object.assign({},m.d,['t','ca','si','cm','cx','cz','cr','sa','sx','sz','sr','cam','cl'].reduce((o,k)=>(o[k]=D[k],o),{})),m.n);ver('frente');};
 
 function planos(){const x=despiece(R),d=D,fila=q=>`<tr><td>${q.q}</td><td>${q.n}</td><td>${f(q.c[0])}</td><td>${f(q.c[1])}</td><td>${f(q.c[2])}</td></tr>`,tabla=m=>{const L=x.L.filter(q=>q.mod===m);return L.length?`<div class="tw"><table><thead><tr><th>Cant.</th><th>Pieza</th><th>Largo</th><th>Ancho</th><th>Esp.</th></tr></thead><tbody>${L.map(fila).join('')}</tbody></table></div>`:'';};
- $('#pl').innerHTML=`<figure><figcaption>Frente · pared de la puerta</figcaption>${frenteSVG(R,'escr')}</figure>`+(d.coc?`<figure><figcaption>Frente · donde está la cocinita</figcaption>${frenteSVG(R,'coc')}</figure>`:'')+`<figure><figcaption>Planta del cuarto</figcaption>${plantaSVG(R)}</figure>
- <h3>Medidas generales</h3><ul class="med"><li>Escritorio: ${f(R.S)} × ${f(d.prof)} × ${f(d.alto)} m, tapa de ${f(d.esp)} m</li>${d.ele?`<li>Brazo en L: ${f(d.lz)} m desde la pared de la puerta, ${f(d.lp)} m de profundidad</li>`:''}${d.col!=='no'?`<li>Columna: ${f(d.kw)} × ${f(d.kp)} × ${f(d.kh)} m</li>`:''}${d.arr!=='no'?`<li>Arriba: desde ${f(d.ay)} m del piso, ${f(d.ap)} m de profundidad${d.arr==='estantes'?'':', '+f(d.ah)+' m de alto'}</li>`:''}${d.coc?`<li>${d.coc===2?'2 columnas':'Columna'} en la cocinita: ${f(d.ow)} × ${f(d.op)} × ${f(d.oh)} m${d.coc===2?' cada una':''}</li>`:''}<li>Colores: mueble ${COL[d.cu][0].toLowerCase()}, tapa ${COL[d.ta][0].toLowerCase()}, frentes ${COL[d.fr][0].toLowerCase()}</li></ul>
+ $('#pl').innerHTML=`<figure><figcaption>Frente · pared ${esF(D)?'del fondo':'de la puerta'}</figcaption>${frenteSVG(R,'escr')}</figure>`+(d.coc?`<figure><figcaption>Frente · donde está la cocinita</figcaption>${frenteSVG(R,'coc')}</figure>`:'')+`<figure><figcaption>Planta del cuarto</figcaption>${plantaSVG(R)}</figure>
+ <h3>Medidas generales</h3><ul class="med"><li>Escritorio: ${f(R.S)} × ${f(d.prof)} × ${f(d.alto)} m, tapa de ${f(d.esp)} m</li>${d.ele?`<li>Brazo en L: ${f(d.lz)} m desde la pared ${esF(D)?'del fondo':'de la puerta'}, ${f(d.lp)} m de profundidad</li>`:''}${d.col!=='no'?`<li>Columna: ${f(d.kw)} × ${f(d.kp)} × ${f(d.kh)} m</li>`:''}${d.arr!=='no'?`<li>Arriba: desde ${f(d.ay)} m del piso, ${f(d.ap)} m de profundidad${d.arr==='estantes'?'':', '+f(d.ah)+' m de alto'}</li>`:''}${d.coc?`<li>${d.coc===2?'2 columnas':'Columna'} en la cocinita: ${f(d.ow)} × ${f(d.op)} × ${f(d.oh)} m${d.coc===2?' cada una':''}</li>`:''}<li>Colores: mueble ${COL[d.cu][0].toLowerCase()}, tapa ${COL[d.ta][0].toLowerCase()}, frentes ${COL[d.fr][0].toLowerCase()}</li></ul>
  <h3>Lista de piezas (m)</h3>${tabla('escr')}${d.coc?'<h3>Piezas de la cocinita</h3>'+tabla('coc'):''}
  <h3>Materiales, aproximado</h3><ul class="med"><li>Placa de 0,018 m: ${f(r3(x.a18))} m², ${x.placas} ${x.placas===1?'placa':'placas'} de 2,60 × 1,83 con 15 % de desperdicio</li><li>Tapa y repisas: ${f(r3(x.at))} m²</li>${R.H.caj?`<li>${R.H.caj} pares de correderas telescópicas</li>`:''}${R.H.bis?`<li>${R.H.bis} bisagras</li>`:''}</ul>
  <p class="nota">Las piezas salen del dibujo, para pedir presupuesto. Antes de cortar, el carpintero tiene que medir en el cuarto y ajustar las luces de los cajones a sus correderas.</p>`;}
@@ -2377,7 +2422,7 @@ function pinta(){mats={};R=piezas(D);arma();nuevo=1;cierraGlobo();
  const c=controles(R),n=c.filter(q=>q[0]==='no').length,o=c.filter(q=>q[0]==='ojo').length;
  $('#chk').innerHTML=c.map(q=>`<li class="${q[0]}">${esc(q[1])}</li>`).join('');
  const b=$('#estado');b.className=n?'no':o?'ojo':'ok';b.textContent=n?'No cierra':o?'Entra · '+o+' a mirar':'Entra bien';$('#sumario').textContent=resumen(R);
- if(SIN3D)$('#sin3d').innerHTML=frenteSVG(R,'escr');$('#undo').disabled=!hist.length;panelDis();planos();gal.querySelectorAll('.op').forEach((q,i)=>q.classList.toggle('on',act==='b'&&MODELOS[i].n===nombre));tira();}
+ if(SIN3D)$('#sin3d').innerHTML=frenteSVG(R,'escr');$('#undo').disabled=!hist.length;$('[data-v=cocinita]').textContent=esF(D)?'La cama':'Cocinita';panelDis();planos();galeria();gal.querySelectorAll('.op').forEach((q,i)=>q.classList.toggle('on',act==='b'&&MOD()[i].n===nombre));tira();}
 const resumen=r=>r.H.caj+' cajones · '+f(r3(r.H.est))+' m de estantes'+(r.H.pta?' · '+r.H.pta+' puertas':'');
 $('#undo').onclick=()=>{const h=hist.pop();if(!h)return;guardaHist();const v=h.a!=='b'&&ver_(h.a);act=v?h.a:'b';nombre=h.n;ultK='';D=limpia(h.d);pinta();aviso('Volviste un paso atrás');};
 $('#abrir').onclick=e=>{abierto=!abierto;e.currentTarget.setAttribute('aria-pressed',abierto);$('#abrir span').textContent=abierto?'Cerrar':'Abrir';arma();nuevo=1;};
@@ -2390,13 +2435,13 @@ document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>tab(b.dataset.t
 // tomas en buena calidad para el PDF, sin mover lo que se ve en pantalla
 Object.assign(VI,{esquina:{p:[W-2.62,1.55,3.25],t:[W-.98,.98,0],fit:[1.42,1.05],hide:[],sin:['fijo','coc','casita','sillon']}});
 function toma(k,o){o=o||{};const v0=vista,ab=abierto,si=D.sillas,pos=persp.position.clone(),tg=controls.target.clone(),fv=persp.fov,pr=renderer.getPixelRatio(),AW=1800,AH=o.alto||1080;let u;
- try{if(!!o.abre!==ab||o.sillas===0){abierto=!!o.abre;if(o.sillas===0)D.sillas=0;arma();}vista=k;if(k==='esquina'){const al=Math.max(1.35,D.col!=='no'?D.kh:0,D.arr==='no'?0:D.arr==='estantes'?D.ay+(D.an-1)*.32+.28:D.ay+D.ah);VI.esquina.t[1]=al/2-.02;VI.esquina.fit=[1.42,al/2+.30];}const v=VI[k],h=v.hide||[];scene.traverse(q=>{if(q.userData.side!==undefined)q.visible=!h.includes(q.userData.side);});visibles();
+ try{if(!!o.abre!==ab||o.sillas===0){abierto=!!o.abre;if(o.sillas===0)D.sillas=0;arma();}vista=k;const v=vi(k);if(k==='esquina'){const al=Math.max(1.35,D.col!=='no'?D.kh:0,D.arr==='no'?0:D.arr==='estantes'?D.ay+(D.an-1)*.32+.28:D.ay+D.ah);v.t[1]=al/2-.02;v.fit=[esF(D)?1.95:1.42,al/2+.30];}const h=v.hide||[];scene.traverse(q=>{if(q.userData.side!==undefined)q.visible=!h.includes(q.userData.side);});visibles();
   const p=mir(v.p),t=mir(v.t);persp.aspect=AW/AH;persp.fov=v.fit?2*Math.atan(Math.max(v.fit[1],v.fit[0]/persp.aspect)/p.distanceTo(t))*180/Math.PI:v.fov;persp.position.copy(p);persp.lookAt(t);persp.updateProjectionMatrix();renderer.setPixelRatio(1);renderer.setSize(AW,AH,false);F.tam(AW,AH);F.foto(persp,40);u=canvas.toDataURL('image/jpeg',.9);}
- finally{D.sillas=si;abierto=ab;vista=v0;renderer.setPixelRatio(pr);arma();resize();scene.traverse(q=>{if(q.userData.side!==undefined)q.visible=!(VI[v0].hide||[]).includes(q.userData.side);});visibles();persp.position.copy(pos);controls.target.copy(tg);persp.fov=fv;persp.updateProjectionMatrix();persp.lookAt(tg);sucio=3;}
+ finally{D.sillas=si;abierto=ab;vista=v0;renderer.setPixelRatio(pr);arma();resize();scene.traverse(q=>{if(q.userData.side!==undefined)q.visible=!(vi(v0).hide||[]).includes(q.userData.side);});visibles();persp.position.copy(pos);controls.target.copy(tg);persp.fov=fv;persp.updateProjectionMatrix();persp.lookAt(tg);sucio=3;}
  return u;}
 let pdfListo=null;
 async function hacePDF(){const dl=$('#dpdf'),v=act!=='b'&&ver_(act),n=titulo();$('#pdfest').textContent='Armando el PDF…';$('#pdfbs').hidden=true;dl.showModal();anim=null;await new Promise(r=>setTimeout(r,120));
- try{const fo={};if(!SIN3D){fo.principal=toma('esquina',{alto:1188});fo.vistas=[['De frente',toma('frente')],['Con los cajones y las puertas abiertos',toma('esquina',{abre:1,sillas:0})]];if(!D.coc)fo.vistas.push(['De costado',toma('costado')]);else fo.vistas.push(['Donde está la cocinita',toma('cocinita',{abre:1})]);fo.vistas.push(['El cuarto completo',toma('todo')]);}
+ try{const fo={};if(!SIN3D){fo.principal=toma('esquina',{alto:1188});fo.vistas=[['De frente',toma('frente')],['Con los cajones y las puertas abiertos',toma('esquina',{abre:1,sillas:0})]];if(esF(D))fo.vistas.push(['De costado',toma('costado')],['La cama, en la pared de la puerta',toma('cocinita')]);else if(!D.coc)fo.vistas.push(['De costado',toma('costado')]);else fo.vistas.push(['Donde está la cocinita',toma('cocinita',{abre:1})]);fo.vistas.push(['El cuarto completo',toma('todo')]);}
   const b=await armaPDF({R,titulo:n,autor:v?v.q:'',comentario:v?v.c:'',fotos:fo,link:link()}),nom=('Escritorio de las chicas'+(n?' - '+n:'')).replace(/[^\wáéíóúñüÁÉÍÓÚÑÜ .-]/g,'')+'.pdf';
   if(pdfListo)URL.revokeObjectURL(pdfListo.u);pdfListo={b,nom,u:URL.createObjectURL(b)};const a=$('#pdfbaja');a.href=pdfListo.u;a.download=nom;let ok=false;try{ok=!!navigator.canShare&&navigator.canShare({files:[new File([b],nom,{type:'application/pdf'})]});}catch(e){}
   $('#pdfmanda').hidden=!ok;$('#pdfest').textContent='Listo: '+nom+' ('+(b.size/1048576).toFixed(1).replace('.',',')+' MB).';$('#pdfbs').hidden=false;}
@@ -2448,6 +2493,7 @@ $('#pisar').onclick=()=>guarda(true);$('#nueva').onclick=()=>guarda(false);
 addEventListener('online',()=>mandar());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.querySelector('dialog[open]')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))cargar();});
 if(SIN3D){canvas.hidden=true;$('.vs').hidden=true;$('#abrir').hidden=true;$('#sin3d').hidden=false;}
 pinta();resize();ver('frente',1);tab(dEnl?'dis':(ls.g('tab')||'opc'));cargar();
+if(paredF){otraPared('fondo');tab('opc');}
 window.__t={busca,irParte,hacePDF,get pdf(){return pdfListo},ver,pant:k=>{const v=new THREE.Vector3(0,.3,0);G[k].localToWorld(v);v.project(persp);const r=canvas.getBoundingClientRect();return [r.left+(v.x+1)/2*r.width,r.top+(1-v.y)/2*r.height];},set,ir,versiones,get act(){return act},get D(){return D},get R(){return R},link};
 })();
 </script>

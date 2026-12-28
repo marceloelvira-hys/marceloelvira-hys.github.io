@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {PD,W,L,H,DX0,DX1,DH,TRIM,WZ0,WZ1,SILL,WTOP} from './cuarto.js';
+import {PD,W,L,H,DX0,DX1,DH,TRIM,WZ0,WZ1,SILL,WTOP} from './cuarto.js?v=2';
 const rnd=s=>{const x=Math.sin(s)*10000;return x-Math.floor(x)};
 export const mat=(c,r=.75,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,...o});
 function parquet(){const c=document.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d'),n=12,pw=1024/n;
@@ -30,7 +30,7 @@ export const MK={
   B(.42,y-.04,.5,c,0,(y+.04)/2,-.03,g);const f=(y-.05)/4;for(let i=0;i<4;i++)B(.415,f-.008,.018,c,0,.05+f*(i+.5),.229,g);
   // lámpara, lapicero y cuadernos
   cyl(.06,.07,.02,M.tq,-w/2+.16,h+.01,-.15,g);cyl(.008,.008,.3,M.tq,-w/2+.16,h+.16,-.15,g);cyl(.04,.075,.11,M.tq,-w/2+.2,h+.32,-.1,g).rotation.z=.5;
-  cyl(.035,.035,.1,M.bk[0],w/2-.16,h+.05,-.18,g);[0,1,2].forEach(i=>B(.007,.15,.007,M.bk[i+1],w/2-.175+i*.014,h+.12,-.18,g));B(.21,.014,.28,M.bk[3],-.5,h+.007,.06,g);B(.21,.014,.28,M.bk[2],.48,h+.007,.05,g)},
+  cyl(.035,.035,.1,M.bk[0],w/2-.16,h+.05,-.18,g);[0,1,2].forEach(i=>B(.007,.15,.007,M.bk[i+1],w/2-.175+i*.014,h+.12,-.18,g));B(.21,.014,.28,M.bk[1],-.5,h+.007,.06,g);B(.21,.014,.28,M.bk[4],.48,h+.007,.05,g)},
  columna(g,c,w,d,h){const t=.018,yd=.83;[-1,1].forEach(s=>B(t,h,d,c,s*(w/2-t/2),h/2,0,g));B(w,t,d,c,0,h-t/2,0,g);B(w-2*t,h,.01,c,0,h/2,-d/2+.006,g);
   B(w-2*t,yd-.05,d-.03,c,0,.05+(yd-.05)/2,-.015,g);const f=(yd-.05)/4;for(let i=0;i<4;i++)B(w-.004,f-.008,.018,c,0,.05+f*(i+.5),d/2-.009,g);
   const n=(h-yd)/4;for(let i=0;i<4;i++){const y=yd+n*i;if(i)B(w-2*t,t,d-.01,c,0,y+t/2,-.005,g);if(i%2===0)libros(g,-w/2+.05,y+(i?t:.002),.04,8,i,.2);else B(.22,.13,.22,[M.tq,M.bk[2]][i>>1],.05,y+t+.066,.04,g)}},

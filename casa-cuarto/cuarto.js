@@ -24,6 +24,7 @@ const desk=[W-.9,.3,0],s1=[W-1.46,.7,2],s2=[W-.345,.7,2],cu=[W-1,L-.5,2],per=[W-
 export const OPT={
  A:{n:'Torres al lado de la cucheta',col:'#0f7a5c',p:{cucheta:cu,escritorio:desk,torre1:[W-2.23,L-.24,2],torre2:[W-2.69,L-.24,2],silla1:s1,silla2:s2,munecas:[.965,.16,0],sillon:[W-.57,2.05,3],perchero:per}},
  B:{n:'Estantes arriba del escritorio',col:'#d9482f',p:{cucheta:cu,escritorio:desk,estante1:[W-.8,.11,0,1.28],estante2:[W-.8,.11,0,1.62],silla1:s1,silla2:s2,munecas:[W-2.4,L-.16,2],sillon:[W-.57,2.05,3],perchero:per}},
+ C:{n:'Escritorio grande, la cama cambia de pared',col:'#c2703d',dim:{escritorio:2.8,estante1:2.6,estante2:2.6},p:{cucheta:[W-.65,1,3],escritorio:[W-1.42,L-.3,2],estante1:[W-1.42,L-.11,2,1.35],estante2:[W-1.42,L-.11,2,1.69],silla1:[W-.62,L-.7,0],silla2:[W-2.22,L-.7,0],munecas:[.965,.16,0],sillon:[W-.57,2.395,3]}},
  H:{n:'Cómo está hoy',col:'#7d8a86',p:{cucheta:cu,cocinita:[W-2.44,L-.175,2],heladerita:[W-3.05,L-.19,2],sillon:[W-2.55,L-.8,2],rack:[W-.74,.19,0],mesita:[W-1.15,1.3,0],munecas:[W-.34,2.12,3],perchero:per}}
 };
 export function estado(k){const o=OPT[k],r={};for(const id in DEF){const d=DEF[id],q=o.p[id]||[(PD+W)/2,L/2,d.wall?0:2,1.4];r[id]={x:q[0],z:q[1],r:q[2],y:q[3]||0,on:!!o.p[id],c:d.c,w:(o.dim&&o.dim[id])||d.w};if(d.wall&&!o.p[id]){r[id].z=d.d/2;r[id].x=W-.9}}return r}

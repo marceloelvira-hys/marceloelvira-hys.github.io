@@ -152,7 +152,7 @@
    "est": "opciones",
    "img": "escritorio",
    "f": "Un escritorio doble a medida, con lugar de guardado.",
-   "bajada": "El diseño se arma en el diseñador, con versiones por pestaña y PDF para el carpintero.",
+   "bajada": "Va en la pared de la puerta o, con la cama cambiada de lugar, en la pared del fondo: ahí entra uno de casi 3 metros. Se arma en el diseñador, con versiones y PDF para el carpintero.",
    "cotas": 1,
    "med": [
     [
@@ -168,6 +168,11 @@
     [
      "Puerta",
      "0,72 m",
+     "medido"
+    ],
+    [
+     "Pared del fondo, de la ventana al placard",
+     "3,44 m",
      "medido"
     ]
    ],
@@ -189,10 +194,29 @@
      "En L contra la ventana",
      "op/esc-ele",
      "/casa-escritorio/#d=eyJlc3AiOjAuMDM2LCJjYWoiOiJwdWVydGEiLCJjdyI6MC4zNiwiYXJyIjoiZXN0YW50ZXMiLCJheSI6MS4zNSwiYXAiOjAuMjQsImVsZSI6MSwibGMiOjF9"
+    ],
+    [
+     "En la pared del fondo",
+     "2,84 m, con una columna de cada lado",
+     "op/esc-fondo-col",
+     "/casa-escritorio/#d=eyJ0b3BlIjowLCJhbmNobyI6Mi44NCwicHJvZiI6MC42NSwiZXNwIjowLjAzNiwiY3ciOjAuMzYsImNvbCI6ImFtYmFzIiwia3ciOjAuNDQsImtoIjoyLjA1LCJrcCI6MC40Miwia3QiOiJtaXh0byIsImFyciI6Im1peHRvIiwiYXkiOjEuMzMsImFoIjowLjcyLCJhZyI6ImFhYS9wcHAiLCJwYSI6ImZvbmRvIn0"
+    ],
+    [
+     "Estantes y puertas",
+     "2,84 m, con dos cajoneras y puente",
+     "op/esc-fondo-puertas",
+     "/casa-escritorio/#d=eyJ0b3BlIjowLCJhbmNobyI6Mi44NCwicHJvZiI6MC42NSwiZXNwIjowLjAzNiwiY2FqIjoicHVudGFzIiwiY3ciOjAuNDIsImFyciI6Im1peHRvIiwiYXkiOjEuMzMsImFoIjowLjk2LCJhcCI6MC4zLCJmciI6ImFndWEiLCJhZyI6ImFhYWFhL3BhcHBhL3BwcHBwIiwicGEiOiJmb25kbyJ9"
+    ],
+    [
+     "La cama en la otra pared",
+     "Cama en la pared de la puerta, escritorio al fondo",
+     "op/esc-fondo-todo",
+     "/casa-escritorio/#d=eyJ0b3BlIjowLCJhbmNobyI6Mi44NCwicHJvZiI6MC42NSwiZXNwIjowLjAzNiwiY3ciOjAuMzYsImNvbCI6ImFtYmFzIiwia3ciOjAuNDQsImtoIjoyLjA1LCJrcCI6MC40Miwia3QiOiJtaXh0byIsImFyciI6Im1peHRvIiwiYXkiOjEuMzMsImFoIjowLjcyLCJhZyI6ImFhYS9wcHAiLCJwYSI6ImZvbmRvIn0"
     ]
    ],
    "falta": [
-    "Medir el contramarco de la puerta",
+    "Elegir la pared: la de la puerta o la del fondo",
+    "Si va en la de la puerta, medir el contramarco",
     "Elegir la versión final"
    ],
    "link": [
@@ -660,7 +684,7 @@
    "u": "trabajo",
    "c": 1,
    "det": [
-    "Pared de 1,92 m hasta el hueco de la puerta; descontar el contramarco (0,13 m estimado)",
+    "Según la versión: pared de la puerta, 1,92 m hasta el hueco (descontar el contramarco, 0,13 m estimado), o pared del fondo, 3,44 m",
     "Dos puestos y lugar de guardado",
     "El diseño con todas las medidas va en un PDF aparte"
    ]

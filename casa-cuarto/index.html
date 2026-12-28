@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Casa · Cuarto de las chicas</title>
-<meta property="og:title" content="El cuarto de las chicas"><meta property="og:description" content="2 armados en 3D, para mover los muebles"><meta property="og:image" content="https://marceloelvira-hys.github.io/casa-cuarto/img/og.jpg">
+<meta property="og:title" content="El cuarto de las chicas"><meta property="og:description" content="3 armados en 3D, para mover los muebles"><meta property="og:image" content="https://marceloelvira-hys.github.io/casa-cuarto/img/og.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a18);--ink:light-dark(#17302b,#e9f3ef);--mut:light-dark(#4d655f,#a9c0b9);--panel:light-dark(#eef7f3,#16282500);--line:light-dark(#cfe0da,#2b433d);--selva:light-dark(#0f5a48,#0b3f33);--coral:light-dark(#d9482f,#ff8169);--bor:light-dark(#6E1E2E,#e6a3b1);--rosa:light-dark(#fbe3e8,#3b2229)}
@@ -59,7 +59,7 @@ button{font:600 15px Outfit,system-ui,sans-serif;min-height:44px;border-radius:2
 .nu3{display:flex;gap:22px;flex-wrap:wrap;margin:6px 0 8px}.nu3 b{display:block;font-size:28px;line-height:1.05}.nu3 span{font-size:14px;color:var(--mut)}.nu3 b{color:var(--ink)}
 .top p{max-width:60ch}.an ul{margin:0;padding-left:20px;color:#e2f1ec;display:grid;gap:9px}.an .nota{color:#bfdcd2;margin-top:22px}
 .ed #dat{top:auto;bottom:8px;padding:5px 12px}.ed #dat b{display:inline;font-size:14px;margin-right:8px}
-</style></head><body><header class="top"><div class="w"><h1>El cuarto de las chicas</h1><p>Dos maneras de sumar el escritorio sin tapar la ventana. Con el dedo girás la maqueta, y con “Mover muebles” probás tu propio armado.</p></div></header>
+</style></head><body><header class="top"><div class="w"><h1>El cuarto de las chicas</h1><p>Tres maneras de sumar el escritorio. Con el dedo girás la maqueta, y con “Mover muebles” probás tu propio armado.</p></div></header>
 <div id="v"><canvas id="c" aria-label="Maqueta 3D del cuarto"></canvas><div id="ld">Armando la maqueta…</div><div id="dat" aria-live="polite"></div><div id="avi" role="status" hidden></div></div>
 <div class="w bar"><button id="mov" class="fu" aria-pressed="false">Mover muebles</button><button id="sha">Compartir este armado</button><button id="vol" hidden>Volver al original</button></div>
 <div id="no"><div class="ch" id="ops" role="group" aria-label="Armados"></div></div>
@@ -80,9 +80,9 @@ button{font:600 15px Outfit,system-ui,sans-serif;min-height:44px;border-radius:2
 <div><div class="big"><span><b id="n1"></b>cajones</span><span><b id="n2"></b>de estante</span><span><b id="n3"></b>de piso libre</span></div><ul class="ck"><li>Entran el escritorio y las dos torres</li><li>La ventana queda libre, con sus cortinas</li><li>No hay que mover la cucheta ni agujerear para estantes</li><li>La casa de muñecas y el sillón se quedan</li><li class="no">Las torres quedan enfrente del escritorio, no pegadas</li><li class="no">La casa de muñecas va detrás de la puerta y tapa unos 30 cm del placard</li></ul><button class="go" data-go="A">Verla en 3D</button></div></div>
 <p style="margin-top:20px"><b>Si preferís algo más liviano, la B:</b> estantes arriba del escritorio en lugar de las torres. Tiene 4 cajones en vez de 12, pero cuesta menos y la casa de muñecas queda en un lugar más cómodo para jugar.</p></div></section>
 
-<div id="lista"><div class="w" style="padding-top:30px;padding-bottom:18px"><h2>Las dos opciones</h2><p>Deslizá la foto: hay vistas desde arriba, desde adentro y la planta. En la planta, lo nuevo va en verde y los estantes en rojo.</p></div></div>
+<div id="lista"><div class="w" style="padding-top:30px;padding-bottom:18px"><h2>Las tres opciones</h2><p>Deslizá la foto: hay vistas desde arriba, desde adentro y la planta. En la planta, lo nuevo va en verde y los estantes en rojo.</p></div></div>
 
 <section class="an"><div class="w"><h2>Antes de comprar</h2><div class="g"><div><h3>Medir estas cosas</h3><ul><li>Desde la esquina de la ventana hasta el marco de la puerta: el escritorio necesita 1,80 m limpios.</li><li>Del piso al borde de abajo de la ventana: el sillón va debajo y no tiene que pasarlo (lo calculé en 80 cm).</li><li>La casa de muñecas, que está dibujada a ojo por las fotos. Detrás de la puerta hay unos 70 cm.</li></ul></div>
 <div><h3>Por seguridad</h3><ul><li>Atornillar las torres a la pared: miden 1,83 m y una nena se puede colgar de un cajón abierto.</li><li>Poner traba, reja o red en la ventana si no tiene: el sillón debajo sirve para treparse.</li></ul></div></div>
 <p class="nota">Hecho con el croquis de medidas del 28/12/2026. La cocinita, la heladerita y el mueble de cubos ya no están en las opciones, pero se pueden volver a poner con “Mover muebles”. Las medidas del escritorio y las torres son las del fabricante. Alturas, sillón y juguetes son estimados.</p></div></section>
-<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script><script type="module" src="app.js"></script></body></html>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script><script type="module" src="app.js?v=2"></script></body></html>

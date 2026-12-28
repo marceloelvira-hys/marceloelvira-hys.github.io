@@ -3,7 +3,7 @@ import {dibujo} from './nucleo/dibujos.js?v=2';
 import {cuenta,fuera,nf,nu,PISO,pdfVidrios,pdfPedido,xlsxPedido,baja,manda} from './nucleo/informes.js?v=2';
 const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${(window.IC||{})[n]||''}</svg>`;
-const J=f=>fetch('nucleo/'+f+'.json?v=4').then(r=>{if(!r.ok)throw new Error(f);return r.json()});
+const J=f=>fetch('nucleo/'+f+'.json?v=5').then(r=>{if(!r.ok)throw new Error(f);return r.json()});
 const app=$('#app'),dlg=$('#dlg');let DB,AMB,MAT,VID,limpiar=[];
 const P=id=>DB.proyectos.find(p=>p.id===id),M=id=>MAT.find(m=>m.id===id),T=id=>DB.trabajos.find(t=>t.id===id);
 const EST={idea:'Idea',opciones:'Opciones',elegido:'Elegido',obra:'En obra',listo:'Listo',pronto:'Próximamente'},ORI={medido:'Medido por Marce',plano:'Sale del plano',foto:'Estimado por foto, falta medir','3d':'Aproximado, sale del 3D',cuenta:'Cuenta'};
