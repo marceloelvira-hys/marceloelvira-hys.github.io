@@ -1,13 +1,14 @@
 // Luz de estudio para three.js, compartida por el diseñador del escritorio (r128) y la página de la casa (r160).
-// Mientras se mueve dibuja un cuadro común; al quedar quieto junta muchas tomas con el sol y el cielo corridos y sale con sombras suaves y sombra de contacto.
+// Mientras se mueve la cámara dibuja un cuadro común, con el brillo igualado al final; al quedar quieto junta muchas tomas con el sol y el cielo corridos y sale con sombras suaves y sombra de contacto.
+// Si cambia el mueble y la cámara no se movió (cambia), la imagen anterior queda en pantalla y la nueva entra fundida: sin relampagueo.
 export function luzFoto(T,R,S,o){
- const nueva=+T.REVISION>150,PI=nueva?Math.PI:1,N=o.n||96,c=o.centro;let n=0,A,B,U,w=0,h=0;
+ const nueva=+T.REVISION>150,PI=nueva?Math.PI:1,N=o.n||96,c=o.centro;let n=0,A,B,U,w=0,h=0,kk=1,hay=0,lim=20;
  R.toneMapping=T.NoToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
  const hemi=new T.HemisphereLight('#fffdf9','#dfcfc0',1),sol=new T.DirectionalLight('#ffe3c0',1),cie=new T.DirectionalLight('#ffffff',0);S.add(hemi,sol,sol.target,cie,cie.target);
  const cam=(l,q,far,m)=>{l.castShadow=true;l.shadow.mapSize.set(m,m);Object.assign(l.shadow.camera,{left:-q,right:q,top:q,bottom:-q,near:.1,far});l.shadow.bias=-.0004;l.shadow.normalBias=.012;};
  cam(sol,o.medio||3.7,24,2048);cam(cie,o.medio||3.7,12,1024);cie.target.position.copy(c);
  const ds=new T.Vector3().fromArray(o.sol).normalize(),lado=new T.Vector3().crossVectors(ds,new T.Vector3(0,1,0)).normalize(),arr=new T.Vector3().crossVectors(lado,ds),dv=new T.Vector3().fromArray(o.ventana).normalize(),lv=new T.Vector3().crossVectors(dv,new T.Vector3(0,1,0)).normalize(),v=new T.Vector3();
- const I=Object.assign({sol:2.9,hemi:1.0,cielo:1.75,vent:1.9,resto:.24,exp:1.13},o.luz||{}),fr=x=>x-Math.floor(x);
+ const I=Object.assign({sol:2.9,hemi:1.0,cielo:1.75,vent:1.9,resto:.24,exp:1.13,mov:.77},o.luz||{}),fr=x=>x-Math.floor(x);
  // reja de sol: una pared lejana con el hueco de la ventana, que sólo ve la luz del sol
  if(o.reja){const g=o.reja,s=new T.Shape();s.moveTo(-7,-6);s.lineTo(7,-6);s.lineTo(7,8);s.lineTo(-7,8);s.closePath();g.huecos.forEach(q=>{const p=new T.Path();p.moveTo(q[0],q[1]);p.lineTo(q[2],q[1]);p.lineTo(q[2],q[3]);p.lineTo(q[0],q[3]);p.closePath();s.holes.push(p)});
   const m=new T.Mesh(new T.ShapeGeometry(s),new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide}));m.castShadow=true;m.rotation.y=g.giro;m.position.fromArray(g.en).addScaledVector(ds,7.5);S.add(m);}
@@ -17,27 +18,36 @@ export function luzFoto(T,R,S,o){
   const p=new T.PMREMGenerator(R);S.environment=p.fromScene(e,.035).texture;p.dispose()})();
  const ortho=new T.OrthographicCamera(-1,1,1,-1,0,1),esc=new T.Scene(),vs='varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}';
  const mez=new T.ShaderMaterial({uniforms:{a:{value:null},b:{value:null},k:{value:1}},vertexShader:vs,fragmentShader:'uniform sampler2D a,b;uniform float k;varying vec2 q;void main(){gl_FragColor=mix(texture2D(a,q),min(texture2D(b,q),vec4(12.)),k);}',depthTest:false,depthWrite:false});
- const fin=new T.ShaderMaterial({uniforms:{a:{value:null},b:{value:null},k:{value:0},e:{value:I.exp}},vertexShader:vs,depthTest:false,depthWrite:false,fragmentShader:`uniform sampler2D a,b;uniform float k,e;varying vec2 q;
+ const fin=new T.ShaderMaterial({uniforms:{a:{value:null},b:{value:null},k:{value:0},e:{value:I.exp},g:{value:1}},vertexShader:vs,depthTest:false,depthWrite:false,fragmentShader:`uniform sampler2D a,b;uniform float k,e,g;varying vec2 q;
  vec3 neutro(vec3 c){float x=min(c.r,min(c.g,c.b)),f=x<.08?x-6.25*x*x:.04;c-=f;float p=max(c.r,max(c.g,c.b));if(p<.72)return c;float d=.28,np=1.-d*d/(p+d-.72);c*=np/p;float g=1.-1./(.15*(p-np)+1.);return mix(c,vec3(np),g);}
- void main(){vec3 c=mix(texture2D(a,q).rgb,texture2D(b,q).rgb,k)*e;vec2 z=q-.5;c*=1.-.22*dot(z,z);c=neutro(c);c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,1.06);c=clamp(c,0.,1.);c=mix(c*12.92,1.055*pow(max(c,vec3(1e-4)),vec3(1./2.4))-.055,step(.0031308,c));
+ void main(){vec3 c=mix(texture2D(a,q).rgb,texture2D(b,q).rgb*g,k)*e;vec2 z=q-.5;c*=1.-.22*dot(z,z);c=neutro(c);c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,1.06);c=clamp(c,0.,1.);c=mix(c*12.92,1.055*pow(max(c,vec3(1e-4)),vec3(1./2.4))-.055,step(.0031308,c));
  c+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;gl_FragColor=vec4(c,1.);}`});
  const cua=new T.Mesh(new T.PlaneGeometry(2,2),mez);cua.frustumCulled=false;esc.add(cua);
  const pasa=(m,t)=>{cua.material=m;R.setRenderTarget(t);R.render(esc,ortho)};
  const fuera=()=>[A,B,U].forEach(t=>t&&t.dispose());
- function tam(pw,ph){pw=Math.round(pw);ph=Math.round(ph);if(pw===w&&ph===h)return;w=pw;h=ph;n=0;fuera();const op={type:T.HalfFloatType,format:T.RGBAFormat,minFilter:T.LinearFilter,magFilter:T.LinearFilter};A=new T.WebGLRenderTarget(w,h,{...op,depthBuffer:false});B=new T.WebGLRenderTarget(w,h,{...op,depthBuffer:false});
+ function tam(pw,ph){pw=Math.round(pw);ph=Math.round(ph);if(pw===w&&ph===h)return;w=pw;h=ph;n=0;hay=0;fuera();C&&C.dispose();const op={type:T.HalfFloatType,format:T.RGBAFormat,minFilter:T.LinearFilter,magFilter:T.LinearFilter};A=new T.WebGLRenderTarget(w,h,{...op,depthBuffer:false});B=new T.WebGLRenderTarget(w,h,{...op,depthBuffer:false});
   if(nueva)U=new T.WebGLRenderTarget(w,h,{...op,samples:4});else U=new T.WebGLMultisampleRenderTarget(w,h,op);C=new T.WebGLRenderTarget(w,h,{...op,depthBuffer:false})}
  let C;
- const muestra=k=>{fin.uniforms.a.value=C.texture;fin.uniforms.b.value=A.texture;fin.uniforms.k.value=k;pasa(fin,null)};
+ const muestra=k=>{kk=k;fin.uniforms.g.value=1+1.1/Math.max(8,n);fin.uniforms.a.value=C.texture;fin.uniforms.b.value=A.texture;fin.uniforms.k.value=k;pasa(fin,null)};
  const escena=cm=>{R.shadowMap.needsUpdate=true;R.setRenderTarget(U);R.render(S,cm)};
- function mueve(cm){if(!w)return;n=0;hemi.intensity=I.hemi*PI;cie.intensity=0;sol.intensity=I.sol*PI;sol.position.copy(c).addScaledVector(ds,13);sol.target.position.copy(c);escena(cm);mez.uniforms.b.value=U.texture;mez.uniforms.k.value=1;pasa(mez,C);muestra(0)}
- function una(cm){const i=n+1,g=.7548776662*i,j=.5698402910*i;hemi.intensity=I.hemi*I.resto*PI;
-  const a1=fr(g+.31)*6.2832,r1=Math.sqrt(fr(j+.17))*.07;sol.position.copy(c).addScaledVector(ds,13).addScaledVector(lado,Math.cos(a1)*r1).addScaledVector(arr,Math.sin(a1)*r1);
-  if(i%5<2){const a=fr(g)*6.2832,r=Math.sqrt(fr(j))*.62;v.copy(dv).addScaledVector(lv,Math.cos(a)*r);v.y+=.22+Math.sin(a)*r*.8;cie.color.set('#fffaf2');cie.intensity=I.vent*PI*1.25}
-  else{const y=-.3+1.3*fr(g),s=Math.sqrt(Math.max(0,1-y*y)),a=fr(j)*6.2832;v.set(Math.cos(a)*s,y,Math.sin(a)*s);cie.color.set(y<0?'#ecd3bc':'#ffffff');cie.intensity=I.cielo*PI*(y<0?.7:1.65)}
+ function mueve(cm){if(!w)return;n=0;hay=1;lim=20;hemi.intensity=I.hemi*I.mov*PI;hemi.color.set('#f4fbff');cie.intensity=0;sol.intensity=I.sol*PI;sol.position.copy(c).addScaledVector(ds,13);sol.target.position.copy(c);escena(cm);mez.uniforms.b.value=U.texture;mez.uniforms.k.value=1;pasa(mez,C);muestra(0)}
+ // lo que se está viendo pasa a ser el punto de partida del fundido
+ const PRE=10;
+ function cambia(cm){if(!w)return;if(!hay)return mueve(cm);if(n){mez.uniforms.a.value=C.texture;mez.uniforms.b.value=A.texture;mez.uniforms.k.value=kk;pasa(mez,B);[B,C]=[C,B]}n=0;kk=0;lim=PRE+9}
+ // orden de las tomas para que el brillo promedio quede parejo desde el principio (medido en ocho vistas)
+ const ORD=[63,99,77,43,72,97,94,84,85,89,105,106,2,83,11,17,16,61,51,75,47,60,37,96,24,53,82,49,103,36,33,14,5,54,95,73,35,42,13,23,26,59,8,65,0,12,22,76,71,4,107,15,93,62,64,92,45,9,10,32,31,27,55,34,21,25,101,68,50,56,19,78,3,30,6,66,28,91,40,109,98,46,87,90,1,108,81,29,58,20,79,104,100,74,44,88,38,39,86,70,67,69,41,57,52,80,18,7,102,48];
+ function una(cm){const i=n+1,g=.7548776662*i,j=.5698402910*i;hemi.color.set('#fffdf9');hemi.intensity=I.hemi*I.resto*PI;
+  const id=ORD[n]||0,a1=fr(.7548776662*id+.31)*6.2832,r1=Math.sqrt(fr(.5698402910*id+.17))*.07;sol.position.copy(c).addScaledVector(ds,13).addScaledVector(lado,Math.cos(a1)*r1).addScaledVector(arr,Math.sin(a1)*r1);
+  const t=id%5,q=id/5|0,ve=t===0||t===3,z=ve?q*2+(t?1:0):q*3+[0,0,1,0,2][t],g1=fr(.7548776662*z+.42),j1=fr(.5698402910*z+.61);
+  if(ve){const a=g1*6.2832,r=Math.sqrt(j1)*.62;v.copy(dv).addScaledVector(lv,Math.cos(a)*r);v.y+=.22+Math.sin(a)*r*.8;cie.color.set('#fffaf2');cie.intensity=I.vent*PI*1.25}
+  else{const y=-.3+1.3*g1,s=Math.sqrt(Math.max(0,1-y*y)),a=j1*6.2832;v.set(Math.cos(a)*s,y,Math.sin(a)*s);cie.color.set(y<0?'#ecd3bc':'#ffffff');cie.intensity=I.cielo*PI*(y<0?.7:1.65)}
   v.normalize();cie.position.copy(c).addScaledVector(v,5.5);
   cm.setViewOffset(w,h,fr(g*1.7+.5)-.5,fr(j*1.3+.5)-.5,w,h);escena(cm);cm.clearViewOffset();
   mez.uniforms.a.value=A.texture;mez.uniforms.b.value=U.texture;mez.uniforms.k.value=1/i;pasa(mez,B);[A,B]=[B,A];n=i}
- return {tam,mueve,N,get n(){return n},paso(cm){if(!w||n>=N)return false;una(cm);const k=Math.min(1,n/20);muestra(k*k*(3-2*k));return n<N},
+ return {tam,mueve,cambia,N,/*M*/get n(){return n},paso(cm){if(!w||n>=N)return false;
+  // tras un cambio se juntan primero unas tomas sin mostrarlas y después se funde
+  if(lim>PRE+5&&lim!==20&&n<PRE){const h=Math.min(PRE,n+4);while(n<h)una(cm);R.setRenderTarget(null);return true}
+  una(cm);const k=Math.min(1,lim===20?n/20:(n-PRE)/(lim-PRE));muestra(k*k*(3-2*k));return n<N},
   foto(cm,k){mueve(cm);for(let i=0;i<(k||48);i++)una(cm);muestra(1)},
   mate(){S.traverse(m=>{const q=m.material;if(q&&q.isMeshStandardMaterial&&!q.userData.env){q.userData.env=1;q.envMapIntensity=q.metalness>.3?1:q.roughness<.45?.55:.26}})},libera(){fuera();C&&C.dispose()}}}
 // caja con cantos redondeados; la veta corre a lo largo (coordenadas en metros)
