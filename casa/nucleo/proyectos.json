@@ -19,32 +19,129 @@
   },
   {
    "id": "entrepiso",
-   "n": "Cuarto del entrepiso",
+   "n": "Cuarto de Luqui",
    "amb": "Entrepiso",
    "piso": "1P",
    "tipo": "Cuartos",
    "est": "opciones",
-   "img": "entrepiso",
-   "f": "Dos recámaras chicas que se convierten en un cuarto completo.",
-   "bajada": "El armario va en el primer cuarto. En el segundo, el rack con los juguetes junto a la ventana.",
+   "img": "luqui",
+   "f": "Su primer cuarto: la cama y el armario de un lado, los juegos del otro.",
+   "bajada": "El armario va en la pared de enfrente de la cama y se arma en el diseñador, con el cuarto entero en 3D. La biblioteca de los juguetes va abajo de la ventana.",
    "med": [
     [
-     "Cuarto de la ventana",
-     "2,28 × 2,47 m",
-     "plano"
+     "Ambiente de la cama",
+     "2,478 × 2,413 m",
+     "medido"
     ],
     [
-     "Cuarto de la entrada",
-     "2,30 m",
-     "plano"
+     "Ambiente de la ventana",
+     "2,449 × 2,015 m",
+     "medido"
+    ],
+    [
+     "Pared libre para el armario",
+     "1,743 m",
+     "cuenta"
+    ],
+    [
+     "Alto hasta la bovedilla",
+     "2,644 m",
+     "medido"
+    ]
+   ],
+   "ops": [
+    [
+     "El cuarto entero",
+     "Abierto y cerrado: ropa atrás de las puertas, libros a la vista",
+     "op/luq-puerta",
+     "/casa-luqui/#d=eyJhbiI6MS42MiwibiI6MywibTEiOiJlc3QiLCJtMiI6ImNhamIiLCJtMyI6ImJhcnJhbCIsImFiIjoxLCJmciI6ImR1cmF6bm8ifQ&v=puerta"
+    ],
+    [
+     "Con banquito",
+     "Un rincón para ponerse las zapatillas",
+     "op/luq-banquito",
+     "/casa-luqui/#d=eyJhbiI6MS42OCwicHIiOjAuNSwibiI6MywibTIiOiJiYW5jbyIsImZyIjoic2FsdmlhIn0&v=armario"
+    ],
+    [
+     "Crece con él",
+     "Dos barrales ahora, uno alto más adelante",
+     "op/luq-crece",
+     "/casa-luqui/#d=eyJhbiI6MS42LCJuIjozLCJtMSI6ImVzdCIsIm0yIjoiZG9ibGUiLCJtMyI6ImNhaiIsImZyIjoiYWd1YSJ9&v=armario"
+    ],
+    [
+     "Los dos ambientes",
+     "La cama de un lado, los juegos abajo de la ventana",
+     "op/luq-todo",
+     "/casa-luqui/#d=eyJhbiI6MS42OCwicHIiOjAuNSwibiI6MywibTIiOiJiYW5jbyIsImZyIjoic2FsdmlhIn0&v=todo"
+    ],
+    [
+     "Con la cómoda",
+     "La Bambú, si en vez de armario va comprada",
+     "op/luq-comoda",
+     "/casa-luqui/#d=eyJndSI6ImNvbSJ9&v=armario"
+    ],
+    [
+     "La cama",
+     "Diván con cajones, imagen de idea",
+     "op/luq-cama",
+     "/casa-luqui/#v=cama"
+    ],
+    [
+     "Los cajones",
+     "Guardado abajo de la cama, imagen de idea",
+     "op/luq-cajones",
+     "/casa-luqui/#v=cama"
+    ],
+    [
+     "Bajo la escalera",
+     "Los estantes de los juguetes, imagen de idea",
+     "op/luq-bajo",
+     "/casa-luqui/#v=juegos"
+    ],
+    [
+     "De noche",
+     "Luz cálida al lado de la cama, imagen de idea",
+     "op/luq-noche",
+     "/casa-luqui/#v=cama"
     ]
    ],
    "falta": [
-    "Elegir el guardado: cómoda o ropero",
-    "Confirmar la cama de una plaza con cajones",
-    "Medir los dos cuartos"
+    "Elegir el armario: a medida o comprado",
+    "Medir la distancia de esa pared al hueco del paso (0,28 m sale de una foto)",
+    "Confirmar la cama con cajones",
+    "Dejar 0,05 m libres atrás de la biblioteca, por el zócalo de la calefacción"
    ],
-   "nota": "El 3D del cuarto se suma a esta página en la próxima etapa."
+   "precios": {
+    "t": "Precios de Muebles Más Chicos en efectivo, de su web el 28/12/2026",
+    "f": [
+     [
+      "Cómoda Bambú Biselada",
+      "0,92 × 0,48 × 0,89 m",
+      886690
+     ],
+     [
+      "Ropero Neo Blanco",
+      "0,91 × 0,50 × 1,95 m",
+      700140
+     ],
+     [
+      "Cómoda Bambú y ropero Light",
+      "1,54 m entre los dos",
+      1987300
+     ],
+     [
+      "Cómoda Neo Blanca",
+      "0,91 × 0,50 × 0,95 m",
+      446985
+     ]
+    ]
+   },
+   "link": [
+    "/casa-luqui/",
+    "Ver el cuarto en 3D y diseñar el armario"
+   ],
+   "sec": "Armario Luqui",
+   "ver": "Verlo en 3D"
   },
   {
    "id": "escritorio",
@@ -565,6 +662,21 @@
    "det": [
     "Pared de 1,92 m hasta el hueco de la puerta; descontar el contramarco (0,13 m estimado)",
     "Dos puestos y lugar de guardado",
+    "El diseño con todas las medidas va en un PDF aparte"
+   ]
+  },
+  {
+   "id": "luqui",
+   "p": "entrepiso",
+   "n": "Armario a medida para dormitorio",
+   "r": [
+    "Carpintero"
+   ],
+   "u": "trabajo",
+   "c": 1,
+   "det": [
+    "Pared libre de 1,743 m con la puerta de entrada abierta",
+    "Alto hasta 2,55 m como máximo; fondo de 0,45 a 0,60 m",
     "El diseño con todas las medidas va en un PDF aparte"
    ]
   },

@@ -53,12 +53,12 @@
   },
   {
    "id": "entrepiso",
-   "n": "Cuarto del entrepiso",
+   "n": "Cuarto de Luqui",
    "piso": "1P",
-   "l": 2.47,
-   "a": 2.28,
-   "h": null,
-   "o": "plano",
+   "l": 2.478,
+   "a": 2.413,
+   "h": 2.644,
+   "o": "medido",
    "piso3d": "pinotea-miel"
   },
   {
