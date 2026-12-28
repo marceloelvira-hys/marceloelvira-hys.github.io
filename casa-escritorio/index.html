@@ -2116,7 +2116,7 @@ function corteSVG(R){const d=R.d,K=230,s=1.15,top=2.55,X=v=>(v+.32)*K,Y=v=>(top+
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${((an+.36)*K).toFixed(0)} ${((top+.05+.30)*K).toFixed(0)}" font-family="Nunito,system-ui,sans-serif" font-weight="600">${o}</svg>`;}
 function plantaSVG(R,full){const d=R.d,K=150,m=full?.66:.42,A=3.44+.613,Lg=4.018;
  // croquis: ventana a la izquierda, puerta abajo. sx = distancia a la pared de la ventana, sz = distancia a la pared de la puerta
- const X=v=>(v+m)*K,Y=v=>(Lg-v+(full?.26:.16))*K,q=(sx,sz,w,h,fi,st)=>`<rect x="${X(sx).toFixed(1)}" y="${Y(sz+h).toFixed(1)}" width="${(w*K).toFixed(1)}" height="${(h*K).toFixed(1)}" fill="${fi}" stroke="${st||'#5b5f60'}" stroke-width="1"/>`;
+ const X=v=>(v+m)*K,Y=v=>(Lg-v+(full||esF(d)?.26:.16))*K,q=(sx,sz,w,h,fi,st)=>`<rect x="${X(sx).toFixed(1)}" y="${Y(sz+h).toFixed(1)}" width="${(w*K).toFixed(1)}" height="${(h*K).toFixed(1)}" fill="${fi}" stroke="${st||'#5b5f60'}" stroke-width="1"/>`;
  let o=q(0,0,A,Lg,'#fbf7ef','#333')+q(3.44,0,.613,Lg,'#e9ecea')+(c=>q(c.x0,c.z0,c.x1-c.x0,c.z1-c.z0,'#ead6ae'))(camaR(d));const fo=esF(d),cR=camaR(d);
  o+=`<path d="M${X(0)} ${Y(VENT)}V${Y(VENT+1.321)}" stroke="#58b7c9" stroke-width="7"/><path d="M${X(1.92)} ${Y(0)}H${X(2.64)}" stroke="#fff" stroke-width="7"/><path d="M${X(2.64)} ${Y(0)}V${Y(.72)}A${.72*K} ${.72*K} 0 0 0 ${X(1.92)} ${Y(0)}" fill="none" stroke="#999" stroke-dasharray="4 4"/>`;
  o+=q(1.92-d.t,0,d.t,.03,'#bbb');
@@ -2128,7 +2128,7 @@ function plantaSVG(R,full){const d=R.d,K=150,m=full?.66:.42,A=3.44+.613,Lg=4.018
  o+=fo?cotaH(X(R.x0),X(R.x1),Y(Lg+.05)-6,f(d.ancho),1.5)+cotaV(X(-.24),Y(Lg),Y(Lg-(d.ele?d.lz:d.prof)),f(d.ele?d.lz:d.prof),1.5):cotaH(X(R.U-R.x0-d.ancho),X(R.U-R.x0),Y(-.17),f(d.ancho),1.5)+cotaV(X(-.24),Y(d.ele?d.lz:d.prof),Y(0),f(d.ele?d.lz:d.prof),1.5);
  if(full){const V=(a,b,t)=>cotaV(X(-.46),Y(b),Y(a),t,1.4),Hh=(a,b,t)=>cotaH(X(a),X(b),Y(-.36),t,1.4,'#555');o+=V(0,VENT,f(VENT))+V(VENT,VENT+1.321,'1,321')+V(VENT+1.321,Lg,'1,313')+Hh(0,HUECO,f(HUECO))+Hh(HUECO,2.64,'0,72')+Hh(2.64,3.44,'0,80')+Hh(3.44,A,'0,613')+cotaV(X(A+.24),Y(Lg),Y(0),'4,018',1.4)+(fo?'':cotaH(X(0),X(2),Y(Lg+.07),'2,00',1.4)+cotaH(X(2),X(3.44),Y(Lg+.07),f(LIBRE_COC),1.4));}
  const fr=d.ele?d.prof:Math.max(d.prof,d.col!=='no'?d.kp:0);o+=fo?cotaV(X(d.cam==='largo'?1.3:1.13),Y(Lg-fr),Y(cR.z1),f(Lg-fr-cR.z1)+' libres',1.5):cotaV(X(1.3),Y(Lg-1),Y(fr),f(Lg-1-fr)+' libres',1.5);
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${((A+m+(full?.32:.1))*K).toFixed(0)} ${((Lg+(full?.26+.52:.16+.36))*K).toFixed(0)}" role="img" aria-label="Planta del cuarto" font-family="Nunito,system-ui,sans-serif" font-weight="600">${o}</svg>`;}
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${((A+m+(full?.32:.1))*K).toFixed(0)} ${((Lg+(full?.26+.52:esF(d)?.26+.36:.16+.36))*K).toFixed(0)}" role="img" aria-label="Planta del cuarto" font-family="Nunito,system-ui,sans-serif" font-weight="600">${o}</svg>`;}
 if(typeof module!=='undefined')module.exports={MODELOS,piezas,controles,despiece,frenteSVG,plantaSVG,BASE,mix,f,cuerpoSVG,corteSVG};
 
 // PDF del proyecto para el carpintero (A4, dibujos vectoriales a escala). Usa jsPDF + svg2pdf, incluidos en la página.
