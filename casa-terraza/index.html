@@ -81,7 +81,7 @@ const OP=[
 const $=i=>document.getElementById(i),hs=SIM.hs,MES=[['11','Nov'],['12','Dic'],['1','Ene'],['2','Feb'],['3','Mar']],DIA={11:15,12:28,1:15,2:15,3:15};
 const at=(m,z,i,h)=>{const r=SIM.R[m+'|'+z+'|'+i],k=Math.min(hs.length-1.001,(h-hs[0])/.5),a=Math.floor(k);return r[a]+(r[a+1]-r[a])*(k-a)};
 const tapa=(z,i,m='1')=>{let a=0,b=0;hs.forEach((h,k)=>{if(h>=10&&h<=17){a+=SIM.R[m+'|'+z+'|'+i][k];b+=SIM.R[m+'|'+z+'|0'][k]}});return Math.round(100*(1-a/b))};
-const St={i:4,h:13,m:'1',cam:'a'};let upd=()=>{};
+const deL=()=>{const m=/op=(\d+)/.exec(location.hash),i=m?+m[1]:4;return i<OP.length?i:4},St={i:deL(),h:13,m:'1',cam:'a'};addEventListener('hashchange',()=>{St.i=deL();ui()});let upd=()=>{};
 function ui(){document.querySelectorAll('#ops button').forEach((b,k)=>{b.setAttribute('aria-pressed',k===St.i);if(k===St.i){const o=$('ops');o.scrollLeft=b.offsetLeft-o.offsetLeft-60}});document.querySelectorAll('#mes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===St.m));document.querySelectorAll('#cam button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===St.cam));
  const H=Math.floor(St.h);$('ho').textContent=H+':'+String(Math.round(St.h%1*60)).padStart(2,'0');$('h').value=St.h;
  const s=Math.round(100*at(St.m,'pileta',St.i,St.h));$('leer').hidden=false;$('leer').innerHTML='<b>'+(St.i?St.i+' · ':'')+OP[St.i].n+'</b>'+$('ho').textContent+' h: '+(s<=3?'pileta a la sombra':s+' % de la pileta al sol');upd()}

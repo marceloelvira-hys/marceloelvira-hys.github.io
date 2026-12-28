@@ -76,14 +76,22 @@
    ],
    "ops": [
     [
-     "Con estantes",
-     "En estudio",
-     "op/pB"
+     "La idea de Euge",
+     "Columna y cajonera",
+     "op/esc-idea",
+     "/casa-escritorio/#d=eyJjdyI6MC4yOCwiY24iOjMsImNvbCI6InZlbnRhbmEiLCJrdyI6MC4zNiwiY29jIjoxfQ"
     ],
     [
-     "Sin estantes",
-     "En estudio",
-     "op/pA"
+     "Biblioteca arriba",
+     "Todo en la misma pared",
+     "op/esc-biblio",
+     "/casa-escritorio/#d=eyJhcnIiOiJiaWJsaW8iLCJhaCI6MC43NH0"
+    ],
+    [
+     "Un puesto en cada pared",
+     "En L contra la ventana",
+     "op/esc-ele",
+     "/casa-escritorio/#d=eyJlc3AiOjAuMDM2LCJjYWoiOiJwdWVydGEiLCJjdyI6MC4zNiwiYXJyIjoiZXN0YW50ZXMiLCJheSI6MS4zNSwiYXAiOjAuMjQsImVsZSI6MSwibGMiOjF9"
     ]
    ],
    "falta": [
@@ -98,7 +106,8 @@
     "/casa-cuarto/",
     "Ver el cuarto en 3D"
    ],
-   "sec": "Escritorio chicas"
+   "sec": "Escritorio chicas",
+   "ver": "Abrir en el diseñador"
   },
   {
    "id": "terraza",
@@ -125,18 +134,21 @@
    "ops": [
     [
      "Toldo corredizo",
-     "En estudio",
-     "op/toldo-corredizo"
+     "Se corre con la mano",
+     "op/toldo-corredizo",
+     "/casa-terraza/#op=4"
     ],
     [
      "Toldo de brazos",
-     "En estudio",
-     "op/toldo-brazos"
+     "Se guarda en la pared",
+     "op/toldo-brazos",
+     "/casa-terraza/#op=3"
     ],
     [
      "Sombrilla lateral",
-     "En estudio",
-     "op/sombrilla"
+     "Se cierra y gira",
+     "op/sombrilla",
+     "/casa-terraza/#op=8"
     ]
    ],
    "falta": [
@@ -145,8 +157,9 @@
    ],
    "link": [
     "/casa-terraza/",
-    "Ver la sombra hora por hora"
-   ]
+    "Ver las opciones en 3D y elegir"
+   ],
+   "ver": "Ver las opciones en 3D y elegir"
   },
   {
    "id": "cocina",

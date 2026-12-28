@@ -3,7 +3,7 @@ import {dibujo} from './nucleo/dibujos.js?v=2';
 import {cuenta,fuera,nf,nu,PISO,pdfVidrios,pdfPedido,xlsxPedido,baja,manda} from './nucleo/informes.js?v=2';
 const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${(window.IC||{})[n]||''}</svg>`;
-const J=f=>fetch('nucleo/'+f+'.json?v=2').then(r=>{if(!r.ok)throw new Error(f);return r.json()});
+const J=f=>fetch('nucleo/'+f+'.json?v=3').then(r=>{if(!r.ok)throw new Error(f);return r.json()});
 const app=$('#app'),dlg=$('#dlg');let DB,AMB,MAT,VID,limpiar=[];
 const P=id=>DB.proyectos.find(p=>p.id===id),M=id=>MAT.find(m=>m.id===id),T=id=>DB.trabajos.find(t=>t.id===id);
 const EST={idea:'Idea',opciones:'Opciones',elegido:'Elegido',obra:'En obra',listo:'Listo',pronto:'Próximamente'},ORI={medido:'Medido por Marce',plano:'Sale del plano',foto:'Estimado por foto, falta medir','3d':'Aproximado, sale del 3D',cuenta:'Cuenta'};
@@ -61,17 +61,19 @@ VISTA['']=()=>{app.innerHTML=`${top()}<section class="por"><div class="izq"><div
 const mira=id=>{const d=$('.det');if(!d||!d.offsetParent)return;const p=P(id);d.innerHTML=`${foto(p.img,p.n,'430px')}<h2>${p.n}</h2><p>${p.f}</p>`};
 let tab='';
 VISTA.p=(id,t)=>{const p=P(id);if(!p)return ir('');if(id==='laminas')return laminas(p);const pr=p.est==='pronto',tabs=[['foto','Ambiente'],...(p.mueble?[['med','Medidas'],['3d','3D']]:[]),...(p.hoy?[['hoy','Hoy']]:[])];tab=t||'foto';
- app.innerHTML=`${top()}<div class="mig">${mini(id)}<p><b>${p.n}</b>${PISO[p.piso]}, ${p.amb}</p></div><section class="prod"><div class="vis"><div class="pan"></div>${tabs.length>1?`<div class="tabs" role="group" aria-label="Vistas">${tabs.map(x=>`<button data-tab="${x[0]}">${x[1]}</button>`).join('')}</div>`:''}</div>
+ app.innerHTML=`${top()}<div class="mig">${mini(id)}<p><b>${p.n}</b>${PISO[p.piso]}, ${p.amb}</p></div><section class="prod"><div class="vis"><div class="pan"></div>${tabs.length>1?`<div class="tabs" role="group" aria-label="Vistas">${tabs.map(x=>`<button data-tab="${x[0]}">${x[1]}</button>`).join('')}</div>`:''}${p.ops?`<div class="tir" role="group" aria-label="Opciones">${[['Ambiente','',p.img]].concat(p.ops).map((o,i)=>`<button data-opc="${i-1}" aria-pressed="${i===0}"><img src="img/${i?o[2]:p.img+'-s'}.webp" alt="" loading="lazy"><span>${o[0]}</span></button>`).join('')}</div>`:''}</div>
  <div class="det2"><span class="est ${p.est}">${EST[p.est]}</span><h1>${p.n}</h1><p class="baj">${pr?p.f:p.bajada}</p>${medidas(p)}${p.mueble?`<p class="mt">${id==='sum'?'Tapa y estante':'Estantes'}</p>${muestras(id,'top')}${id==='sum'?`<p class="mt">Frentes</p>${muestras(id,'fr')}`:''}<div class="bts"><button class="bt" data-gver="${id}">${ic('plus')}Guardar esta versión</button><button class="bt s" data-copia="${id}">Usar los materiales ${id==='sum'?'del mueble de la escalera':'del mueble del SUM'}</button></div>`:''}${p.link?`<div class="bts"><a class="bt" href="${p.link[0]}">${p.link[1]}</a>${p.link2?`<a class="bt s" href="${p.link2[0]}">${p.link2[1]}</a>`:''}</div>`:''}</div></section>
  ${p.mueble||id==='escritorio'?`<section class="sec agu"><h2>Versiones guardadas</h2><div class="vl" id="ver"></div></section>`:''}
- ${p.ops?`<section class="sec dur"><h2>Opciones</h2><div class="ops">${p.ops.map(o=>`<figure><img src="img/${o[2]}.webp" alt="${esc(o[0])}" loading="lazy"><figcaption>${o[0]}<small>${o[1]}</small></figcaption></figure>`).join('')}</div></section>`:''}
  ${p.precios?`<section class="sec dur"><h2>Opciones</h2>${li(p.precios.f.map(f=>[f[0],pesos(f[2]),f[1]]))}<p><small>${p.precios.t}.</small></p></section>`:''}
  <section class="sec cre"><div class="col"><div>${p.partes?`<h2>Pieza por pieza</h2>${li(p.partes)}`:pr?`<h2>Lo que ya sabemos</h2><p>${p.bajada}</p>`:`<h2>Falta definir</h2>${li(p.falta)}`}</div><div>${p.partes?`<h2>Falta definir</h2>${li(p.falta)}<div style="height:32px"></div>`:pr?`<h2>Para arrancar</h2>${li(p.falta)}<div style="height:32px"></div>`:''}<div id="pre"></div></div></div></section>
  <section class="sec ros"><h2>${pr?'¿Qué te imaginás acá?':'Lo que dijimos'}</h2><div id="com"></div></section>${vec(id)}`;
  panel(p);comentarios($('#com'),id,p.sec,pr?'Una idea, aunque sea chica':'Por ejemplo: prefiero la madera más clara');viva('#pre',e=>{e.innerHTML=bloquePres(p)});viva('#ver',e=>{e.innerHTML=id==='escritorio'?verEsc():versiones(id)});
  if(p.mueble){const f=()=>{if(tab==='med')panel(p);$$('[data-sel]').forEach(b=>{const[a,kk,v]=b.dataset.sel.split('|');b.setAttribute('aria-pressed',(SEL[a]||DEF[a])[kk]===v)})};addEventListener('sel',f);limpiar.push(()=>removeEventListener('sel',f))}};
-const panel=p=>{const e=$('.pan');$$('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));e.classList.toggle('libre',tab==='3d');if(tab==='foto')e.innerHTML=foto(p.img,p.n,'(min-width:900px) 58vw,100vw',1);if(tab==='med')e.innerHTML=dibujo(p.mueble,{...DEF[p.id],...SEL[p.id]});if(tab==='hoy')e.innerHTML=antes(...p.hoy);
- if(tab==='3d'&&!$('.v3',e)){e.innerHTML='<div class="v3"><p style="padding:120px 20px;text-align:center;margin:0">Cargando el 3D…</p></div>';import('./nucleo/visor.js?v=2').then(m=>{if($('.v3',e))m.visor($('.v3',e),{mueble:p.mueble,ambientes:AMB.amb,sel:()=>({...DEF[p.id],...SEL[p.id]})})}).catch(()=>{e.innerHTML='<p style="padding:120px 20px;text-align:center;margin:0">No se pudo abrir el 3D en este equipo.</p>'})}};
+// opción elegida en la foto grande, con el botón al 3D
+const opcion=(p,i)=>{const e=$('.pan'),o=p.ops[i];$$('[data-opc]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.opc===i));const im=$('img',e);if(o){im.srcset='';im.src='img/'+o[2]+'-g.webp';im.alt=o[0]}else if(im.alt!==p.n){e.innerHTML=foto(p.img,p.n,'(min-width:900px) 58vw,100vw',1)}
+ const v=$('.vop',e);if(v)v.remove();e.insertAdjacentHTML('beforeend',`<div class="vop">${o?`<p><b>${o[0]}</b>${o[1]}</p>`:''}<a class="bt" href="${o&&o[3]||p.link[0]}">${ic('cube')}${p.ver}</a></div>`)};
+const panel=p=>{const e=$('.pan');$$('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));e.classList.toggle('libre',tab==='3d');if(tab==='foto'){e.innerHTML=foto(p.img,p.n,'(min-width:900px) 58vw,100vw',1);if(p.ver)opcion(p,-1)}if(tab==='med')e.innerHTML=dibujo(p.mueble,{...DEF[p.id],...SEL[p.id]});if(tab==='hoy')e.innerHTML=antes(...p.hoy);
+ if(tab==='3d'&&!$('.v3',e)){e.innerHTML='<div class="v3"><p style="padding:120px 20px;text-align:center;margin:0">Cargando el 3D…</p></div>';import('./nucleo/visor.js?v=3').then(m=>{if($('.v3',e))m.visor($('.v3',e),{mueble:p.mueble,ambientes:AMB.amb,sel:()=>({...DEF[p.id],...SEL[p.id]})})}).catch(()=>{e.innerHTML='<p style="padding:120px 20px;text-align:center;margin:0">No se pudo abrir el 3D en este equipo.</p>'})}};
 
 // ---- Láminas
 let filtro='';const abiertos=new Set();
@@ -116,6 +118,7 @@ function pinta(){const[a,b,c]=location.hash.slice(1).split('/');limpiar.forEach(
 document.addEventListener('click',async e=>{const q=s=>e.target.closest(s);let b;
  if(b=q('[data-baja]')){e.preventDefault();const x=$('#'+b.dataset.baja);if(x)x.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
  if(b=q('[data-ir]'))return ir(b.dataset.ir);if(b=q('[data-yo]')){G.yo=b.dataset.yo;return}
+ if(b=q('[data-opc]')){const e=$('.vis');opcion(P(location.hash.split('/')[1]),+b.dataset.opc);if(e.getBoundingClientRect().top<-60)e.scrollIntoView({behavior:'smooth'});return}
  if(b=q('[data-tab]')){tab=b.dataset.tab;return panel(P(location.hash.split('/')[1]))}
  if(b=q('[data-sel]')){const[p,kk,v]=b.dataset.sel.split('|');pon(p,kk,v);if(tab==='foto'||tab==='hoy'){tab='med';panel(P(p))}return}
  if(b=q('[data-prob]')){const[p,kk,v]=b.dataset.prob.split('|');pon(p,kk,v);return ir('p/'+p+'/med')}
