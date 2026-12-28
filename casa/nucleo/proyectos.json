@@ -1,0 +1,657 @@
+{
+ "rubros": [
+  "Carpintero",
+  "Vidriero",
+  "Electricista",
+  "Toldos",
+  "Otro"
+ ],
+ "proyectos": [
+  {
+   "id": "laminas",
+   "n": "Láminas de seguridad",
+   "amb": "Todos los vidrios de la casa",
+   "piso": "",
+   "tipo": "Vidrios",
+   "est": "opciones",
+   "img": "laminas",
+   "f": "Que ningún vidrio lastime si se rompe."
+  },
+  {
+   "id": "entrepiso",
+   "n": "Cuarto del entrepiso",
+   "amb": "Entrepiso",
+   "piso": "1P",
+   "tipo": "Cuartos",
+   "est": "opciones",
+   "img": "entrepiso",
+   "f": "Dos recámaras chicas que se convierten en un cuarto completo.",
+   "bajada": "El armario va en el primer cuarto. En el segundo, el rack con los juguetes junto a la ventana.",
+   "med": [
+    [
+     "Cuarto de la ventana",
+     "2,28 × 2,47 m",
+     "plano"
+    ],
+    [
+     "Cuarto de la entrada",
+     "2,30 m",
+     "plano"
+    ]
+   ],
+   "falta": [
+    "Elegir el guardado: cómoda o ropero",
+    "Confirmar la cama de una plaza con cajones",
+    "Medir los dos cuartos"
+   ],
+   "nota": "El 3D del cuarto se suma a esta página en la próxima etapa."
+  },
+  {
+   "id": "escritorio",
+   "n": "Escritorio de las chicas",
+   "amb": "Dormitorio de las chicas",
+   "piso": "1P",
+   "tipo": "Muebles",
+   "est": "opciones",
+   "img": "escritorio",
+   "f": "Un escritorio doble a medida, con lugar de guardado.",
+   "bajada": "El diseño se arma en el diseñador, con versiones por pestaña y PDF para el carpintero.",
+   "cotas": 1,
+   "med": [
+    [
+     "Ancho libre del cuarto",
+     "3,44 m",
+     "medido"
+    ],
+    [
+     "Largo del cuarto",
+     "4,018 m",
+     "medido"
+    ],
+    [
+     "Puerta",
+     "0,72 m",
+     "medido"
+    ]
+   ],
+   "ops": [
+    [
+     "Con estantes",
+     "En estudio",
+     "op/pB"
+    ],
+    [
+     "Sin estantes",
+     "En estudio",
+     "op/pA"
+    ]
+   ],
+   "falta": [
+    "Medir el contramarco de la puerta",
+    "Elegir la versión final"
+   ],
+   "link": [
+    "/casa-escritorio/",
+    "Abrir el diseñador"
+   ],
+   "link2": [
+    "/casa-cuarto/",
+    "Ver el cuarto en 3D"
+   ],
+   "sec": "Escritorio chicas"
+  },
+  {
+   "id": "terraza",
+   "n": "Sombra en la terraza",
+   "amb": "Terraza",
+   "piso": "2P",
+   "tipo": "Exterior",
+   "est": "opciones",
+   "img": "terraza",
+   "f": "Sombra que se abre y se guarda, según pegue el sol.",
+   "bajada": "Quedaron sólo las opciones que se guardan, para elegir cuándo da el sol sobre la pileta.",
+   "med": [
+    [
+     "Terraza",
+     "5,65 × 4,70 m",
+     "3d"
+    ],
+    [
+     "Pileta",
+     "2,70 × 1,60 × 0,65 m",
+     "medido"
+    ]
+   ],
+   "ops": [
+    [
+     "Toldo corredizo",
+     "En estudio",
+     "op/toldo-corredizo"
+    ],
+    [
+     "Toldo de brazos",
+     "En estudio",
+     "op/toldo-brazos"
+    ],
+    [
+     "Sombrilla lateral",
+     "En estudio",
+     "op/sombrilla"
+    ]
+   ],
+   "falta": [
+    "Elegir la opción",
+    "Medir la terraza en el lugar"
+   ],
+   "link": [
+    "/casa-terraza/",
+    "Ver la sombra hora por hora"
+   ]
+  },
+  {
+   "id": "cocina",
+   "n": "Luces de la cocina",
+   "amb": "Cocina y comedor diario",
+   "piso": "PB",
+   "tipo": "Luces",
+   "est": "opciones",
+   "img": "cocina",
+   "f": "Dos colgantes iguales para la cocina y el comedor diario.",
+   "bajada": "Euge propuso el Auster de 0,68 m. Las otras tres son alternativas parecidas.",
+   "med": [
+    [
+     "Techo de la cocina",
+     "2,99 m",
+     "medido"
+    ],
+    [
+     "Techo en la entrada",
+     "2,38 m",
+     "medido"
+    ],
+    [
+     "Comedor diario",
+     "2,74 × 2,113 × 2,61 m",
+     "medido"
+    ]
+   ],
+   "precios": {
+    "t": "Precios por unidad en efectivo, vistos el 11/10/2026",
+    "f": [
+     [
+      "Auster 0,68 m",
+      "La propuesta de Euge",
+      833143
+     ],
+     [
+      "Noruega 0,60 m",
+      "Campana baja, blanca y madera",
+      615144
+     ],
+     [
+      "Fun 0,60 m",
+      "Disco blanco liso",
+      459539
+     ],
+     [
+      "Auster 0,45 m",
+      "El mismo diseño, más chico",
+      413426
+     ]
+    ]
+   },
+   "falta": [
+    "Elegir el modelo",
+    "Confirmar precio y cuotas"
+   ]
+  },
+  {
+   "id": "escalera",
+   "n": "Mueble de la escalera",
+   "amb": "Escalera al 2.º piso",
+   "piso": "1P",
+   "tipo": "Muebles",
+   "est": "obra",
+   "img": "escalera",
+   "f": "Una biblioteca de 0,96 × 2,14 m dentro del nicho.",
+   "bajada": "El marco ya está colocado. Faltan los estantes y las divisiones.",
+   "mueble": "escalera",
+   "hoy": [
+    "esc-hoy",
+    "esc-madera"
+   ],
+   "med": [
+    [
+     "Ancho",
+     "0,96 m",
+     "plano"
+    ],
+    [
+     "Alto",
+     "2,14 m",
+     "plano"
+    ],
+    [
+     "Módulos",
+     "0,30 y 0,60 m",
+     "plano"
+    ]
+   ],
+   "partes": [
+    [
+     "Fila de arriba",
+     "0,22 m",
+     "Dos huecos, de 0,60 y 0,30 m"
+    ],
+    [
+     "Columna izquierda",
+     "0,30 m",
+     "Huecos de 0,30, 0,60 y 0,60 m"
+    ],
+    [
+     "Columna derecha",
+     "0,60 m",
+     "Huecos de 0,60, 0,30 y 0,60 m"
+    ],
+    [
+     "Fila de abajo",
+     "0,30 m",
+     "Dos huecos, de 0,60 y 0,30 m"
+    ]
+   ],
+   "ops": [
+    [
+     "Estantes de madera",
+     "En estudio",
+     "esc-madera"
+    ],
+    [
+     "Todo blanco",
+     "En estudio",
+     "esc-blanco"
+    ]
+   ],
+   "falta": [
+    "Estantes blancos o de madera",
+    "Medir el fondo del nicho",
+    "Carpintero nuevo"
+   ],
+   "pdf": "/casa-muebles/muebles-sum-y-escalera.pdf",
+   "sec": "Mueble escalera"
+  },
+  {
+   "id": "sum",
+   "n": "Mueble de TV del SUM",
+   "amb": "SUM",
+   "piso": "2P",
+   "tipo": "Muebles",
+   "est": "obra",
+   "img": "sum",
+   "f": "2,88 metros de guardado, con tapa de madera y varillado hasta el techo.",
+   "bajada": "El diseño está decidido y los cuerpos ya están armados. Faltan los frentes, los cajones y la tapa.",
+   "mueble": "sum",
+   "hoy": [
+    "sum-hoy",
+    "sum-final"
+   ],
+   "med": [
+    [
+     "Largo",
+     "2,88 m",
+     "plano"
+    ],
+    [
+     "Alto",
+     "0,80 m",
+     "plano"
+    ],
+    [
+     "Profundidad",
+     "0,59 / 0,45 / 0,19 m",
+     "plano"
+    ],
+    [
+     "Estante",
+     "1,30 m",
+     "plano"
+    ]
+   ],
+   "partes": [
+    [
+     "Cajonera izquierda",
+     "0,81 m",
+     "Tres cajones"
+    ],
+    [
+     "Puertas centrales",
+     "3 × 0,54 m",
+     "Tres puertas batientes"
+    ],
+    [
+     "Cajonera derecha",
+     "0,39 m",
+     "Tres cajones, contra la columna"
+    ],
+    [
+     "Tapa",
+     "2,88 m",
+     "Color madera, tono a confirmar"
+    ],
+    [
+     "Estante flotante",
+     "1,30 m",
+     "La altura final depende de la TV"
+    ],
+    [
+     "Varillado",
+     "1,00 m",
+     "Madera, del piso al techo"
+    ]
+   ],
+   "falta": [
+    "Tono de la tapa",
+    "Tamaño de la TV",
+    "Color y separación del varillado",
+    "Carpintero nuevo"
+   ],
+   "pdf": "/casa-muebles/muebles-sum-y-escalera.pdf",
+   "sec": "Mueble TV SUM"
+  },
+  {
+   "id": "luces-escalera",
+   "n": "Luces de las escaleras",
+   "amb": "Escaleras",
+   "piso": "1P",
+   "tipo": "Luces",
+   "est": "pronto",
+   "img": "luces-escalera",
+   "f": "Que se pueda subir de noche sin encender toda la casa.",
+   "bajada": "La planilla de luces prevé ocho luminarias entre las dos escaleras. Ninguna está elegida.",
+   "med": [
+    [
+     "Spots de techo",
+     "5",
+     "plano"
+    ],
+    [
+     "Colgante del pasillo de arriba",
+     "1",
+     "plano"
+    ],
+    [
+     "Colgante de la escalera nueva",
+     "1",
+     "plano"
+    ],
+    [
+     "Colgante de la escalera de madera",
+     "1",
+     "plano"
+    ]
+   ],
+   "falta": [
+    "Elegir los spots",
+    "Definir los tres colgantes",
+    "Decidir si va luz baja en los escalones"
+   ]
+  },
+  {
+   "id": "luces-sum",
+   "n": "Luces del SUM",
+   "amb": "SUM",
+   "piso": "2P",
+   "tipo": "Luces",
+   "est": "pronto",
+   "img": "luces-sum",
+   "f": "Una línea de luz bajo el techo inclinado.",
+   "bajada": "La idea es una caja de luz recta, en tramos de 2 m, con la luz hacia abajo.",
+   "med": [
+    [
+     "Ambiente",
+     "4,06 × 3,96 m",
+     "plano"
+    ],
+    [
+     "Luces sobre la isla",
+     "3",
+     "plano"
+    ],
+    [
+     "Colgante",
+     "1",
+     "plano"
+    ]
+   ],
+   "falta": [
+    "Medir el techo inclinado",
+    "Elegir la línea LED",
+    "Ubicar las tres luces de la isla"
+   ]
+  },
+  {
+   "id": "garage",
+   "n": "Garage",
+   "amb": "Garage",
+   "piso": "PB",
+   "tipo": "Ambientes",
+   "est": "pronto",
+   "img": "garage",
+   "f": "Un lugar para cada cosa, empezando por las bicis.",
+   "bajada": "Hay un estante alto, un mueble de madera y una barra de dominadas. La luz actual puede quedar.",
+   "med": [
+    [
+     "Ancho",
+     "2,50 m",
+     "plano"
+    ]
+   ],
+   "falta": [
+    "Medir largo y alto",
+    "Listar qué se guarda",
+    "Definir dónde van las bicis"
+   ]
+  },
+  {
+   "id": "comedor",
+   "n": "Muebles del comedor",
+   "amb": "Comedor",
+   "piso": "PB",
+   "tipo": "Muebles",
+   "est": "pronto",
+   "img": "comedor",
+   "f": "Muebles nuevos para el ambiente con más historia de la casa.",
+   "bajada": "Quedan la boiserie, la pinotea y el hogar de madera con azulejos rojos. El ambiente ya está medido.",
+   "med": [
+    [
+     "Ambiente",
+     "4,00 × 4,36 m",
+     "medido"
+    ],
+    [
+     "Altura",
+     "3,30 m",
+     "medido"
+    ],
+    [
+     "Boiserie",
+     "1,02 m",
+     "medido"
+    ],
+    [
+     "Aparador actual",
+     "2,455 × 0,485 × 0,767 m",
+     "medido"
+    ],
+    [
+     "Hogar",
+     "1,485 × 1,336 × 0,236 m",
+     "medido"
+    ]
+   ],
+   "falta": [
+    "Decidir qué muebles hacen falta",
+    "Definir si el aparador se queda",
+    "Elegir maderas que convivan con la boiserie"
+   ]
+  }
+ ],
+ "trabajos": [
+  {
+   "id": "sum",
+   "p": "sum",
+   "n": "Terminar el mueble de TV del SUM",
+   "r": [
+    "Carpintero"
+   ],
+   "u": "trabajo",
+   "c": 1,
+   "img": "sum-final",
+   "img2": "sum-hoy",
+   "dib": "sum",
+   "det": [
+    "Largo 2,88 m, alto 0,80 m (cuerpo 0,70 m sobre zócalo de 0,10 m)",
+    "Profundidad 0,59 / 0,45 / 0,19 m: el frente es recto y el fondo sigue la pared",
+    "Cajonera izquierda de 0,81 m con 3 cajones",
+    "3 puertas batientes de 0,54 m cada una",
+    "Cajonera derecha de 0,39 m con 3 cajones, contra la columna",
+    "Tapa a todo el largo y estante flotante de 1,30 m",
+    "Varillado de madera del piso al techo, de 1,00 m de ancho aprox.",
+    "Los cuerpos de melamina blanca ya están armados: revisar qué sirve",
+    "No hace falta instalación eléctrica"
+   ]
+  },
+  {
+   "id": "escalera",
+   "p": "escalera",
+   "n": "Terminar la biblioteca del nicho de la escalera",
+   "r": [
+    "Carpintero"
+   ],
+   "u": "trabajo",
+   "c": 1,
+   "img": "esc-madera",
+   "img2": "esc-hoy",
+   "dib": "escalera",
+   "det": [
+    "Hueco de 0,96 m de ancho por 2,14 m de alto, a ocupar entero",
+    "Módulos alternados de 0,30 y 0,60 m, según dibujo",
+    "El marco de melamina blanca ya está colocado",
+    "La profundidad la da el fondo del nicho: medir en el lugar",
+    "Bien amurada a la pared"
+   ]
+  },
+  {
+   "id": "escritorio",
+   "p": "escritorio",
+   "n": "Escritorio doble a medida para dormitorio",
+   "r": [
+    "Carpintero"
+   ],
+   "u": "trabajo",
+   "c": 1,
+   "det": [
+    "Pared de 1,92 m hasta el hueco de la puerta; descontar el contramarco (0,13 m estimado)",
+    "Dos puestos y lugar de guardado",
+    "El diseño con todas las medidas va en un PDF aparte"
+   ]
+  },
+  {
+   "id": "laminas",
+   "p": "laminas",
+   "n": "Láminas de seguridad en vidrios",
+   "r": [
+    "Vidriero",
+    "Carpintero"
+   ],
+   "u": "m²",
+   "auto": "laminas"
+  },
+  {
+   "id": "reposicion",
+   "p": "laminas",
+   "n": "Reponer vidrios rotos",
+   "r": [
+    "Vidriero",
+    "Carpintero"
+   ],
+   "u": "vidrios",
+   "auto": "reposicion",
+   "det": [
+    "Transparentes lisos: puerta de la cocina (N° 9) y ventana del dormitorio (N° 17)",
+    "La medida de corte se toma en el lugar"
+   ]
+  },
+  {
+   "id": "vitral",
+   "p": "laminas",
+   "n": "Vitral emplomado de la puerta de la terraza",
+   "r": [
+    "Vidriero"
+   ],
+   "u": "vitral",
+   "auto": "vitral",
+   "det": [
+    "36 cuadros con varillas, paño de 0,38 × 2,03 m",
+    "Indicar si admite lámina y de qué manera. Se cotiza aparte"
+   ]
+  },
+  {
+   "id": "toldo",
+   "p": "terraza",
+   "n": "Sombra que se guarda para la terraza",
+   "r": [
+    "Toldos"
+   ],
+   "u": "trabajo",
+   "c": 1,
+   "img": "op/toldo-brazos",
+   "det": [
+    "Terraza de 5,65 × 4,70 m aprox.: medir en el lugar",
+    "Tiene que cubrir una pileta de 2,70 × 1,60 m",
+    "Cotizar toldo corredizo y toldo de brazos, por separado"
+   ]
+  },
+  {
+   "id": "colgantes",
+   "p": "cocina",
+   "n": "Colocar dos colgantes de techo",
+   "r": [
+    "Electricista"
+   ],
+   "u": "luces",
+   "c": 2,
+   "det": [
+    "Uno en la cocina (techo de 2,99 m) y otro en el comedor diario (2,61 m)",
+    "Diámetro previsto 0,68 m. Las luces las compramos nosotros"
+   ]
+  },
+  {
+   "id": "luces-escalera",
+   "p": "luces-escalera",
+   "n": "Luces de las escaleras",
+   "r": [
+    "Electricista"
+   ],
+   "u": "bocas",
+   "c": 8,
+   "det": [
+    "5 spots de techo, 1 colgante en el pasillo de arriba y 2 colgantes de escalera",
+    "Cotizar colocación. Las luces todavía no están elegidas"
+   ]
+  },
+  {
+   "id": "luces-sum",
+   "p": "luces-sum",
+   "n": "Luces del SUM",
+   "r": [
+    "Electricista"
+   ],
+   "u": "bocas",
+   "c": 4,
+   "det": [
+    "3 luces sobre la isla y 1 colgante",
+    "Cotizar aparte una línea LED recta bajo el techo inclinado, en tramos de 2 m"
+   ]
+  }
+ ]
+}

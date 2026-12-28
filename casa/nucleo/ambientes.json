@@ -1,0 +1,147 @@
+{
+ "nota": "Medidas en metros. o = origen: medido (lo midió Marce), plano, foto (estimado por foto), 3d (sale del modelo). h null = altura sin medir.",
+ "amb": [
+  {
+   "id": "sum",
+   "n": "SUM",
+   "piso": "2P",
+   "l": 4.06,
+   "a": 3.96,
+   "h": null,
+   "o": "plano",
+   "piso3d": "gris-madera"
+  },
+  {
+   "id": "terraza",
+   "n": "Terraza",
+   "piso": "2P",
+   "l": 5.65,
+   "a": 4.7,
+   "h": null,
+   "o": "3d",
+   "piso3d": "hexagonal"
+  },
+  {
+   "id": "cocina2",
+   "n": "Cocina de arriba",
+   "piso": "2P",
+   "l": 4.09,
+   "a": 3.04,
+   "h": null,
+   "o": "plano",
+   "piso3d": "gris-madera"
+  },
+  {
+   "id": "chicas",
+   "n": "Dormitorio de las chicas",
+   "piso": "1P",
+   "l": 4.018,
+   "a": 4.053,
+   "h": null,
+   "o": "medido",
+   "piso3d": "pinotea-miel"
+  },
+  {
+   "id": "principal",
+   "n": "Dormitorio principal",
+   "piso": "1P",
+   "l": 4.07,
+   "a": 4.02,
+   "h": null,
+   "o": "plano",
+   "piso3d": "pinotea-miel"
+  },
+  {
+   "id": "entrepiso",
+   "n": "Cuarto del entrepiso",
+   "piso": "1P",
+   "l": 2.47,
+   "a": 2.28,
+   "h": null,
+   "o": "plano",
+   "piso3d": "pinotea-miel"
+  },
+  {
+   "id": "oficina",
+   "n": "Oficina",
+   "piso": "1P",
+   "l": 2.61,
+   "a": 2.0,
+   "h": 2.6,
+   "o": "plano",
+   "piso3d": "calcareo"
+  },
+  {
+   "id": "nicho",
+   "n": "Nicho de la escalera",
+   "piso": "1P",
+   "l": 0.96,
+   "a": 0.25,
+   "h": 2.14,
+   "o": "plano",
+   "piso3d": "gris-madera"
+  },
+  {
+   "id": "living",
+   "n": "Living",
+   "piso": "PB",
+   "l": 4.0,
+   "a": 3.76,
+   "h": 3.32,
+   "o": "medido",
+   "piso3d": "pinotea-oscura"
+  },
+  {
+   "id": "comedor",
+   "n": "Comedor",
+   "piso": "PB",
+   "l": 4.36,
+   "a": 4.0,
+   "h": 3.3,
+   "o": "medido",
+   "piso3d": "pinotea-oscura"
+  },
+  {
+   "id": "diario",
+   "n": "Comedor diario",
+   "piso": "PB",
+   "l": 2.74,
+   "a": 2.113,
+   "h": 2.61,
+   "o": "medido",
+   "piso3d": "damero"
+  },
+  {
+   "id": "garage",
+   "n": "Garage",
+   "piso": "PB",
+   "l": null,
+   "a": 2.5,
+   "h": null,
+   "o": "plano"
+  }
+ ],
+ "cotas": [
+  {
+   "id": "pared-escritorio",
+   "n": "Pared del escritorio",
+   "v": 1.92,
+   "o": "medido"
+  },
+  {
+   "id": "contramarco",
+   "n": "Contramarco de la puerta",
+   "v": 0.13,
+   "o": "foto"
+  },
+  {
+   "id": "util-escritorio",
+   "n": "Largo útil para el mueble",
+   "de": [
+    "pared-escritorio",
+    "contramarco"
+   ],
+   "o": "cuenta"
+  }
+ ]
+}

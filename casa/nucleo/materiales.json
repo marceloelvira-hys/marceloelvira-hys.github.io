@@ -1,0 +1,155 @@
+[
+ {
+  "id": "melamina",
+  "n": "Melamina blanca",
+  "g": "Placas",
+  "e": "Elegido",
+  "uso": [
+   "sum",
+   "escalera"
+  ],
+  "apl": [
+   "top",
+   "fr"
+  ]
+ },
+ {
+  "id": "roble",
+  "n": "Madera clara",
+  "g": "Maderas",
+  "e": "A confirmar",
+  "uso": [
+   "sum",
+   "escalera"
+  ],
+  "apl": [
+   "top",
+   "fr"
+  ]
+ },
+ {
+  "id": "varillado",
+  "n": "Varillado de madera",
+  "g": "Maderas",
+  "e": "Elegido",
+  "uso": [
+   "sum"
+  ]
+ },
+ {
+  "id": "pinotea-miel",
+  "n": "Pinotea miel",
+  "g": "Maderas",
+  "e": "En la casa",
+  "uso": [
+   "entrepiso",
+   "escritorio"
+  ],
+  "apl": [
+   "top",
+   "fr"
+  ]
+ },
+ {
+  "id": "pinotea-oscura",
+  "n": "Pinotea oscura",
+  "g": "Maderas",
+  "e": "En la casa",
+  "uso": [
+   "comedor"
+  ],
+  "apl": [
+   "top"
+  ]
+ },
+ {
+  "id": "gris-madera",
+  "n": "Símil madera gris",
+  "g": "Pisos",
+  "e": "En la casa",
+  "uso": [
+   "sum",
+   "luces-sum",
+   "escalera"
+  ],
+  "apl": [
+   "top",
+   "fr"
+  ]
+ },
+ {
+  "id": "damero",
+  "n": "Damero",
+  "g": "Pisos",
+  "e": "En la casa",
+  "uso": [
+   "cocina"
+  ]
+ },
+ {
+  "id": "calcareo",
+  "n": "Calcáreo de corazones",
+  "g": "Pisos",
+  "e": "En la casa",
+  "uso": []
+ },
+ {
+  "id": "granito",
+  "n": "Granito negro",
+  "g": "Piedras",
+  "e": "En la casa",
+  "uso": [
+   "cocina"
+  ]
+ },
+ {
+  "id": "azulejo",
+  "n": "Azulejo rojo del hogar",
+  "g": "Piedras",
+  "e": "En la casa",
+  "uso": [
+   "comedor"
+  ]
+ },
+ {
+  "id": "hierro",
+  "n": "Hierro negro",
+  "g": "Herrajes",
+  "e": "En la casa",
+  "uso": [
+   "escalera",
+   "terraza"
+  ]
+ },
+ {
+  "id": "opal",
+  "n": "Opal estriado",
+  "g": "Luces",
+  "e": "A confirmar",
+  "uso": [
+   "cocina"
+  ]
+ },
+ {
+  "id": "aqua",
+  "n": "Verde agua",
+  "g": "Colores",
+  "e": "En la casa",
+  "uso": [
+   "escritorio"
+  ],
+  "apl": [
+   "top",
+   "fr"
+  ]
+ },
+ {
+  "id": "violeta",
+  "n": "Violeta del sillón",
+  "g": "Telas",
+  "e": "En la casa",
+  "uso": [
+   "escritorio"
+  ]
+ }
+]
