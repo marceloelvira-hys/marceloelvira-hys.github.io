@@ -1,0 +1,21 @@
+// Raqueta de 0,685 m. Origen = centro del agarre, a 0,075 m del tapón; Y hacia la punta, Z = normal de las cuerdas
+const DULCE=.455;
+function hacerRaqueta(col1,col2,fant){const g=new THREE.Group(),hy=.44,ra=.126,rb=.166,mt=(c,r=.35,x={})=>fant||new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:.05,envMapIntensity:.9,...x});
+ const add=(q,m)=>{const x=new THREE.Mesh(q,m);x.castShadow=!fant;g.add(x);return x};
+ // aro con sección real (caja redondeada) barrida sobre la elipse
+ const barrer=(pts,cer,an,al,n=10)=>{const V=[],I=[],m=pts.length;for(let i=0;i<m;i++){const a=pts[cer?(i-1+m)%m:Math.max(0,i-1)],b=pts[cer?(i+1)%m:Math.min(m-1,i+1)],t=b.clone().sub(a).normalize(),o=V3(0,0,1),l=t.clone().cross(o).normalize();for(let j=0;j<n;j++){const q=j/n*2*Math.PI,c=Math.cos(q),s=Math.sin(q),e=.62,sx=Math.sign(c)*Math.abs(c)**e*an(i/m),sz=Math.sign(s)*Math.abs(s)**e*al(i/m);const p=pts[i].clone().addScaledVector(l,sx).addScaledVector(o,sz);V.push(p.x,p.y,p.z)}}for(let i=0;i<(cer?m:m-1);i++)for(let j=0;j<n;j++){const a=i*n+j,b=i*n+(j+1)%n,c=((i+1)%m)*n+j,d=((i+1)%m)*n+(j+1)%n;I.push(a,c,b,b,c,d)}const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(V,3));q.setIndex(I);q.computeVertexNormals();return q};
+ const el=(f=1,d=0,n=96,a0=0,a1=2*Math.PI)=>Array.from({length:n},(_,i)=>{const a=a0+(a1-a0)*i/(n-(a1-a0>6?0:1));return V3(Math.sin(a)*(ra*f+d),hy-Math.cos(a)*(rb*f+d),0)});
+ add(barrer(el(),true,()=>.0058,()=>.0118),mt(col1,.28));add(barrer(el(1,.0052,60,Math.PI*.62,Math.PI*1.38),false,()=>.0022,()=>.0095),mt('#1b1230',.6));
+ add(barrer(el(1,.0060,30,Math.PI*.20,Math.PI*.42),false,()=>.0012,()=>.0085),mt('#2fd3bd',.35));add(barrer(el(1,.0060,30,Math.PI*1.58,Math.PI*1.80),false,()=>.0012,()=>.0085),mt('#2fd3bd',.35));
+ for(const s of[-1,1]){const c=new THREE.CatmullRomCurve3([V3(s*.0085,.118,0),V3(s*.0125,.165,0),V3(s*.040,.235,0),V3(s*.082,.305,0),V3(s*.109,.355,0)]).getPoints(26);add(barrer(c,false,u=>.0068-.001*u,()=>.0115),mt(col2,.28))}
+ add(barrer(new THREE.CatmullRomCurve3([V3(-.074,.294,0),V3(-.04,.276,0),V3(0,.271,0),V3(.04,.276,0),V3(.074,.294,0)]).getPoints(20),false,()=>.0048,()=>.0100),mt(col1,.28));
+ const cano=add(new THREE.CylinderGeometry(.0150,.0160,.045,8),mt(col2,.35));cano.rotation.y=Math.PI/8;cano.position.y=.128;
+ // empuñadura octogonal con cinta en espiral
+ const G=new THREE.CylinderGeometry(.0160,.0166,.182,48,120),p=G.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),r=Math.hypot(x,z);if(r<1e-4)continue;const a=Math.atan2(z,x),k=Math.PI/4,q=((a%k)+k)%k-k/2,oc=Math.cos(Math.PI/8)/Math.cos(q)*1.045;const fr=((y/.026+a/(2*Math.PI))%1+1)%1,su=-.0009*Math.exp(-(((fr-.5)/.055)**2));const R_=r*oc*(1)+su;p.setX(i,x/r*R_*1.06);p.setZ(i,z/r*R_*.96)}G.computeVertexNormals();const pu=add(G,mt('#f3eef8',.88,{metalness:0}));pu.position.y=.018;
+ const an=add(new THREE.CylinderGeometry(.0180,.0180,.010,32),mt(col1,.5));an.position.y=.111;const ta=add(new THREE.CylinderGeometry(.0186,.0212,.017,8),mt('#1b1230',.5));ta.rotation.y=Math.PI/8;ta.position.y=-.079;
+ // cuerdas entrelazadas
+ const V=[],I=[];const hilo=(a,b,ph,n=34)=>{const d=b.clone().sub(a),L=d.length();d.normalize();const l=V3(-d.y,d.x,0),b0=V.length/3;for(let i=0;i<=n;i++){const c=a.clone().addScaledVector(d,L*i/n);c.z=.0009*Math.sin(ph+(i/n)*Math.PI*17);for(let j=0;j<4;j++){const q=j*Math.PI/2+.78,o=c.clone().addScaledVector(l,Math.cos(q)*.00075).add(V3(0,0,Math.sin(q)*.00075));V.push(o.x,o.y,o.z)}}for(let i=0;i<n;i++)for(let j=0;j<4;j++){const a=b0+i*4+j,b=b0+i*4+(j+1)%4;I.push(a,a+4,b,b,a+4,b+4)}};
+ for(let i=0;i<16;i++){const x=(i-7.5)*.0150,k=rb*Math.sqrt(Math.max(0,1-(x/ra)**2));hilo(V3(x,hy-k,0),V3(x,hy+k,0),i*Math.PI)}for(let i=0;i<19;i++){const y=(i-9)*.0168,k=ra*Math.sqrt(Math.max(0,1-(y/rb)**2));hilo(V3(-k,hy+y,0),V3(k,hy+y,0),(i+1)*Math.PI)}
+ const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(V,3));q.setIndex(I);q.computeVertexNormals();const cu=add(q,mt('#fff6d8',.4,{emissive:'#fff6d8',emissiveIntensity:.12}));cu.castShadow=false;
+ if(!fant){const c=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.05,side:2,depthWrite:false}));c.scale.set(ra,rb,1);c.position.y=hy;g.add(c)}
+ return g}
