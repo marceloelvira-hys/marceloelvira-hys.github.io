@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {OrbitControls} from './lib/OrbitControls.js';
-import {PD,W,L,H,DX0,DX1,WZ0,WZ1,SILL,DEF,OPT,estado,caja,pisa,medir} from './cuarto.js?v=2';
-import {MK,mat,cuarto} from './muebles.js?v=2';
+import {PD,W,L,H,DX0,DX1,WZ0,WZ1,SILL,DEF,OPT,estado,caja,pisa,medir} from './cuarto.js?v=3';
+import {MK,mat,cuarto} from './muebles.js?v=3';
 const $=i=>document.getElementById(i),cv=$('c'),KEY='cuarto-v1-';
 const R=new T.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
 const S=new T.Scene();S.background=new T.Color('#dbe7e4');const cam=new T.PerspectiveCamera(40,1,.05,60),ct=new OrbitControls(cam,cv);ct.enableDamping=true;ct.dampingFactor=.1;ct.maxPolarAngle=1.55;
@@ -50,7 +50,7 @@ function marcas(m){rojo.clear();cot.clear();eti.forEach(e=>e.on=false);caja3.vis
  const o=Object.keys(DEF).filter(i=>i!==sel&&st[i].on).map(i=>caja(i,st[i])).filter(q=>Math.min(q.y1,b.y1)-Math.max(q.y0,b.y0)>.02),cx=(b.x0+b.x1)/2,cz=(b.z0+b.z1)/2,ez=o.filter(q=>q.z0<b.z1-.01&&q.z1>b.z0+.01),ex=o.filter(q=>q.x0<b.x1-.01&&q.x1>b.x0+.01),y=Math.min(b.y1+.03,2.4);
  const li=[[[b.x0,cz],[Math.max(PD,...ez.filter(q=>q.x1<=b.x0+.012).map(q=>q.x1)),cz]],[[b.x1,cz],[Math.min(W,...ez.filter(q=>q.x0>=b.x1-.012).map(q=>q.x0)),cz]],[[cx,b.z0],[cx,Math.max(0,...ex.filter(q=>q.z1<=b.z0+.012).map(q=>q.z1))]],[[cx,b.z1],[cx,Math.min(L,...ex.filter(q=>q.z0>=b.z1-.012).map(q=>q.z0))]]];
  li.forEach(([p,q],i)=>{const d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d<.015)return;const l=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(p[0],y,p[1]),new T.Vector3(q[0],y,q[1])]),mL);l.renderOrder=9;cot.add(l);eti[i].p.set((p[0]+q[0])/2,y,(p[1]+q[1])/2);eti[i].e.textContent=Math.round(d*100)+' cm';eti[i].on=true})}
-const COL=['#f6f3ee','#d6ad72','#c9a173','#8a6243','#9a9a96','#f0a9bb','#9fd1c7','#a9c6d8','#5a3b69','#6e1e2e'];
+const COL=['#f6f3ee','#d6ad72','#c9a173','#8a6243','#9a9a96','#35383b','#f0a9bb','#d43488','#ef8069','#c93434','#6e1e2e','#f0c23c','#69ab63','#9fd1c7','#35b9ad','#a9c6d8','#3d6cab','#c3aee4','#7550ab','#5a3b69'];
 COL.forEach(c=>{const b=document.createElement('button');b.style.background=c;b.setAttribute('aria-label','Color '+c);b.onclick=()=>{foto();st[sel].c=c;hacer(sel);fin()};$('cols').append(b)});
 function panel(){$('pan').hidden=!sel;$('tip').hidden=!!sel;if(!sel)return;const d=DEF[sel],s=st[sel],cm=v=>Math.round(v*100);$('pn').textContent=d.n;$('pm').textContent=`${cm(s.w)} × ${cm(d.d)} cm${d.wall?` · a ${cm(s.y)} cm del piso`:` · alto ${cm(d.h)} cm`}${d.est?' (medida estimada)':''}`;$('gir').hidden=!!d.wall;$('sub').hidden=$('baj').hidden=!d.wall}
 function lista(){$('lis').innerHTML='';Object.keys(DEF).forEach(i=>{const b=document.createElement('button');b.textContent=(st[i].on?'':'+ ')+DEF[i].n;b.setAttribute('aria-pressed',st[i].on);b.className=sel===i?'s':'';b.onclick=()=>{if(!st[i].on){foto();st[i].on=true;poner(i);sel=i;fin()}else{sel=i;refrescar()}};$('lis').append(b)})}

@@ -16,7 +16,15 @@ export const DEF={
  rack:{n:'Mueble de cubos',mk:'rack',w:1.48,d:.38,h:.775,c:'#ffffff'},
  mesita:{n:'Mesita con sillitas',mk:'mesita',w:.6,d:.6,h:.5,c:BL,est:1},
  cocinita:{n:'Cocinita',mk:'cocinita',w:.75,d:.35,h:.95,c:BL,est:1},
- heladerita:{n:'Heladerita',mk:'heladerita',w:.42,d:.38,h:.95,c:BL,est:1}
+ heladerita:{n:'Heladerita',mk:'heladerita',w:.42,d:.38,h:.95,c:BL,est:1},
+ // contenedores de juguetes, de las fotos de octubre de 2026
+ ...Object.fromEntries(Object.entries({b1:{n:'Bolsón celeste 1',c:'#9fd3da'},b2:{n:'Bolsón celeste 2',c:'#9fd3da'},b3:{n:'Bolsón celeste 3',c:'#9fd3da'},r1:{n:'Bolsón rosa 1',c:'#dfb3cf'},r2:{n:'Bolsón rosa 2',c:'#dfb3cf'},r3:{n:'Bolsón rosa 3',c:'#e8c6c4'}}).map(([k,v])=>[k,{...v,mk:'bolson',w:.34,d:.34,h:.46,est:1,chica:1}])),
+ cajaroja:{n:'Caja roja',mk:'cajaroja',w:.62,d:.24,h:.16,c:'#c8322b',est:1,chica:1},
+ baul:{n:'Cajón rosa con tapa',mk:'baul',w:.42,d:.32,h:.26,c:'#e0a3a8',est:1,chica:1},
+ valija:{n:'Valija fucsia',mk:'valija',w:.38,d:.28,h:.17,c:'#c9267f',est:1,chica:1},
+ casita:{n:'Casita turquesa',mk:'casita',w:.34,d:.2,h:.32,c:'#62b9bf',est:1,chica:1},
+ canverde:{n:'Canasto verde',mk:'canasta',w:.28,d:.2,h:.17,c:'#6cbf3a',est:1,chica:1},
+ canfucsia:{n:'Canasto fucsia',mk:'canasta',w:.18,d:.18,h:.17,c:'#b32a86',est:1,chica:1}
 };
 const ZB=L-1; // frente de la cucheta
 // [x, z, giro]; muebles de pared: [x, z, giro, alto]. giro 0 = espalda a la pared de la puerta, 1 = placard, 2 = pared verde, 3 = ventana
@@ -27,6 +35,11 @@ export const OPT={
  C:{n:'Escritorio grande, la cama cambia de pared',col:'#c2703d',dim:{escritorio:2.8,estante1:2.6,estante2:2.6},p:{cucheta:[W-.65,1,3],escritorio:[W-1.42,L-.3,2],estante1:[W-1.42,L-.11,2,1.35],estante2:[W-1.42,L-.11,2,1.69],silla1:[W-.62,L-.7,0],silla2:[W-2.22,L-.7,0],munecas:[.965,.16,0],sillon:[W-.57,2.395,3]}},
  H:{n:'Cómo está hoy',col:'#7d8a86',p:{cucheta:cu,cocinita:[W-2.44,L-.175,2],heladerita:[W-3.05,L-.19,2],sillon:[W-2.55,L-.8,2],rack:[W-.74,.19,0],mesita:[W-1.15,1.3,0],munecas:[W-.34,2.12,3],perchero:per}}
 };
+// lugar de los contenedores: los bolsones detrás de la puerta, como hoy, y lo demás al pie de la cucheta (o contra el placard si la cama va en la otra pared)
+const bols=z0=>Object.fromEntries(['b1','r1','b2','r2','b3','r3'].map((k,i)=>[k,[i%2?W-3.24:W-2.86,z0+.18+Math.floor(i/2)*.35,0]])),
+ pie=z=>({baul:[W-.26,2.84,2],casita:[W-.68,2.9,2],valija:[W-1.08,2.86,2],canfucsia:[W-1.4,2.91,2],cajaroja:[PD+.13,z+1.42,1],canverde:[PD+.11,z+1.9,1]}),
+ pla=z=>({cajaroja:[PD+.13,z+1.42,1],baul:[PD+.17,z+1.96,1],valija:[PD+.15,z+2.38,1],casita:[PD+.11,z+2.76,1],canverde:[PD+.45,z+1.96,1],canfucsia:[PD+.45,z+2.38,1]});
+Object.assign(OPT.A.p,bols(.34),pie(.34));Object.assign(OPT.B.p,bols(0),pie(0));Object.assign(OPT.C.p,bols(.34),pla(.34));Object.assign(OPT.H.p,bols(0),pie(0));
 export function estado(k){const o=OPT[k],r={};for(const id in DEF){const d=DEF[id],q=o.p[id]||[(PD+W)/2,L/2,d.wall?0:2,1.4];r[id]={x:q[0],z:q[1],r:q[2],y:q[3]||0,on:!!o.p[id],c:d.c,w:(o.dim&&o.dim[id])||d.w};if(d.wall&&!o.p[id]){r[id].z=d.d/2;r[id].x=W-.9}}return r}
 export function caja(id,s){const d=DEF[id],v=s.r%2,hx=(v?d.d:s.w)/2,hz=(v?s.w:d.d)/2;return{x0:s.x-hx,x1:s.x+hx,z0:s.z-hz,z1:s.z+hz,y0:d.wall?s.y-(id==='perchero'?.45:.02):0,y1:d.wall?s.y+.2:d.h}}
 const ov=(a0,a1,b0,b1)=>Math.min(a1,b1)-Math.max(a0,b0);
