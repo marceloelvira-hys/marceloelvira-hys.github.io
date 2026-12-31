@@ -9,7 +9,7 @@ function hacerRaqueta(col1,col2,fant){const g=new THREE.Group(),hy=.44,ra=.126,r
  add(barrer(el(1,.0060,30,Math.PI*.20,Math.PI*.42),false,()=>.0012,()=>.0085),mt('#2fd3bd',.35));add(barrer(el(1,.0060,30,Math.PI*1.58,Math.PI*1.80),false,()=>.0012,()=>.0085),mt('#2fd3bd',.35));
  for(const s of[-1,1]){const c=new THREE.CatmullRomCurve3([V3(s*.0085,.118,0),V3(s*.0125,.165,0),V3(s*.040,.235,0),V3(s*.082,.305,0),V3(s*.109,.355,0)]).getPoints(26);add(barrer(c,false,u=>.0068-.001*u,()=>.0115),mt(col2,.28))}
  add(barrer(new THREE.CatmullRomCurve3([V3(-.074,.294,0),V3(-.04,.276,0),V3(0,.271,0),V3(.04,.276,0),V3(.074,.294,0)]).getPoints(20),false,()=>.0048,()=>.0100),mt(col1,.28));
- const cano=add(new THREE.CylinderGeometry(.0150,.0160,.045,8),mt(col2,.35));cano.rotation.y=Math.PI/8;cano.position.y=.128;
+ const cano=add(new THREE.CylinderGeometry(.0112,.0160,.045,8),mt(col2,.35));cano.rotation.y=Math.PI/8;cano.position.y=.128;
  // empuñadura octogonal con cinta en espiral
  const G=new THREE.CylinderGeometry(.0160,.0166,.182,48,120),p=G.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),r=Math.hypot(x,z);if(r<1e-4)continue;const a=Math.atan2(z,x),k=Math.PI/4,q=((a%k)+k)%k-k/2,oc=Math.cos(Math.PI/8)/Math.cos(q)*1.045;const fr=((y/.026+a/(2*Math.PI))%1+1)%1,su=-.0009*Math.exp(-(((fr-.5)/.055)**2));const R_=r*oc*(1)+su;p.setX(i,x/r*R_*1.06);p.setZ(i,z/r*R_*.96)}G.computeVertexNormals();const pu=add(G,mt('#f3eef8',.88,{metalness:0}));pu.position.y=.018;
  const an=add(new THREE.CylinderGeometry(.0180,.0180,.010,32),mt(col1,.5));an.position.y=.111;const ta=add(new THREE.CylinderGeometry(.0186,.0212,.017,8),mt('#1b1230',.5));ta.rotation.y=Math.PI/8;ta.position.y=-.079;

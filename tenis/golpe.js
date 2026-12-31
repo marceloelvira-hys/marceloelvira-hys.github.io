@@ -72,22 +72,22 @@ const base=(y,h)=>{ // matriz con Y=y y X≈h
  const Y=y.clone().normalize(),X=h.clone().addScaledVector(Y,-h.dot(Y)).normalize(),Z=X.clone().cross(Y);return new THREE.Matrix4().makeBasis(X,Y,Z)};
 const qb=(y,h,y0,h0)=>new THREE.Quaternion().setFromRotationMatrix(base(y,h).multiply(base(y0,h0).invert()));
 // ---------- agarre: flexiona cada dedo hasta que las falanges apoyan sobre el mango
-function resolverAgarre(J,s,r,G,A,Rh){ // G: punto del eje, A: dirección del eje (marco de reposo de la mano), Rh: radio
- const m=s==='R'?1:-1,dist=p=>{const d=p.clone().sub(G);return d.addScaledVector(A,-d.dot(A)).length()},Q=(v,a)=>new THREE.Quaternion().setFromAxisAngle(v,a),out={};
- const cad=(d,qs)=>{const P=[1,2,3].map(i=>J[d+i+s]).concat([J[d+'e'+s]]);let p=P[0].clone(),q=new THREE.Quaternion();const L=[p.clone()];for(let i=0;i<3;i++){q.multiply(qs[i]);p=p.clone().add(P[i+1].clone().sub(P[i]).applyQuaternion(q));L.push(p)}return L};
- const busca=(n,x0,f,lim,tent)=>{let B=null,bc=1e9;for(const x1 of tent){let x=x1.slice(),c=f(x),st=.35;while(st>.004){let ok=0;for(let i=0;i<n;i++)for(const g of[-st,st]){const y=x.slice();y[i]=Math.min(lim[i][1],Math.max(lim[i][0],y[i]+g));const e=f(y);if(e<c-1e-9){x=y;c=e;ok=1}}if(!ok)st/=2}if(c<bc){bc=c;B=x}}return B};
- const pen=(e,k)=>e<0?e*e*6*k:e*e*k;const tips={};
- // cada dedo flexiona en su propio plano y queda paralelo a su vecino, sin abrirse ni torcerse
- [['f2',1,null,0],['f3',2,'f2',.0190],['f4',3,'f3',.0172],['f1',0,'f2',.0285]].forEach(([d,k,ve,sep])=>{const ru=[.0092,.0082,.0072].map(x=>x*(k===3?.86:1)),dir=J[d+'2'+s].clone().sub(J[d+'1'+s]).normalize(),ej=r.r.clone().addScaledVector(dir,-r.r.dot(dir)).normalize(),V=ve&&tips[ve];
-  const mk=x=>[Q(ej,m*x[0]).multiply(Q(r.p,x[3])).multiply(Q(dir,x[4])),Q(ej,m*x[1]),Q(ej,m*x[2])];
-  const f=x=>{const L=cad(d,mk(x));let c=0;for(let i=0;i<3;i++)for(const u of[.25,.5,.75,1]){const w=(i===0?(u<.6?.05:.5):1.2);c+=pen(dist(L[i].clone().lerp(L[i+1],u))-(Rh+ru[i]),w)*1e5}
-   if(V)for(let i=1;i<4;i++)c+=(L[i].distanceTo(V[i])-sep)**2*(k===3?2.2e4:k?4.5e4:1.2e4)*(i===3?1.3:1);
-   return c+1.2*x[3]*x[3]+1.5*x[4]*x[4]+.5*(x[1]-1.05)**2+.8*(x[2]-.62*x[1])**2};
-  const x=busca(5,0,f,[[-.2,k===3?1.2:1.6],[k===3?.7:.15,1.9],[.1,1.2],[-.36,.36],[-.35,.35]],[[.6,1,.6,0,0],[1,1.2,.7,0,0],[.3,.8,.5,0,0],[.7,1,.6,.25,0],[.7,1,.6,-.25,0]]);mk(x).forEach((q,i)=>out[d+(i+1)]=q);tips[d]=cad(d,mk(x));(out.x=out.x||{})[d]=x.map(v=>+v.toFixed(2)).concat(+f(x).toFixed(2))});
- const mt=x=>[Q(r.r,x[0]).multiply(Q(r.f,x[1])).multiply(Q(r.p,x[2])),Q(r.r,x[3]*.3).multiply(Q(r.f,x[3])),Q(r.r,x[4]*.3).multiply(Q(r.f,x[4]))];
- const meta=tips.f2[3].clone().lerp(tips.f1[2],.35);
- const ft=x=>{const L=cad('th',mt(x));let c=0;for(let i=1;i<3;i++)for(const u of[.35,.7,1])c+=pen(dist(L[i].clone().lerp(L[i+1],u))-(Rh+.0098),1)*1.1e5;c+=pen(dist(L[1])-(Rh+.015),.2)*1e5;const e=L[3].distanceTo(meta);c+=(e-.013)**2*(e<.013?6e4:4200);for(const d of['f1','f2'])for(const q of tips[d].slice(1)){const g=L[3].distanceTo(q);if(g<.0165)c+=(g-.0165)**2*9e4}return c+.5*(x[0]**2+x[2]**2)+.25*x[1]**2+.3*x[3]**2+.3*x[4]**2};
- const T=[];for(const a of[-.8,0,.8])for(const b of[-1,0,1])for(const g of[-.6,.4])T.push([g,a,b*.5,.2,.2],[g,a,b*.5,-.4,-.4]);const x=busca(5,0,ft,[[-1.1,1.1],[-1.3,1.3],[-1,1],[-.9,.9],[-1.1,1.1]],T);mt(x).forEach((q,i)=>out['th'+(i+1)]=q);out.err=ft(x);return out}
+// resuelto de antemano contra la forma real de la raqueta y la piel de cada cuerpo: los dedos apoyan y no entran.
+// o: centro de la raqueta visto desde la mano. x: flexión de las tres falanges, apertura y giro; pulgar: base (3) y dos falanges
+const AGARRES=/*AG*/{"jug":{"R":{"o":[-0.01486,-0.07127,0.07947],"x":{"f2":[0.731,1.081,0.675,0.005,0.013],"f3":[0.981,0.853,0.578,-0.22,0],"f4":[1.122,0.628,0.068,-0.22,0.2],"f1":[0.031,0.972,0.978,0.22,-0.2],"th":[-0.675,-0.772,-0.462,0.247,-0.559]}},"L":{"o":[0.07895,-0.17006,-0.05928],"x":{"f2":[0.337,0.688,0.331,0.037,0],"f3":[0.366,0.672,0.319,0.36,0],"f4":[0.341,0.409,0.209,0.36,-0.35],"f1":[0.244,0.388,0.313,-0.36,0.266],"th":[-0.019,0.541,-0.225,0.275,0.087]}}},"mus":{"R":{"o":[-0.01897,-0.07446,0.04866],"x":{"f2":[1.269,1.469,0.906,0.089,-0.009],"f3":[1.509,1.044,0.931,-0.164,0.106],"f4":[1.544,0.916,0.553,-0.22,0.078],"f1":[0.966,1.212,0.716,0.22,-0.144],"th":[0.287,1.15,0.306,-0.9,-1.1]}},"L":{"o":[-0.15879,-0.0564,0.08278],"x":{"f2":[0.628,0.959,0.594,0,0],"f3":[0.691,0.909,0.367,0.169,-0.05],"f4":[0.709,0.544,0.269,0.36,-0.084],"f1":[0.6,0.416,0.741,-0.291,0.15],"th":[-0.197,0.047,-0.287,0.247,0.069]}}}}/*AG*/;
+// la carne se amolda: los puntos de la mano derecha que quedarían dentro del mango se corren hasta su superficie
+function amolda(malla,C,J){J.pose(0);C.huesos.pelvis.updateMatrixWorld(true);C.esq.update();const G=malla.geometry,P=G.attributes.position,SI=G.attributes.skinIndex,SW=G.attributes.skinWeight,ok=C.nombres.map(n=>/^(hand|tw3|th|f\d)/.test(n)&&n.slice(-1)==='R'),{g,a,n}=J.raqueta,l=a.clone().cross(n),p=V3(),B=C.esq.boneMatrices,m=new THREE.Matrix4(),e=m.elements,L=[];
+ for(let i=0;i<P.count;i++){let w=0;for(let k=0;k<4;k++)if(ok[SI.array[i*4+k]])w+=SW.getComponent?SW.getComponent(i,k):SW.array[i*4+k]/(SW.normalized?255:1);if(w<.5)continue;p.fromBufferAttribute(P,i);malla.boneTransform(i,p);p.sub(g);const y=p.dot(a);if(y<-.090||y>.115)continue;const x=p.dot(l),z=p.dot(n),r=Math.hypot(x,z);let R;
+  if(y<-.072)R=.0196;else{const u=x/1.06,v=z/.96,t=Math.atan2(v,u),k=Math.PI/4,q=((t%k)+k)%k-k/2,f=(.0166-.0006*(y+.073)/.182)*Math.cos(Math.PI/8)/Math.cos(q)*1.045;R=r<1e-5?.017:f*r/Math.hypot(u,v)}
+  const h=R+.0002-r;if(h<=0||r<1e-5)continue;const d=l.clone().multiplyScalar(x/r).addScaledVector(n,z/r).multiplyScalar(h);
+  for(let k=0;k<16;k++)e[k]=0;for(let k=0;k<4;k++){const b=SI.array[i*4+k],s=SW.array[i*4+k];for(let j=0;j<16;j++)e[j]+=B[b*16+j]*s}e[3]=e[7]=e[11]=0;const s=Math.cbrt(Math.abs(new THREE.Matrix4().copy(m).setPosition(0,0,0).determinant()/(e[15]||1)))||1;for(let j=0;j<12;j++)e[j]/=s;e[12]=e[13]=e[14]=0;e[15]=1;d.applyMatrix4(m.invert());
+  L.push([i,P.getX(i),P.getY(i),P.getZ(i),d.x,d.y,d.z])}
+ const pon=c=>{for(const q of L)P.setXYZ(q[0],q[1]+q[4]*c,q[2]+q[5]*c,q[3]+q[6]*c);P.needsUpdate=true};pon(1);return{pon,n:L.length}}
+// la izquierda abraza el cuello por afuera: palma del lado de las cuerdas, dedos por un borde y pulgar por el otro
+const CUELLO=[35*RAD,10*RAD];
+function aplicaAgarre(J,s,r,X){const m=s==='R'?1:-1,Q=(v,a)=>new THREE.Quaternion().setFromAxisAngle(v,a),out={};
+ for(const d of['f1','f2','f3','f4']){const x=X[d],dir=J[d+'2'+s].clone().sub(J[d+'1'+s]).normalize(),ej=r.r.clone().addScaledVector(dir,-r.r.dot(dir)).normalize();out[d+1]=Q(ej,m*x[0]).multiply(Q(r.p,x[3])).multiply(Q(dir,x[4]));out[d+2]=Q(ej,m*x[1]);out[d+3]=Q(ej,m*x[2])}
+ const x=X.th;out.th1=Q(r.r,x[0]).multiply(Q(r.f,x[1])).multiply(Q(r.p,x[2]));out.th2=Q(r.r,x[3]*.3).multiply(Q(r.f,x[3]));out.th3=Q(r.r,x[4]*.3).multiply(Q(r.f,x[4]));return out}
 // ---------- volumen del cuerpo, medido sobre la malla: tronco por franjas, cabeza y muslos. Sirve para que manos y brazos no lo atraviesen
 function hazVolumen(C,partes){const J=C.J,nm=C.nombres,ix=n=>nm.indexOf(n),T=new Set(['pelvis','lumbar','chest','neck','clavR','clavL'].map(ix)),NB=30,y0=J.femR.y-.15,y1=J.neck.y+.02,B=[];for(let i=0;i<NB;i++)B.push([9,-9,9,-9]);
  const cab=[9,-9,9,-9,9,-9],ih=ix('head'),ifm=ix('femR'),a=J.femR,ej=J.tibR.clone().sub(a),L=ej.length();ej.normalize();const R=[[],[]],p=new THREE.Vector3();
@@ -97,7 +97,7 @@ function hazVolumen(C,partes){const J=C.J,nm=C.nombres,ix=n=>nm.indexOf(n),T=new
    else if(b===ifm){const d=p.clone().sub(a),u=d.dot(ej)/L;if(u>.05&&u<.95)R[u<.5?0:1].push(d.addScaledVector(ej,-d.dot(ej)).length())}}g.dispose()}
  const pc=A=>{A.sort((x,y)=>x-y);return A.length?A[Math.floor(A.length*.85)]:.08},fr=B.map(q=>q[1]>q[0]?[(q[0]+q[1])/2,(q[1]-q[0])/2*1.03,(q[2]+q[3])/2,(q[3]-q[2])/2*1.03]:[0,0,0,0]);
  return{NB,y0,y1,fr,cab:[V3((cab[0]+cab[1])/2,(cab[2]+cab[3])/2,(cab[4]+cab[5])/2).sub(J.head),((cab[1]-cab[0])+(cab[3]-cab[2])+(cab[5]-cab[4]))/6],rt:Math.min(pc(R[0]),.205*L),rk:.145*L,seg:[['pelvis',-9,J.lumbar.y],['lumbar',J.lumbar.y,J.chest.y],['chest',J.chest.y,9]]}}
-const BETA=12*RAD,GAMA=36*RAD;
+const QI=new THREE.Quaternion(),BETA=12*RAD,GAMA=36*RAD;
 function Jugador(C,O={}){const dy=O.dy||0,kB=O.kB||1,suela=O.suela||.029,VOL=O.vol||null;
  const {J,huesos:H}=C,sub=(a,b)=>a.clone().sub(b);
  const HX=V3(-1,0,0),KX=V3(1,0,0);
@@ -111,7 +111,8 @@ function Jugador(C,O={}){const dy=O.dy||0,kB=O.kB||1,suela=O.suela||.029,VOL=O.v
    g1:sub(J['tib'+s],J['fem'+s]).normalize(),g2:sub(J['foot'+s],J['tib'+s]).normalize(),K1:J['tib'+s].distanceTo(J['fem'+s]),K2:J['foot'+s].distanceTo(J['tib'+s]),
    grip:J['f21'+s].clone().add(J['f11'+s]).add(J['f31'+s]).multiplyScalar(1/3).sub(J['hand'+s]).multiplyScalar(.80).addScaledVector(p,.031)}}
  const eu=(y,p,r)=>new THREE.Quaternion().setFromEuler(new THREE.Euler(p*RAD,y*RAD,r*RAD,'YXZ'));
- const AG={},REL={L:{}};for(const s of 'RL'){const r=R0[s],a=r.r.clone().multiplyScalar(Math.cos(GAMA)).addScaledVector(r.f,Math.sin(GAMA)).normalize();AG[s]=resolverAgarre(J,s,r,J['hand'+s].clone().add(r.grip),a,O.rh||.0168)}
+ const AK=AGARRES[O.mano||'jug'],AG={},REL={L:{}};for(const s of 'RL')AG[s]=aplicaAgarre(J,s,R0[s],AK[s].x);R0.R.o0=R0.R.grip,R0.R.grip=V3(...AK.R.o);
+ const marcoL=(()=>{const[th,ta]=CUELLO,r=R0.L,p=V3(-Math.sin(th),0,-Math.cos(th)),f=V3(-Math.cos(th),0,Math.sin(th)).multiplyScalar(Math.cos(ta)).add(V3(0,Math.sin(ta),0)),q=p.clone().cross(f),h=r.p.clone().cross(r.f),e=k=>r.p.clone().multiplyScalar(p[k]).addScaledVector(r.f,f[k]).addScaledVector(h,q[k]);return new THREE.Matrix4().makeBasis(e('x'),e('y'),e('z')).invert()})();
  {const r=R0.L;['f1','f2','f3','f4'].forEach((d,i)=>{[12+i*4,18+i*3,12].forEach((g,j)=>REL.L[d+(j+1)]=new THREE.Quaternion().setFromAxisAngle(r.r,-g*RAD))});for(let j=1;j<4;j++)REL.L['th'+j]=new THREE.Quaternion()}
  const W={};// rotaciones globales
  const local=(n)=>{const p=PADRE[n];H[n].quaternion.copy(W[p]).invert().multiply(W[n])};
@@ -166,7 +167,7 @@ function Jugador(C,O={}){const dy=O.dy||0,kB=O.kB||1,suela=O.suela||.029,VOL=O.v
    const d1=E.clone().sub(S).normalize(),d2=F.clone().sub(E).normalize();let hx=d1.clone().cross(d2);
    if(hx.length()<1e-3)hx.set(1,0,0);hx.normalize();
    W['hum'+s]=qb(d1,hx,r.d1,r.h0);W['fore'+s]=qb(d2,hx,r.d2,r.h0);
-   if(libre>0){const Q=W['fore'+s].clone().multiply(new THREE.Quaternion().setFromAxisAngle(r.d2,(s==='R'?-1:1)*giro*RAD-r.t0)).multiply(new THREE.Quaternion().setFromUnitVectors(r.f,r.d2)).multiply(new THREE.Quaternion().setFromAxisAngle(r.r,(s==='R'?1:-1)*flex*RAD));Qh=Qh.clone().slerp(Q,libre)}
+   if(libre>0){const Q=W['fore'+s].clone().multiply(new THREE.Quaternion().setFromAxisAngle(r.d2,(s==='R'?-1:1)*giro*RAD-r.t0)).multiply(new THREE.Quaternion().setFromUnitVectors(r.f,r.d2)).multiply(new THREE.Quaternion().setFromAxisAngle(r.r,(s==='R'?1:-1)*flex*RAD));Qh=Qh.clone().slerp(Q,sm(.25,1,libre))}
    med['lim'+s]=null;if(!libre&&!ex&&!O.noLim){const f=r.f.clone().applyQuaternion(Qh),pn=r.p.clone().applyQuaternion(Qh),rn=r.r.clone().applyQuaternion(Qh),fl=Math.atan2(pn.dot(d2),f.dot(d2))/RAD,dv=Math.asin(Math.max(-1,Math.min(1,rn.dot(d2))))/RAD,m=Math.hypot(fl/60,dv/34);
     if(m>1){const m2=1+.18*(1-Math.exp(-(m-1)*5)),k=f.clone().cross(d2),th=Math.atan2(k.length(),f.dot(d2));if(k.length()>1e-5){const q=new THREE.Quaternion().setFromAxisAngle(k.normalize(),th*(1-m2/m));Qh.premultiply(q);med['lim'+s]=q}}}
    const rel=W['fore'+s].clone().invert().multiply(Qh);let tw=2*Math.atan2(V3(rel.x,rel.y,rel.z).dot(r.d2),rel.w);
@@ -183,15 +184,11 @@ function Jugador(C,O={}){const dy=O.dy||0,kB=O.kB||1,suela=O.suela||.029,VOL=O.v
   if(ex)brazo('R',V3(...ex.R),Qh,V3(...ex.eR).normalize(),1,ex.tR,ex.fR);else brazo('R',g.clone().sub(r.grip.clone().applyQuaternion(Qh)),Qh,e);
   if(!ex){if(med.limR){a.applyQuaternion(med.limR);n.applyQuaternion(med.limR);raqueta.a.copy(a);raqueta.n.copy(n);const T2=n.clone().cross(a);raqueta.q.setFromRotationMatrix(new THREE.Matrix4().makeBasis(T2.clone().negate(),a,n))}raqueta.g.copy(pos('handR')).add(r.grip.clone().applyQuaternion(Qh));g.copy(raqueta.g)}
   // mano izquierda en el cuello de la raqueta / libre
-  const rl=R0.L,cu=g.clone().addScaledVector(a,.235),SL=pos('humL');
-  let pl=cu.clone().sub(SL);pl.addScaledVector(a,-pl.dot(a)).normalize();const fr=a.clone().cross(pl).normalize();
-  // la palma apoya de costado: gira 50° alrededor del cuello
-  const Qg=(f,p)=>{const rr=p.clone().cross(f);return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(rr,f,rr.clone().cross(f)).multiply(new THREE.Matrix4().makeBasis(rl.p.clone().cross(rl.f),rl.f,rl.p.clone().cross(rl.f).cross(rl.f)).invert()))};
-  const ps=pl.clone().applyAxisAngle(a,psi).normalize();const fs=a.clone().cross(ps).normalize();
-  const Qa=Qg(fs,ps),Pa=cu.clone().sub(rl.grip.clone().applyQuaternion(Qa));
+  // la izquierda queda fija a la raqueta mientras la sostiene: mismo apoyo, sin resbalar
+  const Qa=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(a.clone().cross(n),a,n).multiply(marcoL)),Pa=g.clone().sub(V3(...AK.L.o).applyQuaternion(Qa)).addScaledVector(R0.L.p.clone().applyQuaternion(Qa),t>.5?-.05*sm(0,.15,1-h)-.04*sm(0,.4,1-h):-.07*sm(0,.4,1-h));
     const poloL=V3(.3,-1,-.15).applyQuaternion(eu(c.x,0,0));if(ex)brazo('L',V3(...ex.L),Qa,V3(...ex.eL).normalize(),1,ex.tL,ex.fL);else brazo('L',l.clone().lerp(Pa,h),Qa,poloL,1-h);
   // dedos: derecha siempre en el mango; izquierda en el cuello o relajada
-  for(const d of['th','f1','f2','f3','f4'])for(let j=1;j<4;j++){H[d+j+'R'].quaternion.copy(AG.R[d+j]);const c=ex?1:Math.max(h*.80,api.cL||0),q=H[d+j+'L'].quaternion;q.copy(REL.L[d+j]).slerp(AG.L[d+j],c)}
+  for(const d of['th','f1','f2','f3','f4'])for(let j=1;j<4;j++){H[d+j+'R'].quaternion.copy(AG.R[d+j]);const c=ex?1:Math.max(t>.5?sm(.90,1,h):sm(.78,1,h),api.cL||0),q=H[d+j+'L'].quaternion;q.copy(REL.L[d+j]);if(!ex&&d!=='th'){const ab=sm(.35,.75,h)*(t>.5?1:.3);if(ab)q.slerp(QI,ab)}q.slerp(AG.L[d+j],c)}
   H.pelvis.updateMatrixWorld(true);
   med.giroCadera=pr.x;med.giroHombros=c.x;med.manoR=pos('handR');med.codoP=pos('foreR');med.cadera=p;med.pies=pies;return med}
  const api={AG,pose,poseV,raqueta,med,R0,be:BETA,libra,VOL};return api}
